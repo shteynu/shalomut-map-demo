@@ -188,6 +188,20 @@ under "Live plans" above:
   ranked recommendation is the agent's, the decisions it raises are items 23
   to 25 of [`open-decisions.md`](open-decisions.md), and the external
   evidence in its §4–§5 is labelled `[по исследованию]` and unconfirmed here;
+- [`metrics-engine-research-2026-09-23.md`](metrics-engine-research-2026-09-23.md)
+  — dated read-only study, in Russian, of the owner's question whether the
+  product could be an engine — "give me the data, I compute the indicators" —
+  indifferent to where the data was collected. Measured on `2835ccb`: the
+  calculation is already a pure function over a questionnaire and a set of
+  answer sheets, and four executed probes show it computing 300 respondents on
+  the 126-item instrument with no database in 18.5 ms, accepting banded system
+  metrics as readily as Likert answers, refusing at its own boundary, and —
+  when called twice without state — giving back one respondent's whole answer
+  sheet by subtraction. Prices three delivery shapes: a library, an import of
+  externally collected sheets into an ordinary round, and a stateless hosted
+  API; the cost is the trust model, not the code. **Not for implementation**:
+  the recommendation (import first) is the agent's, and the decision it raises
+  is item 27 of [`open-decisions.md`](open-decisions.md);
 - [`critical-audit-2026-08-21.md`](critical-audit-2026-08-21.md) — dated
   read-only audit of scale, resilience, architecture and security, by six
   independent readers with an adversarial pass over every finding. Fifty

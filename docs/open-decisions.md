@@ -89,8 +89,8 @@ do them and nothing in it can verify them either.
 
 ## Product decisions that are holding code
 
-Each of these has an implementation waiting behind it — items 23 to 25 a
-research document waiting for a direction. None can be guessed.
+Each of these has an implementation waiting behind it — items 23 to 25 and
+27 a research document waiting for a direction. None can be guessed.
 
 9. **Retention.** How long do `audit_events` rows, the full result JSON in
    `ai_analysis_runs`, and answer rows after a round closes actually live? The
@@ -189,6 +189,24 @@ research document waiting for a direction. None can be guessed.
     no-identifiable-record promise before the first connector is written.
     → [`organizational-domain-modules-research-2026-09-13.md`](organizational-domain-modules-research-2026-09-13.md)
     §10.
+27. **Is the product a platform that answers for the data, or an engine that
+    computes on data somebody else collected?** The calculation is already a
+    pure function and runs without the platform; what an engine moves is the
+    boundary of responsibility, not the code. Three shapes carry three
+    answers: an import of externally collected anonymous answer sheets into an
+    ordinary round keeps every invariant and adds one data entrance; a library
+    hands the one-basis-of-calculation promise to whoever holds the sheets; a
+    stateless hosted API cannot hold that promise at all — two calls one
+    respondent apart return that respondent's answer sheet — and would carry a
+    third party's individual sheets through the vendor for the first time.
+    Three smaller decisions ride on it: may a round be filled by something
+    other than the product's own respondent screen; who answers for one basis
+    when Core does not hold the sheets; and whether a caller may ever declare
+    a scale of its own. **Unblocks:** nothing built yet, and nothing should be
+    until the answer exists; the first slice, if the answer is "a platform
+    with an import", is one route on its own branch after the school pilot.
+    → [`metrics-engine-research-2026-09-23.md`](metrics-engine-research-2026-09-23.md)
+    §3, §4, §6, §7.
 
 ## Methodology, for the owner together with the methodologist
 
