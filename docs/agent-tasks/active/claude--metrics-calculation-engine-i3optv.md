@@ -5,7 +5,8 @@
 - Branch: `claude/metrics-calculation-engine-i3optv`
 - Base branch: `main`
 - Base commit: `2835ccb`
-- Current HEAD: the commit carrying this file, first on top of `2835ccb`
+- Current HEAD: the commit carrying this edit, second on top of `2835ccb`
+  (`dcbb967` is the document, §1–§8)
 - Status: research complete; committed and pushed on this branch for the
   owner to read. Not merged: the owner decides whether the branch lands
 - Last updated: 2026-09-23
@@ -121,6 +122,17 @@ One dated, read-only research document under `docs/`, indexed in
   re-read by script after writing and shown to name the intended symbol.
 - Index entry in `docs/README.md` under *Historical plans and evidence*; item
   27 in `docs/open-decisions.md` and the section intro widened to name it.
+- 2026-09-23, on the owner's follow-up «откуда ещё возможно притащить эти
+  данные кроме как с опросников»: §9 added to the document — what the product
+  already takes that is not a questionnaire (the administrator's school facts
+  reaching the prompt through `background_context_lines`, `totalStaffCount`,
+  the funnel and filling duration, the unscored outcome items, previous
+  rounds), three kinds of input rather than one, a catalogue of a school's
+  sources with where each lands honestly, why records are outcomes and
+  context rather than stones, and an order of what is realistic. §7 gains
+  decision 5 and §8 a risk line; the README entry names §9.
+  `docs/open-decisions.md` is unchanged: the decision §9 touches is
+  sub-question 2 of the existing item 23.
 
 ## In progress
 
@@ -140,8 +152,9 @@ One dated, read-only research document under `docs/`, indexed in
   code*, and the section's intro sentence
 - `docs/agent-tasks/active/claude--metrics-calculation-engine-i3optv.md` (this file)
 
-All of it is committed in one commit on this branch; nothing is staged or
-unstaged for this task.
+All of it is committed on this branch in two commits — the document and its
+entries, then §9 with this file's update; nothing is staged or unstaged for
+this task.
 
 ## Verification evidence
 
@@ -179,6 +192,10 @@ unstaged for this task.
 - `git diff --check` — exit 0 with the new file added as intent-to-add.
 - `npm run lint:doc-numbers` — passed: 27 claims across 4 documents (this
   document quotes no configured number the gate registers).
+- 2026-09-23, after §9: the same checks — every `#Lnn` anchor printed with
+  its source line and naming the intended symbol; every relative link in the
+  three touched documents resolves; every table even; `git diff --check`
+  exit 0; `npm run lint:doc-numbers` passed.
 
 ### Failed
 

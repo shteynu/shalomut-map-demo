@@ -199,7 +199,12 @@ under "Live plans" above:
   when called twice without state — giving back one respondent's whole answer
   sheet by subtraction. Prices three delivery shapes: a library, an import of
   externally collected sheets into an ordinary round, and a stateless hosted
-  API; the cost is the trust model, not the code. **Not for implementation**:
+  API; the cost is the trust model, not the code. §9, same day, answers where
+  else the data could come from besides questionnaires: the product already
+  takes school-level facts by hand and its own behavioural traces, records a
+  school keeps belong beside the map as outcomes and context rather than
+  inside a stone, and anything that reads a person directly stays closed by
+  the promise rather than by the technique. **Not for implementation**:
   the recommendation (import first) is the agent's, and the decision it raises
   is item 27 of [`open-decisions.md`](open-decisions.md);
 - [`critical-audit-2026-08-21.md`](critical-audit-2026-08-21.md) — dated
