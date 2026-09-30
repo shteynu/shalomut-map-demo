@@ -188,6 +188,15 @@ under "Live plans" above:
   ranked recommendation is the agent's, the decisions it raises are items 23
   to 25 of [`open-decisions.md`](open-decisions.md), and the external
   evidence in its §4–§5 is labelled `[по исследованию]` and unconfirmed here;
+- [`contract-v7.1-addendum-review-2026-09-30.md`](contract-v7.1-addendum-review-2026-09-30.md)
+  — dated read-only review, in Russian, of an external draft that proposed
+  JD-R-anchored competing hypotheses as AI output and an event chain from a
+  closed round to reviewed actions. Checks each premise against `2835ccb`: the
+  draft describes a different `7.0`, its privacy-threshold blocker was fixed on
+  2026-07-28, and three of its mechanisms contradict owner decisions of
+  2026-08-04 and 2026-08-09. Records one implementation tried and withdrawn
+  uncommitted for that reason. **Not for implementation**: what it finds
+  applicable is items 27 and 28 of [`open-decisions.md`](open-decisions.md);
 - [`critical-audit-2026-08-21.md`](critical-audit-2026-08-21.md) — dated
   read-only audit of scale, resilience, architecture and security, by six
   independent readers with an adversarial pass over every finding. Fifty

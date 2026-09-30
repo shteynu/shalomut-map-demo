@@ -17,7 +17,8 @@ which of these to ask for rather than which to start. Engineering work that an
 agent can begin without any of this does not belong here; when there is any, it
 is in the active task file or in `PROGRESS.md`.
 
-Compiled 2026-08-25 by reading every source named below.
+Compiled 2026-08-25 by reading every source named below; items 27 and 28 and
+the goal entries of the last section added 2026-09-30.
 
 ## Only the owner's hands, outside the repository
 
@@ -119,10 +120,6 @@ research document waiting for a direction. None can be guessed.
     the button should go, because a broken one is worse than none.
     **Unblocks:** either building it or deleting it.
     → `product-strategy-axes-2026-08-10.md`, open decision 4.
-14. **Does a goal ever gain an owner, a due date or a plan of steps?** The
-    minimal version shipped and deliberately left this undecided.
-    **Unblocks:** anything past the minimal goals screen.
-    → [`product-behaviour-backlog.md`](product-behaviour-backlog.md) §5.
 15. **Attention-check items.** Until they exist, "let the manager exclude some
     respondents" stays refused: a round publishes on exactly one basis of
     calculation (owner decision 2026-08-17). **Unblocks:** any per-respondent
@@ -189,10 +186,18 @@ research document waiting for a direction. None can be guessed.
     no-identifiable-record promise before the first connector is written.
     → [`organizational-domain-modules-research-2026-09-13.md`](organizational-domain-modules-research-2026-09-13.md)
     §10.
+27. **Does a manager record that a recommendation does not fit?** Today only
+    acceptance leaves a trace — a recommendation becomes a goal — and a
+    rejected one leaves nothing, so offline evaluation has no human label to
+    read. An explicit "not for us" with an optional reason is one table and
+    one button beside the one that tracks a goal. **Unblocks:** the first
+    human signal for `ai-analytics-service/evals`.
+    → [`contract-v7.1-addendum-review-2026-09-30.md`](contract-v7.1-addendum-review-2026-09-30.md)
+    §4.
 
 ## Methodology, for the owner together with the methodologist
 
-These four travel with item 6 and are listed separately because answering the
+These travel with item 6 and are listed separately because answering the
 mapping does not answer them.
 
 18. **Do the scoring bands stay as they are** once answers are normalised Likert
@@ -208,6 +213,15 @@ mapping does not answer them.
 21. **The six defects in the source document.** → §7.2 and §4; a proposed
     resolution for each, and six more found on reading the instrument, in the
     analysis §7.
+28. **Should the analysis name competing hypotheses rather than paragraphs?**
+    Structured output per dimension — a demand or a resource moved, the
+    questions that show it, an alternative reading — inside the eight
+    dimensions and inside one round, since analysis across rounds is refused.
+    It is new output semantics, so contract `8.0`, and it waits on item 6: the
+    JD-R side of each dimension is the methodologist's to confirm.
+    **Unblocks:** nothing yet; "no" closes it.
+    → [`contract-v7.1-addendum-review-2026-09-30.md`](contract-v7.1-addendum-review-2026-09-30.md)
+    §4.
 
 ## Decided or conditional — listed so they are not reopened
 
@@ -216,6 +230,14 @@ recorded as a considered hold, and each has cost a re-litigation at least once.
 
 - **AI analysis across rounds** — refused by the owner 2026-08-04. Deterministic
   deltas yes, cross-round narrative no.
+- **An owner, a due date or a plan of steps for a goal** — refused by the owner
+  2026-08-09; revisit only on evidence from real schools.
+  → `product-behaviour-backlog.md` §5.
+- **A number beside a goal** — refused by the owner 2026-08-09: a dimension's
+  delta is not the goal's result. Re-proposed on 2026-09-30 as an "outcome
+  check" and withdrawn uncommitted for this reason.
+  → `product-behaviour-backlog.md` §5;
+  [`contract-v7.1-addendum-review-2026-09-30.md`](contract-v7.1-addendum-review-2026-09-30.md) §5.
 - **Widening mutation scope to a second subject** — conditional, and nothing has
   asked for it. → `ROADMAP.md`, *Conditional, not scheduled*.
 - **Repeat-measurement reminders** — future work, and the proposal names the
