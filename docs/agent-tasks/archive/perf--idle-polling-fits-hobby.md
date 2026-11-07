@@ -5,8 +5,8 @@
 - Branch: `perf/idle-polling-fits-hobby`
 - Base branch: `main`
 - Base commit: `2835ccb`
-- Current HEAD: `2835ccb` plus the commit that carries this file
-- Status: committed, not pushed
+- Current HEAD: `5807fb4` on `main`, plus the commit that archives this file
+- Status: landed — the owner pushed `5807fb4` to `main` on 2026-11-07
 - Last updated: 2026-11-07
 - Last agent/tool: Claude Code
 
@@ -58,12 +58,14 @@ and the Usage page is dashboard-only.
 
 ## Completed
 
-- Code, test, env examples and documents as in Scope; one commit on this branch.
+- Code, test, env examples and documents as in Scope, in `5807fb4`, now on
+  `main`.
 
 ## Remaining
 
-- Push the branch and land it on `main` (owner action). The push rebuilds Render
-  (the `buildFilter` covers `ai-analytics-service/**`).
+- Not yet observed at archive time: the four GitHub Actions runs on `5807fb4`
+  were still in progress, and Render's `/health` still answered `commit:
+  3037cc7` — the rebuild the push triggers had not landed.
 - After the site is back: read Render's startup line, which should say `up to
   300.0s while the queue is empty`, and the Vercel Usage page a few days later.
 
@@ -106,5 +108,5 @@ local
 
 ## Next concrete step
 
-Owner: `git push origin perf/idle-polling-fits-hobby:main`, then read the Vercel
-Usage page to see which allowance ran out.
+None on this branch. Outside it: confirm Render's `/health` reads `5807fb4`, and
+read the Vercel Usage page to see which allowance ran out.
