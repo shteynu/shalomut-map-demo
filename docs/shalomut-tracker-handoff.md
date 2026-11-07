@@ -788,6 +788,21 @@ No real respondents, no production data; database contents are disposable.
 without anyone asking — observed many times, and the reason a "deployed lags
 main" claim is usually a stale document rather than a missing deploy.
 
+**The site is down, and the cause is the plan rather than the code.** Read
+2026-11-07: every request answers `402 Payment Required` with
+`X-Vercel-Error: DEPLOYMENT_DISABLED`. The account events say the scope went
+Hobby → Pro on 2026-10-11 (spend budget $50, set to pause projects) and back to
+Hobby by the owner on 2026-10-27; on Hobby an exhausted monthly allowance
+disables the deployment instead of billing for it. Which allowance ran out is
+on the dashboard's Usage page and was not read. The account also hosts
+`ngx-json-render`, which draws on the same allowance. A push does not bring the
+site back — the allowance resetting or a paid plan does — and until then the AI
+service cannot claim work either, since its claims go to this deployment.
+What this repository could do about it was the AI worker's idle polling, about
+17 000 invocations a day across three lanes at a 30 s ceiling: the ceiling is
+300 s since branch `perf/idle-polling-fits-hobby`, which takes effect on the
+Render build that push triggers.
+
 `GET /api/health/` is public and answers `status`, `commit` and
 `producedContractVersion`. Since `ca1c6c8` that makes "is the deployed code what
 I pushed?" one anonymous request instead of a dashboard reading, and

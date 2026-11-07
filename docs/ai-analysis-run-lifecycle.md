@@ -36,7 +36,7 @@ sequenceDiagram
     Note over DB: requestKey derived from the round's history;<br/>a partial unique index keeps one<br/>active run per round
     DB-->>C: run.id
 
-    loop poll every 2 s, widening to 30 s while empty
+    loop poll every 2 s, widening to 300 s while empty
         W->>C: POST /api/ai-analysis-runs/claim
         alt queue empty
             C-->>W: 204 No Content
@@ -79,15 +79,23 @@ work uses; every `204` doubles the next wait up to the idle ceiling
 side rather than on the database's: one claim is two indexed queries against a
 table that gains a row per run, but it is also a serverless invocation, and a
 flat two seconds spends about 43 000 of them a day — per slot — to be told
-there is nothing to do. Backing off to 30 s spends about 2 900. What it costs
-is up to half a minute before the first round of a quiet stretch begins, which
-is small against an analysis of roughly three minutes, and the same half minute
-the screen waiting for that analysis settles on between its own re-checks
-(*What the manager's screen does while it waits*).
+there is nothing to do. Backing off to 300 s spends about 290.
+
+The ceiling was 30 s until 2026-11-07 and is five minutes because of where Core
+runs. Vercel's Hobby plan, which the project is on since 2026-10-27, does not
+bill for a monthly allowance that runs out — it disables the deployment, and
+the site answered `402 DEPLOYMENT_DISABLED`. Billing for a quiet day at 30 s
+read about 17 000 function invocations, 0.11 hours of active CPU and 3.8
+GB-hours of memory across the three deployed lanes, which on its own runs
+close to the plan's monthly CPU allowance. What five minutes costs is up to
+five minutes before the first round of a quiet stretch begins, on top of an
+analysis of roughly three; the screen waiting for it keeps re-checking every
+half minute meanwhile (*What the manager's screen does while it waits*), and
+the stall verdict below still sits above that wait.
 
 Two consequences worth knowing. A worker that cannot reach Core backs off on
 the same curve, so an outage is not also a hammering. And an idle service is
-now quiet in the logs for half-minute stretches — the startup line reports both
+now quiet in the logs for five-minute stretches — the startup line reports both
 intervals so that silence can be read as the backoff rather than as a dead
 loop.
 
@@ -380,7 +388,7 @@ longer needs them to.
 | What | Value | Name | Where |
 | --- | --- | --- | --- |
 | Poll interval | 2 s | `AI_JOB_POLL_INTERVAL_SECONDS` | `ai-analytics-service/src/config.py` |
-| Idle poll ceiling | 30 s | `AI_JOB_POLL_MAX_INTERVAL_SECONDS` | `ai-analytics-service/src/config.py` |
+| Idle poll ceiling | 300 s | `AI_JOB_POLL_MAX_INTERVAL_SECONDS` | `ai-analytics-service/src/config.py` |
 | Heartbeat interval | 30 s | `AI_JOB_HEARTBEAT_INTERVAL_SECONDS` | `ai-analytics-service/src/config.py` |
 | Concurrent rounds per process | 1 by default, 3 deployed, clamped to 10 | `AI_JOB_POOL_SIZE` | `ai-analytics-service/src/config.py`, `render.yaml` |
 | Lease length | 90 s | `AI_ANALYSIS_JOB_LEASE_MS` | `src/lib/server/ai-analysis-worker.ts` |

@@ -370,11 +370,11 @@ sequenceDiagram
     Note over DB: requestKey детерминированный,&lt;br/&gt;частичный уникальный индекс держит&lt;br/&gt;один активный run на раунд
     DB-->>C: run.id
 
-    loop поллинг: 2 с, до 30 с на простое
+    loop поллинг: 2 с, до 300 с на простое
         W->>C: POST /api/ai-analysis-runs/claim
         alt очередь пуста
             C-->>W: 204 No Content
-            Note over W: пауза удваивается&lt;br/&gt;до потолка в 30 с
+            Note over W: пауза удваивается&lt;br/&gt;до потолка в 300 с
         else джоба найдена
             C->>DB: claimNext — условный UPDATE
             DB-->>C: state=running · attempt+1 · lease +90 с
@@ -576,7 +576,7 @@ stateDiagram-v2
         </thead>
         <tbody>
           <tr><td>Интервал поллинга</td><td class="num">2 с</td><td class="src">AI_JOB_POLL_INTERVAL_SECONDS</td><td class="src">config.py</td></tr>
-          <tr><td>Потолок поллинга на простое</td><td class="num">30 с</td><td class="src">AI_JOB_POLL_MAX_INTERVAL_SECONDS</td><td class="src">config.py</td></tr>
+          <tr><td>Потолок поллинга на простое</td><td class="num">300 с</td><td class="src">AI_JOB_POLL_MAX_INTERVAL_SECONDS</td><td class="src">config.py</td></tr>
           <tr><td>Интервал heartbeat</td><td class="num">30 с</td><td class="src">AI_JOB_HEARTBEAT_INTERVAL_SECONDS</td><td class="src">config.py</td></tr>
           <tr><td>Раундов одновременно в процессе</td><td class="num">1 · на деплое 3 · не больше 10</td><td class="src">AI_JOB_POOL_SIZE</td><td class="src">config.py · render.yaml</td></tr>
           <tr><td>Длина аренды</td><td class="num">90 с</td><td class="src">AI_ANALYSIS_JOB_LEASE_MS</td><td class="src">ai-analysis-worker.ts</td></tr>

@@ -414,7 +414,7 @@ def test_the_idle_ceiling_can_never_sit_below_the_poll_interval(monkeypatch):
     assert Settings().ai_job_poll_max_interval_seconds == 45.0
 
     monkeypatch.delenv("AI_JOB_POLL_MAX_INTERVAL_SECONDS")
-    assert Settings().ai_job_poll_max_interval_seconds == 30.0
+    assert Settings().ai_job_poll_max_interval_seconds == 300.0
 
 
 @pytest.mark.asyncio

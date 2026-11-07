@@ -272,7 +272,9 @@ while the queue answers `204`: it doubles after every empty poll and resets on
 the first claim, so an idle day costs Core thousands of invocations rather than
 tens of thousands. Each slot of `AI_JOB_POOL_SIZE` backs off on its own, which
 is also what makes the pool cost Core proportionally: three lanes idle at the
-ceiling are three claims every thirty seconds, not one.
+ceiling are three claims every five minutes, not one. The ceiling is five
+minutes because Core is on Vercel's Hobby plan, where an exhausted monthly
+allowance disables the deployment instead of billing for it.
 
 `AI_JOB_POOL_SIZE` is how many rounds one process analyses at once, each with
 its own lease, heartbeat and poll loop. It defaults to `1` and the deployment

@@ -131,20 +131,31 @@ class Settings:
         # between costs Core a serverless invocation and two queries to answer
         # `204`. The interval above is what a worker uses when there is work;
         # after an empty poll the wait doubles up to this ceiling and snaps
-        # back to the interval the moment a job is claimed. At 2 s → 30 s that
-        # is about 2 900 polls a day instead of 43 000, and it is charged per
+        # back to the interval the moment a job is claimed. At 2 s → 300 s that
+        # is about 290 polls a day instead of 43 000, and it is charged per
         # slot, since every lane of `AI_JOB_POOL_SIZE` polls on its own.
         #
+        # Five minutes rather than the thirty seconds it was until 2026-11-07,
+        # and the reason is a bill rather than taste. Core runs on Vercel's
+        # Hobby plan since 2026-10-27, where crossing a monthly allowance does
+        # not charge — it disables the deployment, and the site answered `402
+        # DEPLOYMENT_DISABLED`. Read from billing on a quiet day, three lanes at
+        # thirty seconds were about 17 000 function invocations, 0.11 hours of
+        # active CPU and 3.8 GB-hours of memory, which alone runs close to the
+        # plan's monthly CPU allowance before a single round is analysed. At
+        # five minutes the same idle day costs a tenth of that.
+        #
         # What it costs is up to one ceiling of delay before the first round of
-        # a quiet stretch starts — invisible next to an analysis of about three
-        # minutes that nothing notifies the manager about anyway. Setting it to
-        # the poll interval restores the old flat cadence; it can never be less,
-        # because a ceiling below the base would only be read as one.
+        # a quiet stretch starts: five minutes on top of an analysis of about
+        # three, which nothing notifies the manager about anyway and which
+        # Core's ten-minute stall verdict still clears. Setting it to the poll
+        # interval restores the old flat cadence; it can never be less, because
+        # a ceiling below the base would only be read as one.
         self.ai_job_poll_max_interval_seconds: float = max(
             self.ai_job_poll_interval_seconds,
             min(
                 300.0,
-                float(os.getenv("AI_JOB_POLL_MAX_INTERVAL_SECONDS", "30.0")),
+                float(os.getenv("AI_JOB_POLL_MAX_INTERVAL_SECONDS", "300.0")),
             ),
         )
         # Core leases for 90 seconds. Capping heartbeats at 60 seconds leaves a

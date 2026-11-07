@@ -6,7 +6,7 @@ export const AI_ANALYSIS_JOB_MAX_ATTEMPTS = 3;
  * the queue stalled.
  *
  * Ten minutes, and every part of that is a real wait rather than a margin for
- * comfort. The worker's idle poll widens to thirty seconds
+ * comfort. The worker's idle poll widens to five minutes
  * (`AI_JOB_POLL_MAX_INTERVAL_SECONDS`), so a live consumer is late by that much
  * at worst. The rest is the free Render plan: an instance sleeps after fifteen
  * minutes without *inbound* traffic and its own polling is outbound, so a
