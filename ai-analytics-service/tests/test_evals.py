@@ -17,8 +17,12 @@ from evals.corpus import (
     CORPUS_CONTRACT_VERSION,
     LIKERT_5,
     LIKERT_7,
+    PRIVACY_THRESHOLD,
     QUESTION_TEXTS_HEBREW,
     QUESTIONS_HEBREW,
+    REALISTIC_CASES,
+    REALISTIC_CASES_PATH,
+    SYNTHETIC_CASES,
     case_for_round_id,
     questions_for,
 )
@@ -621,6 +625,85 @@ def test_emitting_inputs_writes_one_file_per_case(tmp_path, capsys):
     capsys.readouterr()
     written = sorted(path.stem for path in tmp_path.glob("*.json"))
     assert written == sorted(case.case_id for case in CASES)
+
+
+# --- the realistic cases are real rounds, and carry nothing else ------------
+
+
+def test_the_realistic_cases_are_loaded_beside_the_synthetic_ones():
+    assert REALISTIC_CASES
+    assert len(CASES) == len(SYNTHETIC_CASES) + len(REALISTIC_CASES)
+    assert len(CASES_BY_ID) == len(CASES), "case ids must be unique"
+
+
+@pytest.mark.parametrize(
+    "case", REALISTIC_CASES, ids=[case.case_id for case in REALISTIC_CASES]
+)
+def test_a_realistic_case_is_a_round_everyone_answered_in_full(case):
+    """Every statement has the round's response count, at or above the threshold.
+
+    The generator keeps only teachers who answered every statement, so a
+    question answered by fewer people than the round would mean a row slipped
+    through that a real round — where everyone is shown everything — cannot
+    have.
+    """
+    assert case.total_responses >= PRIVACY_THRESHOLD
+    for dimension_id, spec in case.dimensions.items():
+        assert spec.observed, dimension_id
+        for observed in spec.observed:
+            assert observed.response_count == case.total_responses
+            assert sum(observed.spread) == observed.response_count
+
+
+@pytest.mark.parametrize(
+    "case", REALISTIC_CASES, ids=[case.case_id for case in REALISTIC_CASES]
+)
+def test_a_realistic_stone_is_what_core_would_pool_from_its_statements(case):
+    # Core pools every answer and rounds once; the case stores the per-question
+    # averages already rounded, so the reconstruction can be half a point off
+    # per statement and no more.
+    for dimension_id, spec in case.dimensions.items():
+        weighted = sum(o.score * o.response_count for o in spec.observed) / sum(
+            o.response_count for o in spec.observed
+        )
+        assert abs(weighted - spec.score) <= 1.0, dimension_id
+
+
+def test_the_realistic_cases_differ_inside_a_dimension_as_real_staff_do():
+    """The reason they exist: an invented dimension repeats one average and one spread."""
+    for case in REALISTIC_CASES:
+        varied = [
+            dimension_id
+            for dimension_id, spec in case.dimensions.items()
+            if len({(o.score, o.spread) for o in spec.observed}) > 1
+        ]
+        assert varied, case.case_id
+
+
+def test_every_realistic_demand_statement_names_what_it_is_about():
+    for case in REALISTIC_CASES:
+        for question in (
+            q for d in AI_ANALYTICS_DIMENSION_IDS for q in questions_for(case, d)
+        ):
+            if question.polarity == "negative":
+                assert question.subjects, question.text
+
+
+def test_the_realistic_cases_file_carries_no_identifier():
+    """Aggregates and the rule that picked the school — never which school."""
+    document = json.loads(REALISTIC_CASES_PATH.read_text(encoding="utf-8"))
+    allowed_case = {"caseId", "challenge", "totalResponses", "dimensions"}
+    allowed_question = {
+        "source", "text", "polarity", "subjects", "score", "spread", "responseCount",
+    }
+    for entry in document["cases"]:
+        assert set(entry) == allowed_case
+        for spec in entry["dimensions"].values():
+            assert set(spec) == {"score", "questions"}
+            for question in spec["questions"]:
+                assert set(question) == allowed_question
+                # `source` is the TALIS item code, not a respondent or school.
+                assert question["source"].startswith("TT4G")
 
 
 # --- against a payload nobody wrote for these graders -----------------------

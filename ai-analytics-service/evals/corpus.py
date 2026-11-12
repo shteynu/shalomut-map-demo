@@ -1,7 +1,15 @@
-"""Synthetic rounds that are hard to write well about.
+"""Rounds that are hard to write well about.
 
-Every case is aggregate-only and invented: no respondent, no school, no real
-answer is represented here, and none can be. What varies between cases is the
+Two kinds, and every case is aggregate-only either way. The nine synthetic
+cases are invented: no respondent, no school, no real answer is represented in
+them. The realistic cases in `realistic_cases.json` are derived from real
+answers — the teachers of one TALIS 2024 school in Israel each, read as a round
+of a short questionnaire — by `research/external-microdata/build_eval_cases.py`,
+which keeps only rounded aggregates over at least ten people and no school or
+teacher identifier. They exist because an invented case gives every statement
+of a dimension the same average and the same spread; a real staff does not.
+
+What varies between cases is the
 shape of the evidence — how the scores sit against each other, how the answers
 spread inside one question, how many questions a dimension has, and since
 contract `7.0` which scale a statement was answered on and which way it points
@@ -17,6 +25,7 @@ this is the point to emit shared JSON under `contracts/fixtures/`.
 import hashlib
 import json
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from src.contracts import (
@@ -192,8 +201,23 @@ class DimensionSpec:
     score: float
     # green/yellow/red counts per question. A spread that sums to the response
     # count but sits at the two ends is the polarization an average hides.
-    spread: Tuple[int, int, int]
+    # Unused, and left empty, when the dimension carries observed questions.
+    spread: Tuple[int, ...] = ()
     question_count: int = 2
+    # Statements as a real round answered them, each with its own average,
+    # spread and response count. When present they replace the question bank
+    # and `spread`, and `score` must be what Core would pool from them.
+    observed: Tuple["ObservedQuestion", ...] = ()
+
+
+@dataclass(frozen=True)
+class ObservedQuestion:
+    """One statement of a realistic case: what a real staff answered to it."""
+
+    question: QuestionSpec
+    score: float
+    spread: Tuple[int, int, int]
+    response_count: int
 
 
 @dataclass(frozen=True)
@@ -215,6 +239,39 @@ class CorpusCase:
 
         for dimension_id in AI_ANALYTICS_DIMENSION_IDS:
             spec = self.dimensions[dimension_id]
+            if spec.observed:
+                dimension_scores[dimension_id] = {
+                    "dimensionId": dimension_id,
+                    "averageScore": spec.score,
+                    "computedStatus": status_for(spec.score),
+                    "responseCount": self.total_responses,
+                }
+                for index, observed in enumerate(spec.observed):
+                    if sum(observed.spread) != observed.response_count:
+                        raise ValueError(
+                            f"{self.case_id}/{dimension_id}/q{index + 1}: spread "
+                            f"{observed.spread} does not sum to "
+                            f"{observed.response_count} responses"
+                        )
+                    question_id = f"{dimension_id}-q{index + 1}"
+                    question = observed.question
+                    green, yellow, red = observed.spread
+                    questions.append((question_id, dimension_id, question.text))
+                    question_aggregates[question_id] = {
+                        "questionId": question_id,
+                        "dimensionId": dimension_id,
+                        "questionText": question.text,
+                        "averageScore": observed.score,
+                        "responseCount": observed.response_count,
+                        "scoreDistribution": {
+                            "green": green,
+                            "yellow": yellow,
+                            "red": red,
+                        },
+                        "scaleId": question.scale_id,
+                        "polarity": question.polarity,
+                    }
+                continue
             if sum(spec.spread) != self.total_responses:
                 # Caught here rather than by the contract parser, so the case
                 # that is wrong is named instead of the question it produced.
@@ -416,6 +473,54 @@ CASES: Tuple[CorpusCase, ...] = (
     ),
 )
 
+SYNTHETIC_CASES: Tuple[CorpusCase, ...] = CASES
+
+REALISTIC_CASES_PATH = Path(__file__).with_name("realistic_cases.json")
+
+
+def _realistic_case(entry: Dict[str, object]) -> CorpusCase:
+    dimensions: Dict[str, DimensionSpec] = {}
+    for dimension_id, spec in entry["dimensions"].items():
+        observed = tuple(
+            ObservedQuestion(
+                question=QuestionSpec(
+                    text=question["text"],
+                    # TALIS answers on four points and the contract has no
+                    # four-point scale; the nearest the instrument has is
+                    # named, and the generator's docstring says what that
+                    # costs.
+                    scale_id=LIKERT_5,
+                    polarity=question["polarity"],
+                    subjects=tuple(question["subjects"]),
+                ),
+                score=float(question["score"]),
+                spread=tuple(question["spread"]),
+                response_count=int(question["responseCount"]),
+            )
+            for question in spec["questions"]
+        )
+        dimensions[dimension_id] = DimensionSpec(
+            score=float(spec["score"]),
+            question_count=len(observed),
+            observed=observed,
+        )
+    return CorpusCase(
+        case_id=entry["caseId"],
+        challenge=entry["challenge"],
+        dimensions=dimensions,
+        total_responses=int(entry["totalResponses"]),
+    )
+
+
+def load_realistic_cases(path: Path = REALISTIC_CASES_PATH) -> Tuple[CorpusCase, ...]:
+    document = json.loads(path.read_text(encoding="utf-8"))
+    return tuple(_realistic_case(entry) for entry in document["cases"])
+
+
+REALISTIC_CASES: Tuple[CorpusCase, ...] = load_realistic_cases()
+
+CASES = SYNTHETIC_CASES + REALISTIC_CASES
+
 CASES_BY_ID: Dict[str, CorpusCase] = {case.case_id: case for case in CASES}
 
 
@@ -439,6 +544,8 @@ def questions_for(case: CorpusCase, dimension_id: str) -> List[QuestionSpec]:
     positive one — and carries no demand for `polarity_reading` to read.
     """
     spec = case.dimensions[dimension_id]
+    if spec.observed:
+        return [observed.question for observed in spec.observed]
     bank = QUESTIONS_HEBREW[dimension_id]
     return [bank[index % len(bank)] for index in range(spec.question_count)]
 

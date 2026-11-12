@@ -39,10 +39,31 @@ A score runs 0.0 to 1.0 and is only ever a summary of `measured`. Read
 
 ## The corpus
 
-Nine synthetic rounds in `corpus.py`, aggregate-only and invented. No
-respondent, school or real answer is represented, and none can be. Each case
-carries a `challenge` line saying what an analysis of it has to get right;
-read that first when a grader fires.
+Two kinds of case, aggregate-only both. Each carries a `challenge` line saying
+what an analysis of it has to get right; read that first when a grader fires.
+
+**Nine synthetic rounds** in `corpus.py`, invented. No respondent, school or
+real answer is represented in them.
+
+**Four realistic rounds** in `realistic_cases.json`, derived from real answers:
+each is the teachers of one Israeli school in the OECD TALIS 2024 public-use
+file who answered every statement of a short questionnaire — TALIS items,
+translated into Hebrew, two or three per stone. The averages, green/yellow/red
+spreads and response counts are those teachers' own; the school is chosen by a
+stated rule (the most ordinary school, the most split staff, the weakest
+management stone, the most green stones), and neither the school nor any
+teacher is identifiable from the file. They exist because a synthetic
+dimension repeats one average and one spread on every statement, and a real
+staff never does: in `talis-most-green`, two change-management statements of
+the same red stone average 5 and 87.
+
+The realistic file is generated, not written:
+`research/external-microdata/build_eval_cases.py` rebuilds it from the
+downloaded TALIS file, and `--check` compares. Two things to know before
+reading a report on them. TALIS answers on four points, and the contract has no
+four-point scale, so the statements declare `likert-5-extent`; on four points
+"agree" normalises to 67, which the bands call yellow. And the Hebrew is this
+corpus's translation, not the wording Israeli teachers read in TALIS.
 
 The corpus is contract `7.0` input since 2026-09-12 (`6.0` before that). Every
 dimension carries one statement worded the way the dimension is good and one

@@ -169,6 +169,17 @@ under "Live plans" above:
   1–7 round whose twelve midpoint answers are published as twelve "yellow".
   **Not for implementation**: three options with no winner declared, and a
   recommendation that is the agent's rather than an owner decision;
+- [`external-microdata-findings-2026-11-12.md`](external-microdata-findings-2026-11-12.md)
+  — dated study, in Russian, that reads openly licensed respondent-level
+  files — TALIS 2024 Israel (3 227 teachers, 196 schools) and the Finnish
+  Teachers' Occupational Wellbeing Study — through the product's own scoring
+  rule. Answers three questions the repository had answered from memory or
+  invented data: where real school stones sit against 75/50 (mostly yellow,
+  red rare), how much a stone moves at n = 10–30 and between two rounds of one
+  staff, and whether the eval corpus can carry real-derived cases (it now
+  does: `ai-analytics-service/evals/realistic_cases.json`). Code and
+  reproduction in `research/external-microdata/`. **Not for implementation**:
+  no band, threshold or contract changes, three owner questions at the end;
 - [`organizational-domain-modules-research-2026-09-13.md`](organizational-domain-modules-research-2026-09-13.md)
   — dated read-only study, in Russian, of whether eight "organizational
   domain" modules — delivery risk, team overload, bottlenecks, organizational
