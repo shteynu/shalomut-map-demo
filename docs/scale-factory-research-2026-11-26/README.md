@@ -18,6 +18,7 @@ Written in Russian and English as produced; the scale cards are YAML.
 | [`cards/`](cards/) | 16 scale cards: SMBM, WHO-5, UWES, COPSOQ III, HSE Indicator Tool, QWI, OCS, ICAWS, Rizzo RC/RA, BITS, Edmondson psychological safety, SPOS, TIS-6, Global Job Embeddedness, NSQ, newcomer-adjustment indicators |
 | [`sources-methodology.md`](sources-methodology.md) | 75 sources on scale development, item writing, translation and adaptation, and validation |
 | [`sources-theory.md`](sources-theory.md) | 82 sources on the theory of nine constructs and on psychosocial-risk frameworks |
+| [`free-alternatives-theory.md`](free-alternatives-theory.md) | Legal free alternatives for the 49 paid or library-only rows of the theory list: 14 same text free (6 partial), 33 substitutes, 2 none; ISO 45003 stays paid |
 | [`skills-plan.md`](skills-plan.md) | Plan of 34 agent skills in three layers (universal, domain, project binding), with phases |
 | [`adr-e9-retrieval-contract.md`](adr-e9-retrieval-contract.md) | Draft ADR: the contract for searching the literature (fragment ids as text spans, `search` / `get` / `verify_quote` / `list_sources`, normalization, evaluation set). The owner implements the search |
 | [`agent-pipeline.html`](agent-pipeline.html) | The same plan drawn: roles, human decisions, item statuses, engineering team, skill layers |
