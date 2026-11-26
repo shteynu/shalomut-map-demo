@@ -99,6 +99,8 @@ td.dep { font-family: var(--mono); font-size: 12px; color: var(--muted); white-s
 .ku { color: var(--agent); } .ke { color: var(--eng); } .kd { color: var(--fg); } .kp { color: var(--human); }
 .note { color: var(--muted); font-size: 13.5px; }
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.rules.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.note code { font-family: var(--mono); font-size: 12.5px; }
 .rules li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; font-size: 14px; min-width: 0; }
 .rules b { font-weight: 600; }
 b.own { color: var(--human); font-weight: 600; }
@@ -110,7 +112,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
 <div class="wrap">
   <header>
     <h1>Агентный конвейер шкал</h1>
-    <p class="lede">Как пункт опросника проходит путь от источника до каталога: кто его пишет, кто проверяет и где решение остаётся за человеком. Ниже отдельно — инженерная команда, которая строит сам сервис, и план дерева скиллов для всех ролей.</p>
+    <p class="lede">Как пункт опросника проходит путь от источника до каталога: кто его пишет, кто проверяет и где решение остаётся за человеком. Ниже отдельно — инженерная команда, которая строит сам сервис, план дерева скиллов для всех ролей и режим, в котором Claude доводит работу до конца без вас у компьютера.</p>
     <div class="legend" aria-label="Обозначения">
       <span><i class="sw a"></i>агент производства</span>
       <span><i class="sw e"></i>агент инженерной команды</span>
@@ -526,7 +528,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
 
     <div class="sub">
       <h3>Как универсальный слой остаётся универсальным</h3>
-      <ul class="rules">
+      <ul class="rules two">
         <li><b>Словарь запрещённых слов</b><span>Гейт не пускает в U и E слова «шкала», «пункт», «школа», «учитель». Доменный пример — только в references с пометкой.</span></li>
         <li><b>Правило второго потребителя</b><span>Скилл пишется без доменных слов сразу, но проверенным считается, когда второй проект берёт его без правок.</span></li>
         <li><b>Механизм в U, конкретика в P</b><span>Имя человека, путь или модель в универсальном скилле значит, что это место привязки.</span></li>
@@ -563,6 +565,124 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <li>Утвердить контракт поиска E9 до того, как вы начнёте писать RAG.</li>
         <li>Признаётся ли агентская панель там, где инструмент будет использоваться: для опросов в израильских школах, вероятно, нужен ответственный исследователь-человек и разрешение Главного учёного; клиент или публикация обычно требуют панель из людей.</li>
       </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Режим работы</h2>
+    <p>Цель — не сидеть у компьютера и не открывать сессии заново. Claude доводит работу до конца сам, а то, что могут сделать только люди, собирается в конце. Опора — не одна бесконечная сессия, а репозиторий: <b>состояние живёт в git, сессия заменяема</b>.</p>
+    <figure>
+      <div class="scroll">
+      <svg class="wide" viewBox="0 0 760 320" role="img" aria-label="Сессия-координатор даёт роль субагентам, проверяет результат и коммитит в репозиторий, затем берёт следующий шаг. Если нужно решение человека, оно принимается предварительно и попадает в очередь решений; если работа заблокирована, приходит уведомление. Новая сессия продолжает с того же места, читая репозиторий.">
+        <defs>
+          <marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m5h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mkh" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <!-- loop -->
+        <polyline class="er" points="630,44 630,22 110,22 110,42" marker-end="url(#m5a)"/>
+        <text class="la" x="370" y="16" text-anchor="middle">следующий шаг — сразу или по расписанию</text>
+        <!-- row 1 -->
+        <g class="n-a"><rect x="20" y="44" width="180" height="50" rx="6"/></g>
+        <text class="t" x="110" y="66" text-anchor="middle">Сессия-координатор</text>
+        <text class="s" x="110" y="83" text-anchor="middle">ведёт план по фазам</text>
+        <g class="n-a"><rect x="270" y="44" width="180" height="50" rx="6"/></g>
+        <text class="t" x="360" y="66" text-anchor="middle">Субагенты</text>
+        <text class="s" x="360" y="83" text-anchor="middle">по ролям, в фоне</text>
+        <g class="n-c"><rect x="520" y="44" width="220" height="50" rx="6"/></g>
+        <text class="t" x="630" y="66" text-anchor="middle">Проверка и коммит</text>
+        <text class="s" x="630" y="83" text-anchor="middle">гейты, затем push</text>
+        <line class="e" x1="200" y1="69" x2="268" y2="69" marker-end="url(#m5)"/>
+        <text class="l" x="234" y="61" text-anchor="middle">роль, вход</text>
+        <line class="e" x1="450" y1="69" x2="518" y2="69" marker-end="url(#m5)"/>
+        <text class="l" x="484" y="61" text-anchor="middle">результат</text>
+        <!-- queue path -->
+        <polyline class="e" points="535,94 535,119 360,119 360,142" marker-end="url(#m5)"/>
+        <text class="l" x="372" y="135">нужен человек</text>
+        <g class="n-a"><rect x="270" y="144" width="180" height="50" rx="20"/></g>
+        <text class="ta" x="360" y="166" text-anchor="middle">Очередь решений</text>
+        <text class="s" x="360" y="183" text-anchor="middle">предварительные решения</text>
+        <line class="e" x1="360" y1="194" x2="360" y2="240" marker-end="url(#m5)"/>
+        <!-- git -->
+        <line class="e" x1="575" y1="94" x2="575" y2="240" marker-end="url(#m5)"/>
+        <text class="l" x="583" y="222">коммит и push</text>
+        <g class="n-d"><rect x="20" y="242" width="720" height="60" rx="6"/></g>
+        <text class="t" x="36" y="266">Репозиторий проекта</text>
+        <text class="s" x="36" y="286">AGENTS.md · план · файл задачи на ветку · журнал решений · очередь решений · settings.json</text>
+        <!-- block -->
+        <line class="eh" x1="690" y1="94" x2="690" y2="142" marker-end="url(#m5h)"/>
+        <text class="lh" x="682" y="122" text-anchor="end">блок</text>
+        <g class="n-h"><rect x="610" y="144" width="130" height="50" rx="20"/></g>
+        <text class="ht" x="675" y="166" text-anchor="middle">Уведомление</text>
+        <text class="s" x="675" y="183" text-anchor="middle">вам в приложение</text>
+        <!-- new session -->
+        <g class="n-x"><rect x="20" y="144" width="180" height="50" rx="6"/></g>
+        <text class="t" x="110" y="166" text-anchor="middle">Новая сессия</text>
+        <text class="s" x="110" y="183" text-anchor="middle">если старая закончилась</text>
+        <line class="e" x1="110" y1="240" x2="110" y2="196" marker-end="url(#m5)"/>
+        <text class="l" x="120" y="222">AGENTS.md + файл задачи</text>
+        <line class="e" x1="110" y1="144" x2="110" y2="96" marker-end="url(#m5)"/>
+        <text class="l" x="120" y="124">продолжает</text>
+      </svg>
+      </div>
+      <figcaption>Каждый законченный шаг оказывается в репозитории до того, как начнётся следующий, поэтому контейнер можно потерять, а сессию — заменить. Решение, которое принадлежит человеку, не останавливает работу: оно принимается предварительно и ждёт в очереди. Останавливает только блокировка, и тогда вы получаете уведомление.</figcaption>
+    </figure>
+
+    <ul class="rules two">
+      <li><b>Предварительное не выдаётся за проверенное</b><span>Ни в файлах, ни в отчётах. Если вы отклоняете раннее решение, агенты переделывают всё, что от него зависит.</span></li>
+      <li><b>Блокировка — остановка, а не обход</b><span>Сеть, разрешение или отказ: сессия останавливается и присылает уведомление. Выдуманных результатов нет.</span></li>
+      <li><b>Многоагентные сценарии — по согласию</b><span>Скриптовые workflow запускаются, только когда вы так написали: они дорогие по токенам.</span></li>
+      <li><b>Параллельно — только в разных ветках</b><span>Соседняя облачная сессия, например инженерная, работает на своей ветке со своим файлом задачи.</span></li>
+    </ul>
+
+    <div class="sub">
+      <h3>Что Claude делает до конца сам</h3>
+      <ul class="roles" aria-label="Что делает Claude">
+        <li><span class="num">·</span><span>Все скиллы дерева, гейт дерева, эталонные наборы</span></li>
+        <li><span class="num">·</span><span>Сервис с тестами и заглушку поиска по контракту E9</span></li>
+        <li><span class="num">·</span><span>Пулы пунктов на трёх языках с рецензиями, переводами и отчётами персон</span></li>
+        <li><span class="num">·</span><span>Каталог и наборы</span></li>
+        <li><span class="num">·</span><span>Код анализа, проверенный на синтетических данных с известным ответом</span></li>
+        <li><span class="num">·</span><span>Письма правообладателям, протокол пилота с критериями, сценарий интервью — черновики</span></li>
+        <li><span class="num">·</span><span><b>Итоговый пакет</b>: очередь решений, что проверено, что предварительно, что заблокировано и почему</span></li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <h3>Что остаётся людям</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Что</th><th>Кто</th><th>Когда</th></tr></thead>
+        <tbody>
+          <tr><td>Поиск по литературе (RAG) по контракту E9</td><td>вы</td><td>параллельно, в своём темпе</td></tr>
+          <tr><td>Просмотр очереди решений</td><td>вы</td><td>в конце</td></tr>
+          <tr><td>Калибровка панели методологов и аудит пакета</td><td>методолог-человек</td><td>в конце, две разовые задачи</td></tr>
+          <tr><td>Допуск к пилоту</td><td>вы</td><td>в конце</td></tr>
+          <tr><td>Когнитивные интервью и пилот</td><td>живые люди</td><td>после допуска</td></tr>
+          <tr><td>Отправка писем правообладателям</td><td>вы</td><td>в конце</td></tr>
+          <tr><td>Ключ API, если сервис сам вызывает модели в рабочем режиме</td><td>вы</td><td>в конце; код и тесты от него не зависят</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Когда придут данные пилота, анализ и отбор пунктов снова идут агентам; подтверждение остаётся за вами.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Что нужно от вас в начале, один раз</h3>
+      <ol class="open">
+        <li>Создать приватный репозиторий проекта и прислать название: из сессии его создать нельзя.</li>
+        <li>Выбрать режим Auto в списке рядом с полем ввода, если организация его разрешает.</li>
+        <li>Разрешить автономную работу: многоагентные сценарии по плану и продолжение по расписанию, пока план не закончен.</li>
+      </ol>
+    </div>
+
+    <div class="sub">
+      <h3>Ограничения</h3>
+      <ul class="rules two">
+        <li><b>Контекст</b><span>Длинный разговор сжимается, детали теряются. Всё нужное для продолжения — в репозитории, не в чате.</span></li>
+        <li><b>Контейнер временный</b><span>После простоя его забирают. Коммит и push — после каждого законченного шага.</span></li>
+        <li><b>Разрешения</b><span>Правки файлов идут без вопросов; Auto снимает вопросы с большинства команд; постоянные разрешения — в settings.json. Часть действий всё равно ждёт вас.</span></li>
+        <li><b>Расход</b><span>Объём большой, токенов уходит много.</span></li>
+      </ul>
+      <p class="note">Сейчас материалы хранятся в ветке <code>claude/brave-lamport-j5pflg</code> репозитория Shalomut. Первый шаг после создания нового репозитория — перенести туда папку одним коммитом.</p>
     </div>
   </section>
 </div>

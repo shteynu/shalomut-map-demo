@@ -22,7 +22,7 @@ Written in Russian and English as produced; the scale cards are YAML.
 | [`free-alternatives-methodology.md`](free-alternatives-methodology.md) | Legal free alternatives for the 41 paid or library-only rows of the methodology list: 4 same text free, 10 publisher sample chapters, 17 substitutes, 10 none; none of the five essentials is paid |
 | [`skills-plan.md`](skills-plan.md) | Plan of 35 agent skills in three layers (universal, domain, project binding), with phases and the working mode: state lives in Git, the session is replaceable, human decisions are deferred to a queue |
 | [`adr-e9-retrieval-contract.md`](adr-e9-retrieval-contract.md) | Draft ADR: the contract for searching the literature (fragment ids as text spans, `search` / `get` / `verify_quote` / `list_sources`, normalization, evaluation set). The owner implements the search |
-| [`agent-pipeline.html`](agent-pipeline.html) | The same plan drawn: roles, human decisions, item statuses, engineering team, skill layers |
+| [`agent-pipeline.html`](agent-pipeline.html) | The same plan drawn: roles, human decisions, item statuses, engineering team, skill layers, working mode |
 
 ## How far to trust it
 
