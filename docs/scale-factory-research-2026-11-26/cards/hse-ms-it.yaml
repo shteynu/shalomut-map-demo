@@ -1,0 +1,81 @@
+id: hse-ms-it
+name: HSE Management Standards Indicator Tool
+abbreviation: MSIT (also HSE-MS IT, HSE Indicator Tool)
+authors: [Cousins R., Mackay C. J., Clarke S. D., Kelly C., Kelly P. J., McCaig R. H.]
+original_publication:
+  citation: "Cousins, R., Mackay, C. J., Clarke, S. D., Kelly, C., Kelly, P. J., & McCaig, R. H. (2004). 'Management Standards' and work-related stress in the UK: Practical development. Work & Stress, 18(2), 113-136."
+  doi_or_url: "https://doi.org/10.1080/02678370410001734322 (author copy on HSE site: https://hse.gov.uk/STRESS/assets/docs/techpart2.pdf)"
+construct: "Employee-reported exposure to seven psychosocial work-environment hazards defined by the UK HSE Management Standards (demands, control, managerial support, peer support, relationships, role, change). Designed as an organisation-level risk-assessment indicator, not an individual diagnostic."
+does_not_measure: "Stress, strain or wellbeing outcomes (no symptom items). It measures working conditions; HSE recommends pairing it with outcome data (absence, turnover) and focus groups. Houdmont (2025) also notes it omits occupation-specific hazards and remote/hybrid work aspects."
+subscales:
+  - {name: Demands, items: 8}
+  - {name: Control, items: 6}
+  - {name: Managerial support, items: 5}
+  - {name: Peer support, items: 4}
+  - {name: Relationships, items: 4}
+  - {name: Role, items: 5}
+  - {name: Change, items: 3}
+items_total: 35
+short_forms:
+  - name: "MSIT brief version (items with factor loading >= .65 retained; Demands 4, Control 4, Relationships 2, Role 3, other scales unchanged)"
+    items: 25
+    citation: "Edwards, J., & Webster, S. (2012). Psychosocial risk assessment: Measurement invariance of the UK Health and Safety Executive's Management Standards Indicator Tool across public and private sector organizations. Work & Stress, 26, 130-142. Concurrent validity vs full form: Houdmont, Randall, Kerr & Addley (2013), Work & Stress 27(4), 403-412, https://doi.org/10.1080/02678373.2013.843607"
+    url: "https://eprints.whiterose.ac.uk/id/eprint/144828/"
+  - name: "First-pass screening tool (8 asterisked items in Cousins et al. 2004 Figure 6)"
+    items: 8
+    citation: "Cousins et al. (2004), Work & Stress 18(2), 113-136, section 4.3.1"
+    url: "https://hse.gov.uk/STRESS/assets/docs/techpart2.pdf"
+response_format:
+  points: 5
+  anchors: "Items 1-23: 1 = never, 2 = seldom, 3 = sometimes, 4 = often, 5 = always. Items 24-35: strongly disagree / disagree / neutral / agree / strongly agree (scored 1-5). Negatively worded items are reverse scored so that 5 = favourable (standard met), 1 = poor."
+  type: other   # mixed: frequency (items 1-23) + agreement (items 24-35)
+instruction_time_frame: "it is important that your responses reflect your work in the last six months"
+validated_population: "Development (Cousins et al. 2004): 100-item pool piloted in Children and Family Services Division of Hertfordshire County Council, UK (16,016 questionnaires sent, N = 3,147 returned, ~19.5% response); EFA on random 50% split, structure re-checked across age, gender, occupation and early/late responders. Later large-scale UK work: Edwards et al. (2008) organisational-level CFA; Edwards & Webster (2012) public (N = 59,636) vs private (N = 7,589) sector invariance and norms; Houdmont et al. (2013) N = 20,406 civil servants and police."
+reliability_original: "Cousins et al. (2004) Table 1 Cronbach's alpha as extracted from the HSE-hosted PDF: Demands .89, Control .78, Managerial support .87, Peer support .81, Relationships .78, Role .83, Change .83 (table layout parsed from PDF text; check against the published table). Houdmont et al. (2013), three UK samples: Demands .84-.87, Control .80-.84, Relationships .74-.78, Role .82-.85. Houdmont (2025) review: alpha per area 'consistently acceptable (>0.70) across studies'."
+estimated_minutes: 13   # HSE-publicised average per Houdmont et al. 2013; HSE's own cover-letter template says "about 15 minutes" incl. demographics
+languages:
+  en:
+    status: original
+    citation: "HSE Management Standards Indicator Tool (questionnaire) and User Manual, Health and Safety Executive"
+    url: "https://www.hse.gov.uk/stress/assets/docs/indicatortool.pdf"
+    notes: "UK English. Psychometrics: Cousins et al. 2004; Edwards et al. 2008 (Work & Stress 22(2), 96-107, doi 10.1080/02678370802166599); Edwards & Webster 2012 (measurement invariance public vs private sector, good fit for 35- and 25-item versions)."
+  he:
+    status: not_found
+    citation: null
+    url: null
+    notes: "HSE's official 'Resources in other languages' page (updated 2021-05-11) lists 18 non-English versions (Arabic, Bengali, Chinese, Farsi, Gujarati, Hindi, Hungarian, Kurdish, Pashto, Polish, Portuguese, Punjabi, Russian, Spanish, Tamil, Turkish, Urdu, Welsh); Hebrew is not among them. No Hebrew translation or Israeli validation study found."
+  ru:
+    status: translated_unvalidated
+    citation: "Official HSE Russian-language version of the Indicator Tool (HSE, no date/translator stated)"
+    url: "https://www.hse.gov.uk/stress/assets/docs/russian.pdf"
+    notes: "HSE-published translation; same 35 items, same mixed frequency/agreement format and reverse-keying. No psychometric validation of a Russian-language MSIT found. A 2025 Russian WDQ adaptation paper (cyberleninka) only mentions the HSE tool in a review table. Quality concern noted on reading the PDF: the Russian rendering of the control item about having a say in one's work speed (item 10) appears to shift meaning toward 'expressing a preference'; a back-translation review is advisable before use."
+license:
+  commercial_use: free
+  permission_required: false
+  owner_or_contact: "Health and Safety Executive (Crown copyright); copyright enquiries via the HSE copyright mailbox listed on https://www.hse.gov.uk/help/copyright.htm"
+  terms_url: "https://www.hse.gov.uk/help/copyright.htm ; https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  terms_quote: "HSE: 'You may re-use the Crown material featured on this website free of charge in any format or medium, under the terms of the Open Government Licence.' OGL v3.0: 'You are free to ... exploit the Information commercially and non-commercially for example, by combining it with other Information, or by including it in your own product or application.' Conditions: attribution ('Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence'); OGL grants no right to imply official status or HSE endorsement; the HSE logo cannot be reproduced without prior written permission."
+item_text_availability: "Free PDF on the HSE site (https://www.hse.gov.uk/stress/assets/docs/indicatortool.pdf), Welsh and 17 other language PDFs at https://www.hse.gov.uk/stress/standards/languages/index.htm, Excel Analysis Tool at https://www.hse.gov.uk/stress/assets/docs/analysistool.xls. Item-to-scale mapping in Cousins et al. 2004 Figure 6 / Table 1. The 25-item brief version is not on the HSE site (Houdmont 2025); item selection is in Edwards & Webster 2012."
+notes: "Direction of scoring is the reverse of most stress scales: higher = better working conditions (5 = standard met). Mixed response formats within one instrument (frequency then agreement), so do not re-anchor items when embedding. HSE's guidance for 'pick and mix' use: keep question wording, scoring system and item order the same, and note that some items are reverse scored; HSE explicitly contemplates incorporation into an organisation's own survey and use with commercial online survey tools. The User Manual calls it a tool for 'six primary stressors' while scoring seven scales (Support splits into managerial and peer, per the factor analysis). Draft items for demands/control/support drew on Karasek items as adapted for Whitehall II; the final 100-item pool drew on published measures (e.g., COPSOQ, APP, SIGMA) - Crown copyright of the resulting wording is asserted by HSE, but see open_questions. Intended for group-level reporting; HSE suggests a response rate >50% for adequate data and gives minimum sample sizes (all workers for <=500). Relationships scale is typically negatively skewed (few report problems). Norms (Edwards & Webster 2012) are now old; Houdmont (2025) advises caution comparing against them. Overlaps conceptually with QWI (Demands) and ICAWS (Relationships) - do not stack them without checking redundancy. For school use: not validated specifically for school pupils; it is a workforce instrument (teachers/staff only)."
+confidence: high
+sources:
+  - "https://www.hse.gov.uk/stress/standards/downloads.htm"
+  - "https://www.hse.gov.uk/stress/standards/notesindicatortool.htm"
+  - "https://www.hse.gov.uk/stress/standards/languages/index.htm"
+  - "https://www.hse.gov.uk/stress/assets/docs/indicatortool.pdf"
+  - "https://www.hse.gov.uk/stress/assets/docs/indicatortoolmanual.pdf"
+  - "https://www.hse.gov.uk/stress/assets/docs/russian.pdf"
+  - "https://www.hse.gov.uk/help/copyright.htm"
+  - "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  - "https://hse.gov.uk/STRESS/assets/docs/techpart2.pdf"
+  - "https://eprints.whiterose.ac.uk/id/eprint/144828/1/Psychosocial%20risk%20assessment%20in%20organizations%20Concurrent%20validity%20of%20the%20brief%20version%20of%20the%20Management%20Standards%20Indicator.pdf"
+  - "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12257939/fullTextXML (Houdmont 2025, Questionnaire Review: MSIT, Occup Med 75(3-4):161-162, doi 10.1093/occmed/kqaf002)"
+  - "https://cyberleninka.ru/article/n/psihicheskoe-zdorovie-svyazannoe-s-trudom-sovremennoe-sostoyanie-problemy-obzor-literatury"
+open_questions:
+  - "OGL excludes 'third party rights the Information Provider is not authorised to license'. Cousins et al. (2004) say draft items used Karasek/Whitehall II items and the final pool drew on published instruments. HSE presents the tool as free Crown material and the PDF carries no third-party notice, but whether any final wording remains third-party copyright was not verifiable. Low risk, but worth one email to HSE's copyright mailbox before commercial packaging."
+  - "The Indicator Tool PDF itself carries no copyright/licence line; OGL coverage is inferred from HSE's site-wide copyright page ('unless otherwise indicated')."
+  - "Edwards et al. (2008) full text not accessible (oro.open.ac.uk blocked); its sample size and fit indices were not verified."
+  - "Cousins et al. (2004) alpha values were read from PDF-extracted table text; confirm against the typeset table."
+  - "Hebrew: searched English ('Management Standards Indicator Tool' Hebrew/Israel validation; HSE Indicator Tool Israeli nurses/teachers) and Hebrew (שאלון HSE Management Standards Indicator Tool לחץ בעבודה תוקף מהימנות עברית) - nothing found."
+  - "Russian: searched English and Russian ('HSE Indicator Tool' адаптация русскоязычная версия; cyberleninka 'Management Standards' валидизация; 'Indicator Tool' 35 пунктов надежность факторная структура) - only the HSE translation itself and passing mentions found. eLibrary.ru was not directly searchable from this session."
+  - "Translator, date and translation method of the HSE Russian version are not stated."

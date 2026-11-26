@@ -1,0 +1,62 @@
+id: qwi
+name: Quantitative Workload Inventory
+abbreviation: QWI
+authors: [Spector P. E., Jex S. M.]
+original_publication:
+  citation: "Spector, P. E., & Jex, S. M. (1998). Development of four self-report measures of job stressors and strain: Interpersonal Conflict at Work Scale, Organizational Constraints Scale, Quantitative Workload Inventory, and Physical Symptoms Inventory. Journal of Occupational Health Psychology, 3(4), 356-367."
+  doi_or_url: "https://doi.org/10.1037/1076-8998.3.4.356"
+construct: "Quantitative workload: the amount or quantity of work and work pace in a job, rated as frequency."
+does_not_measure: "Qualitative workload (difficulty/complexity of the work), which the author explicitly distinguishes; also not strain or exhaustion. Overlaps with HSE MSIT 'Demands'."
+subscales: []
+items_total: 5
+short_forms: []
+response_format:
+  points: 5
+  anchors: "1 = less than once per month or never, 2 = once or twice per month, 3 = once or twice per week, 4 = once or twice per day, 5 = several times per day"
+  type: frequency
+instruction_time_frame: "None stated in the English scale document; frequency anchors only."
+validated_population: "US working samples summarised in Spector & Jex (1998); alpha averaged over 15 studies. Total N, occupations and sample composition not verified (full text not accessed). US validation means as cited by Baka & Bazińska (2016): M = 16.5, SD = 3.4."
+reliability_original: "Coefficient alpha averaged .82 across 15 studies (Spector's site). Baka & Bazińska (2016) cite the US validation as alpha = .81. Earlier versions ranged from 5 to 8 items; norms were adjusted to the 5-item length."
+estimated_minutes: null   # not reported in any source opened
+languages:
+  en:
+    status: original
+    citation: "Spector & Jex (1998)"
+    url: "https://paulspector.com/assessment-files/stressor-scales-english.doc"
+    notes: "US English. Norms and bibliography at paulspector.com/assessment-files/stressor-scale-norms.docx and stressor-scale-bibliography.docx (not opened)."
+  he:
+    status: validated
+    citation: "Pindek, S. (2018). Stressor scales: Translation to Hebrew, reliability/validity. University of Haifa. Unpublished report hosted on Spector's site."
+    url: "https://paulspector.com/assessment-files/stressor-scales-hebrew-overview.pdf"
+    notes: "Hebrew translation (with ICAWS and OCS) at https://paulspector.com/assessment-files/stressor-scales-hebrew.docx. Unpublished, not peer-reviewed, single small sample: N = 110 employees recruited from university classes for working adults (21 men, 80 women; mean age 33). QWI alpha = .85; CFA loadings .59-.89; three-factor CFA of ICAWS+QWI+OCS fit poorly overall (CFI .835, TLI .813, RMSEA .095, SRMR .094 with all items), largely driven by ICAWS item 1; EFA after dropping that item gave a clean QWI factor. Treat as preliminary validation evidence only; no test-retest, no invariance testing."
+  ru:
+    status: translated_unvalidated
+    citation: "Maksymenko, S., Kokun, O., Topolov, I., Nemesh, O., & Flaherty, M. (2021). The influence of occupational stress on employees' mental health. Wiadomości Lekarskie, 74(11 p.I), 2818-2822. doi:10.36740/WLek202111124"
+    url: "https://wiadlek.pl/wp-content/uploads/archive/2021/WLek202111124.pdf"
+    notes: "Used 'the Russian adaptations' of the OCS and QWI with N = 771 Russian-speaking skilled employees (online, hr-test.org) but reports no reliability or factor analysis for them and does not cite the source of the Russian adaptation. QWI correlated r = .16-.38 with burnout/negative affect. Spector's translations page lists no Russian QWI; NIOSH's QWI entry lists no other languages. No psychometric validation of a Russian QWI found."
+license:
+  commercial_use: unclear
+  permission_required: true
+  owner_or_contact: "Paul E. Spector and Steve M. Jex (copyright holders); contact Paul Spector, paul@paulspector.com (current, per conditions page). NIOSH lists the older address spector@shell.cas.usf.edu."
+  terms_url: "https://paulspector.com/assessments/pauls-no-cost-assessments/conditions-for-using-these-assessments/"
+  terms_quote: "Conditions page: 'You have my permission for free use of any of the assessments that are in the Paul's No Cost Assessments section in return for the sharing of results.' Assessments index: 'No cost for educational and research use.' QWI page: 'The QWI is copyright © 1997, Paul E. Spector and Steve M. Jex, All rights reserved.' NIOSH (last reviewed 2017): 'Free for educational and research purposes. For commercial use, contact Dr. Paul Spector'."
+item_text_availability: "English: https://paulspector.com/assessment-files/stressor-scales-english.doc (combined ICAWS/OCS/QWI document). Translations list: https://paulspector.com/assessments/pauls-no-cost-assessments/quantitative-workload-inventory-qwi/quantitative-workload-inventory-qwi-translations/ (Bahasa Malaysia, Finnish, German x2, Hebrew, Indonesian, Italian, Polish, Portuguese, Spanish, Turkish, Urdu)."
+notes: "Unidimensional, all items keyed in the same direction (higher = more workload); sum score 5-25. 'No-cost' is not a commercial licence: the free grant is framed for educational/research use, conditioned on sending Spector results (means, SDs, N, sample description, country, language; optionally alphas or de-identified data), on attribution and on keeping the copyright notice on every copy. For a paid business catalog this needs written permission, and the results-sharing condition may conflict with client confidentiality agreements - negotiate it explicitly. Any new translation must be sent to Spector and carry the copyright line plus translator credit and year. Polish adaptation (Baka & Bazińska 2016, N = 382 and 3,368) supports a one-factor structure and alphas .80-.90 across the three stressor scales. Content overlaps with HSE MSIT Demands."
+confidence: medium
+sources:
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/"
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/conditions-for-using-these-assessments/"
+  - "https://paulspector.com/assessments/"
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/quantitative-workload-inventory-qwi/"
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/quantitative-workload-inventory-qwi/quantitative-workload-inventory-qwi-translations/"
+  - "https://paulspector.com/assessment-files/stressor-scales-english.doc"
+  - "https://paulspector.com/assessment-files/stressor-scales-hebrew-overview.pdf"
+  - "http://shell.cas.usf.edu/~pspector/scales/sscaledesc.html"
+  - "https://archive.cdc.gov/www_cdc_gov/niosh/topics/workorg/detail095.html"
+  - "https://wiadlek.pl/wp-content/uploads/archive/2021/WLek202111124.pdf"
+  - "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4784511/fullTextXML (Baka & Bazińska 2016, Polish adaptation)"
+open_questions:
+  - "Commercial terms are not published: whether Spector grants commercial use, for what fee, and whether the results-sharing condition applies to commercial deployments must be confirmed in writing."
+  - "Spector & Jex (1998) full text not accessed: total N, sample composition and validity coefficients not verified; alpha .82 (Spector site) vs .81 (as cited by Baka & Bazińska 2016)."
+  - "Hebrew evidence is an unpublished 2-page report; no peer-reviewed Hebrew validation found. Searched: 'Hebrew version Quantitative Workload Inventory Israel reliability'; Hebrew 'אילוצים ארגוניים שאלון ספקטור ... עומס עבודה כמותי ... מהימנות תוקף'."
+  - "Russian: source and translator of the 'Russian adaptation' used by Maksymenko et al. (2021) unknown. Searched: Russian 'количественной рабочей нагрузки' шкала русскоязычная адаптация; 'Кокун адаптация ... опросник количественной нагрузки'; English 'Russian version ... Quantitative Workload Inventory validation'. eLibrary.ru not directly searchable from this session."

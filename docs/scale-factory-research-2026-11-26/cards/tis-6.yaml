@@ -1,0 +1,56 @@
+id: tis-6
+name: Turnover Intention Scale (6-item short form)
+abbreviation: TIS-6
+authors: [Bothma C.F.C., Roodt G.]
+original_publication:
+  citation: "Bothma, C.F.C. & Roodt, G. (2013). The validation of the turnover intention scale. SA Journal of Human Resource Management/SA Tydskrif vir Menslikehulpbronbestuur, 11(1), Art. #507, 12 pages."
+  doi_or_url: "https://doi.org/10.4102/sajhrm.v11i1.507"
+construct: "Intention to leave or stay in the current organisation (turnover intention), measured as a single dimension and used to predict actual turnover."
+does_not_measure: "Actual turnover, job-search behaviour, or intention to leave the occupation/profession. Related to, but distinct from, work engagement, burnout and alienation, which the 2013 study measured alongside it."
+subscales: []
+items_total: 6
+short_forms:
+  - {name: "TIS-6 is itself the short form: 'a six-item scale adapted from the 15-item scale initially developed by Roodt (2004)'. The Hungarian paper identifies the items as numbers 1, 3, 4, 6, 7, 8 of the TIS-15. A 13-item version also exists (Martin 2007; Martin & Roodt 2008, alpha 0.90); Jacobs (2005) reported alpha 0.91 for the 15-item version.", items: 6, citation: "Bothma & Roodt (2013), Measuring instruments section; Nemeth et al. (2024), Sci Rep 14, 15593", url: "https://sajhrm.co.za/index.php/sajhrm/article/view/507/604"}
+response_format:
+  points: 5
+  anchors: "The 2013 article does not state the TIS-6 response format in its text. The Hungarian validation states 'a five-point Likert scale ranging from disagree (1 point) to agree (5 points)'. The 2013 article reports that one item (GQ2) was reflected, i.e. reverse-keyed, but the Hungarian paper says there are no reverse-keyed items. Check the author's form."
+  type: other
+instruction_time_frame: "The 2013 study used a 6-month reference period ('Based on recommendations from literature (Muliawan et al., 2009), this study used a 6-month period'). A 'during the past 9 months' heading appears on a circulating copy of Roodt's 2004 form, but that form was seen only in a search snippet."
+validated_population: "South Africa. Census-based sample of n = 2,429 employees (up to middle management) at one ICT-sector company (N = 23,134). Leavers were compared with stayers to test criterion-predictive validity."
+reliability_original: "Cronbach alpha = 0.80. A single factor was extracted (principal axis factoring, varimax), with item loadings of 0.73-0.81."
+estimated_minutes: 1
+languages:
+  en:
+    status: original
+    citation: "Bothma & Roodt (2013), SA Journal of Human Resource Management 11(1), #507."
+    url: "https://sajhrm.co.za/index.php/sajhrm/article/view/507/604"
+    notes: "n = 2,429 ICT employees in South Africa; alpha 0.80; one factor; distinguished leavers from stayers (criterion-predictive validity) and showed differential validity on other study variables. Validated adaptation in another language: Hungarian (Nemeth, Deak, Szucs, Makai & Hock 2024, Scientific Reports 14:15593; n = 269 elderly-care workers; forward-back translation following Beaton's guideline; alpha 0.826; 4-week test-retest ICC 0.884 in a pilot of n = 22; single-factor CFA with acceptable fit; final Hungarian items in Supplementary Table S1). The Hungarian paper also cites Pakistani (Anjum et al. 2022) and Chinese (Su 2021, J Soc Serv Res 47:207-218) validations, which were not opened."
+  he:
+    status: not_found
+    citation: null
+    url: null
+    notes: "No Hebrew translation or Israeli validation found in two rounds of searching (English and Hebrew queries)."
+  ru:
+    status: not_found
+    citation: null
+    url: null
+    notes: "No Russian adaptation or validation found. psytests.org hosts only an English online TIS-6."
+license:
+  commercial_use: unclear
+  permission_required: true
+  owner_or_contact: "Prof. Gert Roodt, Department of Industrial Psychology and People Management, University of Johannesburg (corresponding author of the 2013 article). He is credited with the 2004 long-form TIS."
+  terms_url: "https://www.nature.com/articles/s41598-024-66671-0"
+  terms_quote: "Hungarian validators: 'The authors of the questionnaire have given us the permission to use the questionnaire for scientific research purposes.' The 2013 article itself is '(c) 2013. The Authors. Licensee: AOSIS OpenJournals. This work is licensed under the Creative Commons Attribution License.'"
+item_text_availability: "Two example items are quoted in the 2013 article; the full item set is not printed in its text. The Hungarian item set is in Supplementary Table S1 of Nemeth et al. (2024), which is CC BY 4.0. An English online version is on psytests.org ('for educational and entertainment purposes only'). The authoritative English form with scoring comes from Roodt. Item texts are not copied here."
+notes: "Commercial use is not established. The verified evidence shows only that the authors grant permission for scientific research. A search-snippet lead (a 2016 permission email reproduced in a Walden dissertation appendix) says Roodt's permission excludes commercial use, but it could not be opened. Treat the scale as not available for paying clients until Roodt grants a commercial licence in writing. The CC BY licence of the 2013 article does not evidently cover the instrument, which is not reproduced in full there. The keying conflict needs resolving before scoring: the 2013 article reflects item GQ2, while the Hungarian paper says no item is reverse-keyed. The Hungarian paper uses a cut-off of 18 (above means intention to leave); the original article gives no cut-off. The reference period was 6 months in the validation study but is reportedly 9 months on the circulating form, so harmonise it. The original sample is one South African ICT company; there are no school, Israeli or Russian-speaking samples."
+confidence: medium
+sources:
+  - "https://sajhrm.co.za/index.php/sajhrm/article/view/507/604"
+  - "https://www.nature.com/articles/s41598-024-66671-0"
+  - "https://psytests.org/work/tis6en.html"
+open_questions:
+  - "Roodt's commercial-use terms. The only lead is the Walden dissertation appendix (https://scholarworks.waldenu.edu/cgi/viewcontent.cgi?httpsredir=1&article=5086&context=dissertations), which was unreachable through both WebFetch and TinyFish. ResearchGate Q&A threads with contact and permission details were bot-blocked. Nothing was found on whether Roodt or the University of Johannesburg licenses the scale commercially."
+  - "The 'Copyright (c) 2004, G. Roodt' form with the 'during the past 9 months' heading (https://stsblueprint.org/wp-content/uploads/2023/09/Turnover-Intention-Scale-TIS-6.pdf) was unreachable, so its anchors and time frame are known only from a snippet. Snippets describe item-specific bipolar 5-point anchors (never-always, very satisfying-totally dissatisfying, highly unlikely-highly likely)."
+  - "Whether any TIS-6 item is reverse-keyed (2013: GQ2 reflected; Hungary: none)."
+  - "Arabic/Moroccan validation reducing the scale to 4 items (A.TIS-4; https://pubmed.ncbi.nlm.nih.gov/41985938/) is known only from a snippet and was not opened."
+  - "Hebrew searches: 'שאלון כוונות עזיבה Roodt TIS-6 עברית תוקף מהימנות'; 'Turnover Intention Scale Hebrew version Israel'; 'turnover intention Bothma Roodt scale Hebrew translated Israeli employees TIS-6 OR Roodt (2004) Israel'. Russian searches: 'шкала намерения уволиться TIS-6 Roodt русскоязычная версия адаптация валидизация'; 'cyberleninka намерение уволиться опросник Roodt'. Nothing found."

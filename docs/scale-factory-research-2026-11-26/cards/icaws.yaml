@@ -1,0 +1,62 @@
+id: icaws
+name: Interpersonal Conflict at Work Scale
+abbreviation: ICAWS
+authors: [Spector P. E., Jex S. M.]
+original_publication:
+  citation: "Spector, P. E., & Jex, S. M. (1998). Development of four self-report measures of job stressors and strain: Interpersonal Conflict at Work Scale, Organizational Constraints Scale, Quantitative Workload Inventory, and Physical Symptoms Inventory. Journal of Occupational Health Psychology, 3(4), 356-367."
+  doi_or_url: "https://doi.org/10.1037/1076-8998.3.4.356"
+construct: "Frequency of interpersonal conflict at work: getting into arguments with others and how often others act nastily toward the respondent."
+does_not_measure: "Not workplace bullying (no persistence/power-imbalance criteria) and not a clean victimisation measure: it mixes the respondent's own involvement in arguments with being the target of others' behaviour. Not task/relationship conflict within teams in the team-conflict literature sense."
+subscales: []
+items_total: 4
+short_forms: []
+response_format:
+  points: 5
+  anchors: "1 = less than once per month or never, 2 = once or twice per month, 3 = once or twice per week, 4 = once or twice per day, 5 = several times per day"
+  type: frequency
+instruction_time_frame: "None stated in the English scale document; frequency anchors only."
+validated_population: "US working samples summarised in Spector & Jex (1998); alpha averaged over 13 studies. Total N and composition not verified (full text not accessed). US validation means as cited by Baka & Bazińska (2016): M = 7.1, SD = 2.4."
+reliability_original: "Coefficient alpha averaged .74 across 13 studies (Spector's site; Baka & Bazińska 2016 also cite .74)."
+estimated_minutes: null   # not reported in any source opened
+languages:
+  en:
+    status: original
+    citation: "Spector & Jex (1998)"
+    url: "https://paulspector.com/assessment-files/stressor-scales-english.doc"
+    notes: "US English; total score 4-20 (or mean of 4 items)."
+  he:
+    status: validated
+    citation: "Pindek, S. (2018). Stressor scales: Translation to Hebrew, reliability/validity. University of Haifa. Unpublished report hosted on Spector's site."
+    url: "https://paulspector.com/assessment-files/stressor-scales-hebrew-overview.pdf"
+    notes: "Hebrew translation (with OCS and QWI) at https://paulspector.com/assessment-files/stressor-scales-hebrew.docx. Unpublished, N = 110 employees from university classes for working adults. Weak result: ICAWS alpha = .68; item 1 (the respondent's own arguments) loaded only .21 and removing it raised alpha to .77. Three-scale CFA fit poor (CFI .835 with all items, .85 without item 1; RMSEA .095). Evidence that the Hebrew ICAWS needs item-level review before use."
+  ru:
+    status: translated_unvalidated
+    citation: "NIOSH Organization of Work measurement-tools entry for ICAWS (ID 094), which lists Russian among 'Other' languages"
+    url: "https://archive.cdc.gov/www_cdc_gov/niosh/topics/workorg/detail094.html"
+    notes: "Existence of a Russian translation is asserted only by the NIOSH listing (last reviewed 2017); the translation itself was not located, and Spector's current ICAWS translations page (Chinese, Croatian, Hebrew, Italian, Polish, Spanish, Urdu) lists no Russian version. Maksymenko et al. (2021) used Russian OCS and QWI but not ICAWS. No Russian psychometric validation found."
+license:
+  commercial_use: unclear
+  permission_required: true
+  owner_or_contact: "Paul E. Spector and Steve M. Jex (copyright holders); contact Paul Spector, paul@paulspector.com. NIOSH lists the older address spector@shell.cas.usf.edu."
+  terms_url: "https://paulspector.com/assessments/pauls-no-cost-assessments/conditions-for-using-these-assessments/"
+  terms_quote: "NIOSH ICAWS entry: 'Accessibility of the Instrument: Proprietary. User Fees: Free for educational and research purposes. For commercial use, contact Dr. Paul Spector at spector@shell.cas.usf.edu.' Spector conditions page: free use 'in return for the sharing of results'. ICAWS page: 'The ICAWS is copyright © 1997, Paul E. Spector and Steve M. Jex, All rights reserved.'"
+item_text_availability: "English: https://paulspector.com/assessment-files/stressor-scales-english.doc. Translations: https://paulspector.com/assessments/pauls-no-cost-assessments/interpersonal-conflict-at-work-scale-icaws/interpersonal-conflict-at-work-scale-icaws-translations/"
+notes: "Very short (4 items) with the lowest reliability of the three stressor scales (alpha ~.74 originally, .68 in the Hebrew pilot); treat subgroup comparisons with caution, especially at small team sizes where a privacy threshold leaves few respondents. All items keyed the same direction (higher = more conflict). Item 1 asks about the respondent's own arguing, while the rest ask about others' behaviour toward the respondent - the Hebrew pilot suggests this item behaves differently. Sum (4-20) or mean scoring is allowed per Spector. Free-use conditions: share results (means, SDs, N, sample, country, language), attribute, keep the copyright notice, send translations to Spector; for commercial use, contact him. Overlaps with HSE MSIT Relationships scale (bullying/harassment/friction items)."
+confidence: medium
+sources:
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/"
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/conditions-for-using-these-assessments/"
+  - "https://paulspector.com/assessments/"
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/interpersonal-conflict-at-work-scale-icaws/"
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/interpersonal-conflict-at-work-scale-icaws/interpersonal-conflict-at-work-scale-icaws-translations/"
+  - "https://paulspector.com/assessment-files/stressor-scales-english.doc"
+  - "https://paulspector.com/assessment-files/stressor-scales-hebrew-overview.pdf"
+  - "http://shell.cas.usf.edu/~pspector/scales/sscaledesc.html"
+  - "https://archive.cdc.gov/www_cdc_gov/niosh/topics/workorg/detail094.html"
+  - "https://wiadlek.pl/wp-content/uploads/archive/2021/WLek202111124.pdf"
+  - "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4784511/fullTextXML (Baka & Bazińska 2016, Polish adaptation)"
+open_questions:
+  - "Commercial terms not published; written permission (and any fee) must be obtained from Spector."
+  - "Spector & Jex (1998) full text not accessed: total N, samples and validity data not verified."
+  - "Russian translation listed by NIOSH not located; translator, source and quality unknown. Searched Russian 'межличностных конфликтов на работе' шкала русскоязычная адаптация; 'Кокун адаптация ... межличностный конфликт на работе ICAWS'; English 'Russian version Interpersonal Conflict at Work Scale validation'. eLibrary.ru not directly searchable from this session."
+  - "Hebrew: only an unpublished report; no peer-reviewed Hebrew validation found (searched English 'Hebrew version Interpersonal Conflict at Work Scale Israel reliability' and Hebrew 'קונפליקט בין-אישי בעבודה ... מהימנות תוקף')."

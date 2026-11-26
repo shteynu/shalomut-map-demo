@@ -1,0 +1,56 @@
+id: global-job-embeddedness
+name: Global Job Embeddedness Scale
+abbreviation: GJES
+authors: [Crossley C.D., Bennett R.J., Jex S.M., Burnfield J.L.]
+original_publication:
+  citation: "Crossley, C.D., Bennett, R.J., Jex, S.M., & Burnfield, J.L. (2007). Development of a global measure of job embeddedness and integration into a traditional model of voluntary turnover. Journal of Applied Psychology, 92(4), 1031-1042. Erratum: Crossley et al. (2011). Clarification to Crossley et al. (2007). Journal of Applied Psychology, 96(6), 1316. https://doi.org/10.1037/a0025569"
+  doi_or_url: "https://doi.org/10.1037/0021-9010.92.4.1031"
+construct: "A global, reflective measure of job embeddedness, built as a companion to the original composite measure. The 2011 erratum says it is 'designed to capture both organization and community factors that work together to embed or enmesh people in their current job and organization'."
+does_not_measure: "It is not the Mitchell et al. composite measure and does not separate links, fit and sacrifice, or on-job from off-job embeddedness. It overlaps conceptually with affective commitment and, inversely, with turnover intention. The 2007 study found it predicted voluntary turnover beyond job attitudes and core variables of traditional turnover models."
+subscales: []
+items_total: 7
+short_forms: []
+response_format:
+  points: 5
+  anchors: "1 = strongly disagree ... 5 = strongly agree"
+  type: agreement
+instruction_time_frame: "No time frame. The scale has an instruction that makes respondents consider both work and nonwork factors. That instruction was 'unintentionally omitted from the original published article' and is printed in the 2011 erratum, along with the original items. 'Researchers are encouraged to use these instructions when using this scale.'"
+validated_population: "US employees in a longitudinal study that tracked voluntary turnover. Exact samples were not verified (see open_questions)."
+reliability_original: "Alpha = 0.89 for Crossley et al. (2007), as cited by an independent Australian study. The figure was not read in the 2007 article itself."
+estimated_minutes: 1
+languages:
+  en:
+    status: original
+    citation: "Crossley et al. (2007), JAP 92(4), 1031-1042, with the 2011 erratum, JAP 96(6), 1316."
+    url: "https://psycnet.apa.org/doiLanding?doi=10.1037%2Fa0025569"
+    notes: "Single dimension. An Australian university-employee study (PMC4842953) used the GJES (Crossley et al. 2007, 2011) and Clinton et al.'s (2012) 12-item on/off-job measure, both rated on the same 5-point agreement scale, and found incremental validity for turnover intentions."
+  he:
+    status: not_found
+    citation: null
+    url: null
+    notes: "No Hebrew version of the GJES found in two rounds of searching."
+  ru:
+    status: not_found
+    citation: null
+    url: null
+    notes: "No Russian adaptation found ('укорененность в работе', 'встроенность в работу', 'job embeddedness опросник Кроссли', eLibrary-oriented query)."
+license:
+  commercial_use: unclear
+  permission_required: true
+  owner_or_contact: "American Psychological Association, copyright holder of both the 2007 article and the 2011 erratum. Permission requests go through APA ('Request Permissions' on the PsycNet record). Authors: C.D. Crossley (University of Nebraska-Lincoln at publication) and co-authors."
+  terms_url: "https://psycnet.apa.org/doiLanding?doi=10.1037%2Fa0025569"
+  terms_quote: "PsycNet copyright statement for both records: 'All rights, including for text and data mining, AI training, and similar technologies, are reserved.' Holder: American Psychological Association. The UNL repository copy says: 'Copyright (c) 2007 American Psychological Association. Used by permission.'"
+item_text_availability: "The items are in the 2007 JAP article. The 2011 erratum (JAP 96(6), 1316) gives the items together with the required instructions. Both are paywalled at APA; an author-repository copy of the 2007 article is listed at digitalcommons.unl.edu (managementfacpub/34). Not copied here."
+notes: "Administer the 2011 erratum's instructions with the items. Without them, respondents may answer only about the job, which departs from the construct, since the instructions make people weigh community and nonwork factors as well. The items are under APA 'all rights reserved' with no free-use statement, so commercial reuse needs APA and/or author permission. It is very short (7 items) and unidimensional, with an agreement format; whether any item is reverse-keyed was not verified. Some later studies use subsets of the items, so their reliabilities do not always refer to the full 7 items."
+confidence: medium
+sources:
+  - "https://psycnet.apa.org/doiLanding?doi=10.1037%2F0021-9010.92.4.1031"
+  - "https://psycnet.apa.org/doiLanding?doi=10.1037%2Fa0025569"
+  - "https://digitalcommons.unl.edu/managementfacpub/34/"
+  - "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4842953/"
+open_questions:
+  - "The full text of the 2007 article was unreachable (https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1033&context=managementfacpub). Sample sizes, per-sample alphas and the item keying therefore come only from snippets, which mention a development sample of 87 with alpha .88 and a sample of about 306-308 employees, one described as from an assisted-living facility."
+  - "Whether APA or the authors grant commercial licences for the items, and at what cost."
+  - "Snippet-only lead on item subsets: Peltokorpi et al. (J Organizational Behavior, 2017 erratum, https://onlinelibrary.wiley.com/doi/10.1002/job.2192) reportedly dropped two of the seven items. Not opened."
+  - "Snippet-only Hebrew lead for a different instrument: Mitchell et al.'s (2001) composite scale was reportedly translated into Hebrew by Lev & Koslowsky (2012) and used with Israeli school teachers (alpha 0.73). Not opened and not the GJES."
+  - "Hebrew searches: 'job embeddedness Crossley Hebrew Israel validation עיגון בעבודה / שקיעות בעבודה'; 'job embeddedness Israel Hebrew questionnaire Crossley OR global job embeddedness Israeli teachers nurses translated back-translation'. Russian searches: 'укорененность в работе', 'встроенность в работу', 'job embeddedness опросник Кроссли русскоязычная адаптация', elibrary query. Nothing found."

@@ -1,0 +1,59 @@
+id: newcomer-adjustment
+name: Newcomer adjustment indicators (Bauer et al. 2007 framework)
+abbreviation: null
+authors: [Bauer T.N., Bodner T., Erdogan B., Truxillo D.M., Tucker J.S.]
+original_publication:
+  citation: "Bauer, T.N., Bodner, T., Erdogan, B., Truxillo, D.M., & Tucker, J.S. (2007). Newcomer adjustment during organizational socialization: A meta-analytic review of antecedents, outcomes, and methods. Journal of Applied Psychology, 92(3), 707-721."
+  doi_or_url: "https://doi.org/10.1037/0021-9010.92.3.707"
+construct: "This is a framework, not an instrument. It identifies three indicators of newcomer adjustment: role clarity, self-efficacy and social acceptance. In a meta-analysis of 70 unique newcomer samples, these indicators mediated the effects of organizational socialization tactics and information seeking on job satisfaction, organizational commitment, job performance, intentions to remain and turnover. Bauer et al. published no questionnaire, so each indicator must be measured with its own validated scale."
+does_not_measure: "It is not a single scale and has no items, norms or reliability of its own. It is distinct from socialization content or knowledge (NSQ, Chao et al. 1994) and from the distal outcomes it predicts."
+subscales:
+  - {name: "Role clarity. Unverified candidate leads from search snippets only: the role ambiguity scale of Rizzo, House & Lirtzman (1970), reverse-scored as clarity; a newer 6-item role ambiguity scale from Wright State University (Work & Stress, 2017); the NSQ task subscale as a knowledge-based proxy", items: null}
+  - {name: "Self-efficacy. Verified component: General Self-Efficacy Scale (Schwarzer & Jerusalem), 10 items, sum score 10-40 (authors' FAQ). Unverified leads: Jones (1986) newcomer self-efficacy (AMJ 29(2), 262-279); New General Self-Efficacy Scale, 8 items (Chen, Gully & Eden 2001, ORM 4(1), 62-83)", items: null}
+  - {name: "Social acceptance. Unverified candidate leads from search snippets only: Morrison (1993) social integration (JAP 78(2), 173-183); Kammeyer-Mueller & Wanberg (2003) social integration items; the NSQ group subscale as a knowledge-based proxy", items: null}
+items_total: null
+short_forms: []
+response_format:
+  points: null
+  anchors: "Depends on the component scale chosen. The GSE is a 4-point scale (1-4) per the authors' FAQ."
+  type: other
+instruction_time_frame: "Depends on the component scale."
+validated_population: "Meta-analysis of 70 unique newcomer samples. The coded methodological moderators were longitudinal vs. cross-sectional data, school-to-work vs. work-to-work transitions, and facet vs. composite measurement of antecedents. Each component scale has its own validation samples."
+reliability_original: "Not applicable to the framework."
+estimated_minutes: 4
+languages:
+  en:
+    status: original
+    citation: "Bauer et al. (2007), JAP 92(3), 707-721."
+    url: "https://pdxscholar.library.pdx.edu/busadmin_fac/27/"
+    notes: "'original' applies at framework level. The English component scales are originals."
+  he:
+    status: not_found
+    citation: null
+    url: null
+    notes: "No Hebrew validated battery for the three indicators was found. The GSE authors' page offers a language selector of 32-33 versions, but whether one is Hebrew could not be read. The NGSE reportedly included an Israeli sample (snippet only)."
+  ru:
+    status: not_found
+    citation: null
+    url: null
+    notes: "No Russian validated battery was found. Component lead for self-efficacy: Schwarzer, R., Jerusalem, M., & Romek, V. (1996), Russian version of the General Self-Efficacy Scale, Foreign Psychology (Moskow), 7, 71-77 [in Russian], listed in the authors' FAQ. Whether it is a psychometric validation was not verified. Bogatyreva's 2005 Russian NSQ could serve as a knowledge-based proxy for role clarity and social acceptance (see the nsq card)."
+license:
+  commercial_use: unclear
+  permission_required: unclear
+  owner_or_contact: "Terms are set per component scale. The only terms verified are for the GSE (R. Schwarzer & M. Jerusalem, Freie Universitaet Berlin). The Bauer et al. (2007) article is published by APA."
+  terms_url: "https://userpage.fu-berlin.de/~health/faq_gse.pdf"
+  terms_quote: "GSE FAQ: 'You do not need our explicit permission to utilize the scale in your research studies. We hereby grant you permission to use and reproduce the General Self-Efficacy Scale for your study, given that appropriate recognition of the source of the scale is made in the write-up of your study.' Commercial use is not addressed, and the authors state they do not answer emails or send individual letters."
+item_text_availability: "Bauer et al. (2007) publishes no items. The GSE items and language versions are on the authors' FU Berlin pages. The items of the other candidate scales are in their original articles. Not copied here."
+notes: "This is a measurement model, not an instrument. Any 'newcomer adjustment' score in the catalogue would be assembled from 2-3 separate scales, each with its own licence and language status, and the composite has no validation of its own. Third-party sites such as draistudio.com present a 'Newcomer Adjustment (Bauer et al.)' scale with an alpha; Bauer et al. (2007) is a meta-analysis and published no items. The GSE is a general, trait-like self-efficacy measure, and its authors advise that a specific scale predicts a particular behaviour better, whereas the framework concerns role and task self-efficacy. The GSE grant covers research studies only, so commercial use is unresolved. Operationalising role clarity by reverse-scoring role-ambiguity items (a common practice, per snippets) carries known construct-validity critiques."
+confidence: low
+sources:
+  - "https://pdxscholar.library.pdx.edu/busadmin_fac/27/"
+  - "https://userpage.fu-berlin.de/~health/faq_gse.pdf"
+  - "http://userpage.fu-berlin.de/~health/selfscal.htm"
+open_questions:
+  - "Which specific scales Bauer et al. (2007) coded for each indicator. The full-text PDF (https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?article=1026&context=busadmin_fac) was unreachable through WebFetch and TinyFish."
+  - "All candidate role-clarity and social-acceptance scales and the Jones (1986) and NGSE leads come from search snippets only, not from opened pages. The Wright State role-stressor page returned 404. Snippet URLs: https://db.arabpsychology.com/?p=76503, https://edinstruments.org/instruments/new-general-self-efficacy-scale-ngse, https://emerge.ucsd.edu/r_tqfrmhyfndfa88x/, https://scilit.com/publications/c7b3a24ea1c583e9989f593a36963200, https://www.researchgate.net/publication/337227064_Newcomers'_socialization_the_proactive_behaviors_satisfaction_and_social_integration."
+  - "Bauer et al. (2025), 'New Horizons for Newcomer Organizational Socialization', Journal of Management (https://journals.sagepub.com/doi/10.1177/01492063241277168). Snippet only: information seeking related to social acceptance (r = .25 vs .16 in 2007) but not to role clarity. Not opened."
+  - "Whether a Hebrew GSE exists (the FU Berlin language selector was not readable) and whether Schwarzer, Jerusalem & Romek (1996) reports psychometric validation."
+  - "Commercial terms for the GSE, Rizzo et al., NGSE, Morrison and Jones."
+  - "Hebrew searches: 'General Self-Efficacy Scale Schwarzer Hebrew version validation Israel psychometric'; 'Rizzo role ambiguity scale Hebrew version Israel validation'. Russian search: 'русская версия ролевая неопределенность шкала Риццо'. Nothing confirmed."

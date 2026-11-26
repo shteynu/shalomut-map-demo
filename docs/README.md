@@ -188,6 +188,15 @@ under "Live plans" above:
   ranked recommendation is the agent's, the decisions it raises are items 23
   to 25 of [`open-decisions.md`](open-decisions.md), and the external
   evidence in its §4–§5 is labelled `[по исследованию]` and unconfirmed here;
+- [`scale-factory-research-2026-11-26/`](scale-factory-research-2026-11-26/README.md)
+  — staging for a separate project, not Shalomut documentation: 16 licence-
+  and language-checked cards of workplace-wellbeing scales, 157 sources on
+  scale development and construct theory, and a plan of 33 agent skills for a
+  pipeline that writes items in Hebrew, English and Russian. Kept here only
+  until that project has its own repository. One finding concerns Shalomut:
+  the SMBM in the research instrument is licensed for noncommercial use only —
+  item 27 of [`open-decisions.md`](open-decisions.md). **Not for
+  implementation in this repository**;
 - [`critical-audit-2026-08-21.md`](critical-audit-2026-08-21.md) — dated
   read-only audit of scale, resilience, architecture and security, by six
   independent readers with an adversarial pass over every finding. Fifty

@@ -1,0 +1,83 @@
+id: uwes
+name: Utrecht Work Engagement Scale
+abbreviation: UWES (UWES-17 / UWES-9 / UWES-3)
+authors: [Schaufeli W.B., Bakker A.B., Salanova M., González-Romá V.]
+original_publication:
+  citation: "Schaufeli, W. B., Salanova, M., González-Romá, V., & Bakker, A. B. (2002). The measurement of engagement and burnout: A two sample confirmatory factor analytic approach. Journal of Happiness Studies, 3(1), 71-92."
+  doi_or_url: "https://doi.org/10.1023/A:1015630930326"
+construct: "Work engagement: a positive, fulfilling, work-related state of mind characterised by vigor (energy, resilience, persistence), dedication (significance, enthusiasm, pride, challenge) and absorption (being happily engrossed in work)."
+does_not_measure: "Not simply the absence of burnout (related but separate; the 2002 and 2006 papers find engagement + professional efficacy vs exhaustion + cynicism as two negatively related factors). Not workaholism (absorption items overlap with compulsive work - see DUWAS), not job satisfaction or organisational commitment, and not context-free well-being."
+subscales:
+  - {name: Vigor, items: 6}
+  - {name: Dedication, items: 5}
+  - {name: Absorption, items: 6}
+items_total: 17
+short_forms:
+  - name: UWES-9
+    items: 9
+    citation: "Schaufeli, W. B., Bakker, A. B., & Salanova, M. (2006). The measurement of work engagement with a short questionnaire: A cross-national study. Educational and Psychological Measurement, 66(4), 701-716. (10 countries, N=14,521; 3 items per subscale)"
+    url: "https://doi.org/10.1177/0013164405282471"
+  - name: UWES-3
+    items: 3
+    citation: "Schaufeli, W. B., Shimazu, A., Hakanen, J., Salanova, M., & De Witte, H. (2019). An ultra-short measure for work engagement: The UWES-3 validation across five countries. European Journal of Psychological Assessment, 35(4), 577-591. (Finland, Japan, Netherlands, Belgium/Flanders, Spain; one item per subscale; shares 86-92% variance with UWES-9)"
+    url: "https://doi.org/10.1027/1015-5759/a000430"
+  - name: "UWES-15 (earlier version used in part of the Dutch database)"
+    items: 15
+    citation: "Schaufeli & Bakker (2004), UWES Preliminary Manual, Version 1.1."
+    url: "https://www.wilmarschaufeli.nl/publications/Schaufeli/Test%20Manuals/Test_manual_UWES_English.pdf"
+response_format:
+  points: 7
+  anchors: "0 = never; 1 = almost never (a few times a year or less); 2 = rarely (once a month or less); 3 = sometimes (a few times a month); 4 = often (once a week); 5 = very often (a few times a week); 6 = always (every day)"
+  type: frequency
+instruction_time_frame: "No recall window; respondents rate how often they ever feel this way about their job ('decide if you ever feel this way about your job'), with frequency anchors from 'a few times a year or less' to 'every day'."
+validated_population: "2002 original: university students (N=314) and employees (N=619); country not stated in the abstract seen. Manual (2004): Dutch database N=9,679 (UWES-15/-9) and N=2,313 (UWES-17); international database of further language versions."
+reliability_original: "Manual, Dutch database, total-sample Cronbach alpha - UWES-17: vigor .83, dedication .92, absorption .82; UWES-9: vigor .84, dedication .89, absorption .79; UWES-9 total across 9 national samples .85-.94 (median .91)."
+estimated_minutes: 5
+languages:
+  en:
+    status: original
+    citation: "Schaufeli et al. (2002); Schaufeli & Bakker (2004) UWES Preliminary Manual v1.1; official English test forms (long and short, plus student version)."
+    url: "https://www.wilmarschaufeli.nl/publications/Schaufeli/Tests/UWES_GB_17.pdf"
+    notes: "Manual: completion 'about 5-10 minutes'; three-factor CFA superior to one-factor in Dutch, Spanish, Portuguese samples but subscales highly intercorrelated; total score may be used. The scale is titled 'Work & Well-being Survey' on the form to avoid answer bias."
+  he:
+    status: validated
+    citation: "Littman-Ovadia, H., & Balducci, C. (2013). Psychometric properties of the Hebrew version of the Utrecht Work Engagement Scale (UWES-9). European Journal of Psychological Assessment, 29(1), 58-63."
+    url: "https://doi.org/10.1027/1015-5759/a000121"
+    notes: "Israeli white-collar employees, N=252; CFA: three-factor solution best fit; 'reliability coefficients of consistency were high'; validity via correlations with MSQ-SF intrinsic/extrinsic job satisfaction. Validated form is UWES-9 only (no Hebrew UWES-17 or UWES-3 validation found). The official Hebrew long and short forms on the author's site state the Hebrew translation was made in 2002 by Mina Westman and Dalia Etzion (footer of UWES_HEB_17.pdf); whether Littman-Ovadia & Balducci used that translation was not verified. Small sample; no measurement invariance reported in the abstract."
+  ru:
+    status: validated
+    citation: "Lovakov, A. V., Agadullina, E. R., & Schaufeli, W. B. (2017). Psychometric properties of the Russian version of the Utrecht Work Engagement Scale (UWES-9). Psychology in Russia: State of the Art, 10(1), 145-162."
+    url: "https://doi.org/10.11621/pir.2017.0111"
+    notes: "N=1,783 employees of one large Russian organisation; Russian translation by Kutuzova (2006). 1- and 3-factor models both fit (3-factor significantly but trivially better; latent factor correlations > .90); configural through factor-mean invariance across gender and age groups; subscale alpha .75-.87, total .92; convergent/discriminant validity with burnout, job and life satisfaction, turnover intention. Caveat: the study describes a 1-7 (never-always) response scale rather than the official 0-6 - check scoring before using its norms. Official Russian long and short forms are on the author's site."
+license:
+  commercial_use: unclear
+  permission_required: true
+  owner_or_contact: "Wilmar Schaufeli & Arnold Bakker (copyright). Non-academic/commercial use: contract via Triple i Human Capital (Schaufeli's consultancy), info address published on the downloads page."
+  terms_url: "https://www.wilmarschaufeli.nl/downloads/"
+  terms_quote: "Downloads page: '1. The use is free for academic purposes only, such as PhD theses and scientific papers. For all other purposes, a contract should be drafted. Please email info@3ihc.nl. 2. You agree to share some of your data ... with the authors.' Test form footer: '© Schaufeli & Bakker (2003). The Utrecht Work Engagement Scale is free for use for non-commercial scientific research. Commercial and/or non-scientific use is prohibited, unless previous written permission is granted by the authors.'"
+item_text_availability: "Official test forms (UWES-17 and UWES-9, employee and student versions) in ~40 languages incl. Hebrew and Russian at https://www.wilmarschaufeli.nl/tests/ (download implies acceptance of the notice). Items also listed in the manual. Do not copy."
+notes: "1) Commercial use for business clients is prohibited without a written contract with the authors / Triple i - fee not published, so classify as licence-required (likely paid; unverified). The COPSOQ III guidelines independently confirm: 'commercial use of the work engagement items ... is only allowed with special agreement with Triple i'. 2) Academic use also carries a data-sharing condition (raw scores, age, gender, occupation per sample). 3) All items positively keyed; score = item mean per subscale and/or total (0-6). 4) Dimensionality dispute: subscales correlate very highly (Russian latent r > .90); many studies use the total score; the manual itself notes Sonnentag (2003) found no clear three-factor structure. 5) Absorption items are the weakest (lowest alpha, overlap with workaholism). 6) No recall window, so test-retest comparisons over short intervals are ill-defined. 7) Student versions (UWES-S) exist for school/university contexts, but student versions in Hebrew/Russian were not seen on the site. 8) The three UWES-9 items reused in COPSOQ III long version (Work Engagement) inherit this licence."
+confidence: high
+sources:
+  - "https://www.wilmarschaufeli.nl/tests/"
+  - "https://www.wilmarschaufeli.nl/downloads/"
+  - "https://www.wilmarschaufeli.nl/disclaimer/"
+  - "https://www.wilmarschaufeli.nl/consultancy/"
+  - "https://www.3ihc.nl/"
+  - "https://www.wilmarschaufeli.nl/publications/Schaufeli/Tests/UWES_GB_17.pdf"
+  - "https://www.wilmarschaufeli.nl/publications/Schaufeli/Tests/UWES_HEB_17.pdf"
+  - "https://www.wilmarschaufeli.nl/publications/Schaufeli/Tests/UWES_RUS_17.pdf"
+  - "https://www.wilmarschaufeli.nl/publications/Schaufeli/Test%20Manuals/Test_manual_UWES_English.pdf"
+  - "https://psycnet.apa.org/record/2002-13859-004"
+  - "https://research-portal.uu.nl/en/publications/the-measurement-of-work-engagement-with-a-short-questionnaire-a-c/"
+  - "https://research-portal.uu.nl/en/publications/an-ultra-short-measure-for-work-engagement-the-uwes-3-validation-/"
+  - "https://cris.iucc.ac.il/en/publications/psychometric-properties-of-the-hebrew-version-of-the-utrecht-work"
+  - "https://psycnet.apa.org/record/2013-03360-009"
+  - "https://psychologyinrussia.com/volumes/?article=5884"
+  - "https://www.copsoq-network.org/assets/Uploads/COPSOQ-network-guidelines-for-the-use-of-COPSOQ-III-290618sig.pdf"
+open_questions:
+  - "Commercial licence price and terms (contract via Triple i) - not published; must be requested."
+  - "Whether the Hebrew UWES-9 validated by Littman-Ovadia & Balducci (2013) is the same text as the Westman & Etzion (2002) form on the author's site."
+  - "No Hebrew or Russian validation found for UWES-17 or UWES-3 (searched English titles; Russian literature cites only Kutuzova 2006 translation + Lovakov et al. 2017 for UWES-9)."
+  - "Country of the 2002 original samples not confirmed from the sources opened."
+  - "Exact alpha values in the Hebrew study (abstract says only 'high')."

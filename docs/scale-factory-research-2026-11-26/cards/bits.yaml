@@ -1,0 +1,108 @@
+id: bits
+name: Bern Illegitimate Tasks Scale
+abbreviation: BITS
+authors: [Semmer N. K., Tschan F., Meier L. L., Facchin S., Jacobshagen N.]
+original_publication:
+  citation: "Semmer, N. K., Tschan, F., Meier, L. L., Facchin, S., & Jacobshagen, N. (2010). Illegitimate tasks and counterproductive work behavior. Applied Psychology: An International Review, 59(1), 70-96."
+  doi_or_url: "https://doi.org/10.1111/j.1464-0597.2009.00416.x"
+construct: >-
+  Illegitimate tasks: work tasks the employee perceives as violating norms about what can properly be
+  expected of them, either because they are unnecessary (should not exist, or could be avoided) or
+  unreasonable (should not be expected of this person / outside the occupational role). Grounded in
+  Stress-as-Offense-to-Self theory; the stressor is the threat to professional identity.
+does_not_measure: >-
+  Not workload or role overload (quantity of work), and not role conflict; Semmer et al. (2015)
+  show prediction of strain over and above role conflict, social stressors and distributive injustice.
+  Not job crafting or meaningfulness of work as such.
+subscales:
+  - {name: Unnecessary tasks, items: 4}
+  - {name: Unreasonable tasks, items: 4}
+items_total: 8
+short_forms: []   # the 8-item version is the current standard; the 9-item original is the longer form
+response_format:
+  points: 5
+  anchors: "1 = never ... 5 = frequently"
+  type: frequency
+instruction_time_frame: >-
+  No time frame in the sources opened. Each subscale uses a lead-in question about whether the
+  respondent has work tasks of a given kind, followed by item completions (see item_text_availability).
+validated_population: >-
+  Concept and first 9-item version: Jacobshagen (2006), doctoral dissertation, University of Bern.
+  Semmer et al. (2015, Work & Stress 29(1), 32-56): three Swiss studies, N = 190, 224, and 283
+  (longitudinal), mostly white-collar employees.
+reliability_original: >-
+  Semmer et al. (2015): Study 1 alpha = .75 unreasonable, .84 unnecessary, .85 total (facets r = .56);
+  Study 2 alpha = .85 unreasonable, .88 unnecessary, .88 total (r = .51); Study 3 alpha = .81/.82
+  unreasonable and .82/.83 unnecessary at t1/t2, total .91 at both times.
+estimated_minutes: 2   # estimate from item count (8 items), not reported in a source
+languages:
+  en:
+    status: original
+    citation: "Semmer et al. (2010), Applied Psychology 59(1), 70-96; Semmer et al. (2015), Work & Stress 29(1), 32-56 (open access, CC BY-NC-ND)."
+    url: "https://doi.org/10.1080/02678373.2014.1003996"
+    notes: >-
+      The scale was developed in German (Jacobshagen, 2006); English is the published research version.
+      Validation of other versions with CFA/IRT: Polish (Basinska & Daderman, 2023, Scientific Reports 13,
+      7211; N = 965 and 803; two correlated factors, 4 items each, alpha .87/.87, total .89), Spanish
+      (Valdivieso Portilla et al., 2021, Frontiers in Psychology 12:593870; 142 nurses, Ecuador),
+      Portuguese (2023, BMC Psychology; 2026, Behavioral Sciences 16(6), 954). No measurement-invariance
+      study across languages was seen.
+  he:
+    status: not_found
+    citation: ""
+    url: ""
+    notes: >-
+      No Hebrew version or Israeli validation found. Pindek et al. (2019, Work & Stress, "Illegitimate tasks
+      are not created equal") has a University of Haifa author but was not established as a Hebrew study.
+  ru:
+    status: not_found
+    citation: ""
+    url: ""
+    notes: >-
+      Lukashenko & Alyokhin (2026, Человеческий капитал 11(215), 250-263) propose using BITS with
+      Russian key-account managers and state that, "in the absence of a validated Russian-language version",
+      a standard adaptation (forward/back translation, expert review, cognitive interviews, pilot,
+      psychometric testing) is required.
+license:
+  commercial_use: unclear
+  permission_required: unclear
+  owner_or_contact: >-
+    Authors at the University of Bern (Norbert K. Semmer, Nicola Jacobshagen). No owner page or
+    distribution terms for the scale were found.
+  terms_url: ""
+  terms_quote: >-
+    No terms for the scale found. The 2015 Work & Stress article is CC BY-NC-ND 4.0 ("permits
+    non-commercial re-use ... provided the original work is ... not altered, transformed, or built upon"),
+    but that licence covers the article text, not a grant to use the questionnaire. It does mean that
+    copying items from that article into a commercial product is not covered by the article licence.
+item_text_availability: >-
+  English lead-ins and example completions in Semmer et al. (2015, open access, PMC4396521). The full
+  item list appears in the Spanish validation (Frontiers 2021, open access), the Polish validation's
+  supplementary material (Scientific Reports 2023), and the German items (from Semmer, 2008) in the
+  FernUniversitat Hagen working paper no. 31.
+notes: >-
+  (1) Version confusion: the original BITS had 9 items (5 unnecessary + 4 unreasonable). Item 4 of the
+  unnecessary subscale cross-loads on both factors and was dropped, which gives the current 8-item
+  4 + 4 version, but this was poorly documented, and both versions are still in use (Basinska & Daderman,
+  2023). Pin the 8-item version and document it. (2) The response format varies across studies: the
+  original is 5-point never-frequently, and 4- and 7-point agree-disagree variants exist; the Spanish
+  version used never ... very frequently labels. (3) All items are keyed in the stressor direction (no
+  reverse items), so acquiescence is not controlled. (4) Factor structure: two correlated factors
+  (r about .5-.6). Semmer et al. (2015) model BITS as one construct with two facets; error covariances
+  between some item pairs were needed in the Polish CFA. (5) It is a stressor measure, so in a
+  well-being battery higher scores are worse.
+confidence: medium
+sources:
+  - "https://api.crossref.org/works/10.1111/j.1464-0597.2009.00416.x"
+  - "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4396521/fullTextXML"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC10156715"
+  - "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.593870/full"
+  - "https://fernuni-hagen.de/scherm/docs/arbeitsbericht_nr__31_deutschsprachige_messinstrumente.pdf"
+  - "https://humancapital.su/wp-content/uploads/2026/11/202611_p250-263.pdf"
+  - "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1953215/full"
+open_questions:
+  - "Licence: no statement from Semmer/Jacobshagen or the University of Bern on research or commercial use. Needs a direct enquiry before commercial use."
+  - "Whether 'Semmer et al. (2010)' or Jacobshagen (2006) should be cited as the scale source; secondary sources cite both."
+  - "Hebrew searches run: 'משימות לא לגיטימיות שאלון Bern illegitimate tasks Hebrew Israel', '\"משימות לא לגיטימיות\"', '\"illegitimate tasks\" Israel Hebrew version', research-paper search 'illegitimate tasks Israeli employees Hebrew translation BITS Cronbach'. Nothing relevant was found; one Israeli Frontiers 2026 paper that was checked used other scales."
+  - "Russian searches run: 'нелегитимные задачи шкала Bern Illegitimate Tasks Scale русскоязычная версия адаптация', '\"нелегитимных задач\" OR \"нелегитимные задачи\" опросник Semmer'. These found only popular articles and the Lukashenko & Alyokhin 2026 paper that confirms the gap."
+  - "The 2023 Portuguese (BMC Psychology) and 2026 Portuguese (Behavioral Sciences) validations were seen in search results only, not opened."

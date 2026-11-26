@@ -1,0 +1,113 @@
+id: spos
+name: Survey of Perceived Organizational Support
+abbreviation: SPOS
+authors: [Eisenberger R., Huntington R., Hutchison S., Sowa D.]
+original_publication:
+  citation: "Eisenberger, R., Huntington, R., Hutchison, S., & Sowa, D. (1986). Perceived organizational support. Journal of Applied Psychology, 71(3), 500-507."
+  doi_or_url: "https://doi.org/10.1037/0021-9010.71.3.500"
+construct: >-
+  Perceived organizational support (POS): the employee's global belief about the extent to which the organization
+  values their contributions and cares about their well-being (Organizational Support Theory).
+does_not_measure: >-
+  Not perceived supervisor support (a separate adapted scale, Kottke & Sharafinski 1988), not affective
+  organizational commitment, and not leader-member exchange; distinctness from these is documented (Worley et al.,
+  2009 review). Not social support from colleagues.
+subscales: []
+items_total: 36
+short_forms:
+  - {name: "17-item short form (highest-loading items, Eisenberger et al., 1986 study 2)", items: 17, citation: "Eisenberger et al. (1986); owner's questionnaire page", url: "https://web.archive.org/web/2012id_/http://www.psychology.uh.edu/POS/questionnaires.asp"}
+  - {name: "16-item version (as in Worley, Fuqua & Hellman, 2009, and the asterisked items in the owner's 36-item form)", items: 16, citation: "Worley, J. A., Fuqua, D. R., & Hellman, C. M. (2009). The survey of perceived organisational support: Which measure should we use? SA Journal of Industrial Psychology, 35(1), Art. #754. doi:10.4102/sajip.v35i1.754", url: "https://sajip.co.za/index.php/sajip/article/download/754/869"}
+  - {name: "8-item version recommended by the scale owner (cite the 1986 article)", items: 8, citation: "Eisenberger, POS website (University of Houston), questionnaires page; format sheet SPOS_8.pdf", url: "https://web.archive.org/web/2012id_/http://www.psychology.uh.edu/POS/publications/SPOS_8.pdf"}
+  - {name: "10-item all-positively-worded version recommended for research or practice", items: 10, citation: "Eisenberger, R., Rhoades Shanock, L., & Wen, X. (2020). Perceived organizational support: Why caring about employees counts. Annual Review of Organizational Psychology and Organizational Behavior, 7, 101-124, Table 1. doi:10.1146/annurev-orgpsych-012119-044917", url: "https://artefacts-discovery.researcher.life/full_text/DA-2/47/471146081722356e8c0e1f56607019b2/full_text/94025ae765bdf9eae879cbca7011e3ff.pdf"}
+response_format:
+  points: 7
+  anchors: "strongly disagree / moderately disagree / slightly disagree / neither / slightly agree / moderately agree / strongly agree (owner's sheet codes 0-6; the 1986 article is described as 1 = strongly disagree ... 7 = strongly agree)"
+  type: agreement
+instruction_time_frame: "None. The owner's format sheet asks for the degree of agreement with opinions 'about working at ____' (the organization's name goes in the blank)."
+validated_population: >-
+  Study 1: 361 employees of nine organizations (e.g. postal clerks, financial trust company employees, manufacturing
+  workers); Study 2: 71 private high-school teachers (USA). Abstract of Eisenberger et al. (1986).
+reliability_original: >-
+  36 items: alpha = .97, item-total r .42-.83; one principal component explaining 48.3% of variance (second 4.4%)
+  (as reported by Worley et al., 2009). Worley et al. (2009, N = 266 US community-college employees): alpha = .96
+  (36 items), .95 (16), .93 (8), .81 (3); r(8-item, 36-item) = .94; r(8, 16) = .98.
+estimated_minutes: 2   # for the 8-item form; estimate from item count, not reported in a source (36 items: about 6)
+languages:
+  en:
+    status: original
+    citation: "Eisenberger et al. (1986), JAP 71(3), 500-507."
+    url: "https://doi.org/10.1037/0021-9010.71.3.500"
+    notes: >-
+      Unidimensionality was replicated with oblique PAF on all 36 items (Worley et al., 2009). Rhoades & Eisenberger (2002)
+      say shorter versions are not problematic provided both facets (valuing contribution, caring about well-being) are
+      represented.
+  he:
+    status: translated_unvalidated
+    citation: "Holsblat, R. Doctoral dissertation, ELTE Faculty of Education and Psychology (Budapest), Israeli teachers' OCB; title and year not recorded."
+    url: "https://www.ppk.elte.hu/file/holsblat_rachel_dissz.pdf"
+    notes: >-
+      Used the 8-item short SPOS (Eisenberger, Cummings, Armeli & Lynch, 1997) translated into Hebrew, with "organization"
+      replaced by "school" and a 5-point scale. EFA gave one factor explaining 60.2% of variance; the Hebrew version is in the
+      dissertation's appendix 4. Search results also show other Hebrew uses (Israeli teachers' job-insecurity study, J.
+      Organizational Behavior 1996, 17-item, alpha .82; an IDF pre-entry POS study, Applied Psychology 2010), but those pages
+      could not be opened. No dedicated Hebrew validation was found.
+  ru:
+    status: validated
+    citation: "Смирнова, А. Ю. (2015). Роль организационной поддержки в профессиональном развитии персонала. Акмеология, 4(56), 142-150."
+    url: "https://narodnoe.org/journals/akmeologiya/2015-4/rol-organizacionnoiy-podderjki-v-professionalnom-razvitii-personala"
+    notes: >-
+      The abstract reports validation of the Russian SPOS by confirmatory factor analysis, with convergent correlations: POS with
+      UWES engagement r = .457 and with job insecurity r = -.372 / -.193 (p < .01). Only the abstract was read, so the sample size,
+      which form (36/17/8 items), alpha and fit indices are not verified. This adaptation is used in later Russian studies (e.g. an
+      HSE Psychology journal 2021 paper cites "SPOS в адаптации А.Ю. Смирновой (2015б)") and is offered on psytests.org.
+license:
+  commercial_use: free
+  permission_required: false
+  owner_or_contact: >-
+    Copyright notice on the owner's form sheets: "© University of Delaware, 1984". Scale author Robert Eisenberger
+    (University of Delaware, later University of Houston); third-party page states he is deceased. Co-author of the 2020
+    recommendation: Linda Rhoades Shanock (UNC Charlotte).
+  terms_url: "https://web.archive.org/web/2012id_/http://www.psychology.uh.edu/POS/questionnaires.asp"
+  terms_quote: >-
+    Owner's site: "If a still shorter 8-item version of the scale is needed, the following scale ... may be used" and "The above
+    1986 article should be referenced if you are going to use the 8-item version." Eisenberger, Rhoades Shanock & Wen (2020):
+    Table 1 "provides 10 items from the Survey of Perceived Organizational Support ... for researchers and practitioners to use in
+    their research or practice."
+item_text_availability: >-
+  Full 36-item form (with reverse-scored and short-form markers) and the 8-item form on the archived owner site (SPOS_36.pdf,
+  SPOS_8.pdf at web.archive.org, psychology.uh.edu/POS); the 10-item set in Eisenberger et al. (2020), Table 1, and on
+  drakevanegdom.com; Russian items on psytests.org (spos-bl.html).
+notes: >-
+  (1) Pick one form and pin its item IDs. The owner's 8-item list numbers items by the 1986 article, which does not match the
+  numbering of the owner's own 36-item sheet (e.g. "ignore any complaint" is item 7 in one and item 6 in the other). The sheet
+  marks 16 items with asterisks while the page text calls it a "17-item short form". Worley et al. (2009) note that most
+  studies do not say which items they used. (2) Keying: the owner's 8-item form has 4 reverse-scored items; the 2020 10-item
+  form is all positively worded (chosen to avoid method factors). These two forms are not interchangeable in keying. (3) The
+  3-item version is not recommended (alpha .75-.81, weaker validity; Worley et al., 2009). (4) For schools, "the organization"
+  is commonly replaced with "the school" (done in the Hebrew teacher study); the owner's form uses a blank for the
+  organization's name. (5) Licence classification rests on author statements inviting use by practitioners, not on a formal
+  licence. The copyright line names the University of Delaware, so a paid product that redistributes item text should keep the
+  attribution and could ask the University for written confirmation.
+confidence: medium
+sources:
+  - "https://doi.org/10.1037/0021-9010.71.3.500"
+  - "https://sajip.co.za/index.php/sajip/article/download/754/869"
+  - "https://web.archive.org/web/2012id_/http://www.psychology.uh.edu/POS/questionnaires.asp"
+  - "https://web.archive.org/web/2012id_/http://www.psychology.uh.edu/POS/publications/SPOS_8.pdf"
+  - "https://web.archive.org/web/2012id_/http://www.psychology.uh.edu/POS/publications/SPOS_36.pdf"
+  - "https://web.archive.org/web/2012/http://www.psychology.uh.edu/pos/"
+  - "https://web.archive.org/web/2010/http://pos.psych.udel.edu/"
+  - "https://web.archive.org/cdx/search/cdx?url=psychology.uh.edu/pos/*&output=txt&fl=original&collapse=urlkey&limit=200"
+  - "https://artefacts-discovery.researcher.life/full_text/DA-2/47/471146081722356e8c0e1f56607019b2/full_text/94025ae765bdf9eae879cbca7011e3ff.pdf"
+  - "https://www.drakevanegdom.com/resources/perceived-organizational-support"
+  - "https://doi.apa.org/doi/10.1037/t09789-000"
+  - "https://www.ppk.elte.hu/file/holsblat_rachel_dissz.pdf"
+  - "https://narodnoe.org/journals/akmeologiya/2015-4/rol-organizacionnoiy-podderjki-v-professionalnom-razvitii-personala"
+  - "https://psytests.org/work/spos.html"
+  - "http://elibrary.sgu.ru/uch_lit/2256.pdf"
+open_questions:
+  - "The full 1986 article was not opened (APA paywall); the 1986 figures (alpha .97, 48.3%) come via Worley et al. (2009)."
+  - "Licence: no explicit statement covering commercial resale was found. The owner's grant ('may be used', 'for researchers and practitioners ... in their research or practice') is strong but informal. Rights holder per the form sheet: University of Delaware (1984). Whether the University or the estate asserts any rights is unknown."
+  - "The current owner page is not reachable (uh.edu was blocked in this session); the terms are taken from a 2012 Wayback Machine capture."
+  - "Russian: the full text of Smirnova (2015) was not read, so the sample size, which form, alpha and CFA fit are unverified. The HSE OrgPsy 2015/2016 papers by Lipatov & Sinchuk and Smirnova that describe the Russian SPOS could not be opened."
+  - "Hebrew searches run: 'תמיכה ארגונית נתפסת Eisenberger שאלון SPOS עברית מהימנות', '\"perceived organizational support\" Eisenberger Hebrew version Israel \"translated into Hebrew\"'. These found only translated uses and no validation study."

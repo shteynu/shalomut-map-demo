@@ -1,0 +1,107 @@
+id: copsoq-iii
+name: Copenhagen Psychosocial Questionnaire, third version
+abbreviation: COPSOQ III
+authors: [Burr H., Berthelsen H., Moncada S., Nübling M., Dupret E., Demiral Y., Oudyk J., Kristensen T.S., Llorens C., Navarro A., Lincke H.J., Bocéréan C., Sahan C., Smith P., Pohrt A., International COPSOQ Network]
+original_publication:
+  citation: "Burr, H., Berthelsen, H., Moncada, S., Nübling, M., Dupret, E., Demiral, Y., Oudyk, J., Kristensen, T. S., Llorens, C., Navarro, A., Lincke, H.-J., Bocéréan, C., Sahan, C., Smith, P., Pohrt, A., & International COPSOQ Network (2019). The third version of the Copenhagen Psychosocial Questionnaire. Safety and Health at Work, 10(4), 482-503."
+  doi_or_url: "https://doi.org/10.1016/j.shaw.2019.10.002"
+construct: "Multi-dimensional workplace psychosocial risk assessment: demands, work organisation and job content, interpersonal relations and leadership, work-individual interface, social capital (trust, justice), offensive behaviours, and health/well-being outcomes. Designed for workplace risk assessment and organisational development as well as research."
+does_not_measure: "Not a single-construct scale and not a clinical instrument. Its Burnout scale is a short exhaustion/fatigue measure (Kristensen-type), not the Maslach construct; its Stress scale is a short tension/displeasure measure. Work Engagement items are borrowed from UWES-9."
+subscales:
+  # items = international LONG count; items_by_version = international CORE / MIDDLE (core+middle) / LONG (core+middle+long), counted from Annex 1 of the network guidelines and matching Burr et al. 2019 Table 2.
+  - name: Quantitative Demands (QD)
+    items: 4
+    items_by_version: {core: 2, middle: 3, long: 4}
+    alpha_intl_middle: "0.77 (range 0.72-0.82; ES, SE, TR)"
+  - name: Work Pace (WP)
+    items: 3
+    items_by_version: {core: 2, middle: 2, long: 3}
+    alpha_intl_middle: "0.80 (range 0.69-0.86; 6 countries)"
+  - name: Burnout (BO)
+    items: 4
+    items_by_version: {core: 0, middle: 0, long: 4}
+    alpha_intl_middle: "not tested (long-version only)"
+  - name: Stress (ST)
+    items: 3
+    items_by_version: {core: 0, middle: 0, long: 3}
+    alpha_intl_middle: "not tested (long-version only)"
+  - name: Role Clarity (CL)
+    items: 3
+    items_by_version: {core: 1, middle: 3, long: 3}
+    alpha_intl_middle: "0.82 (range 0.79-0.86; ES, DE, SE, TR)"
+  - name: Role Conflicts (CO)
+    items: 2
+    items_by_version: {core: 2, middle: 2, long: 2}
+    alpha_intl_middle: "0.73 (range 0.61-0.80; CA, FR, DE, SE, TR)"
+  - name: Organizational Justice (JU)
+    items: 4
+    items_by_version: {core: 2, middle: 2, long: 4}
+    alpha_intl_middle: "0.77 (range 0.70-0.82; 6 countries)"
+  - name: Vertical Trust (TM)
+    items: 4
+    items_by_version: {core: 2, middle: 3, long: 4}
+    alpha_intl_middle: "0.82 (range 0.80-0.85; ES, SE, TR)"
+  - name: Quality of Leadership (QL)
+    items: 4
+    items_by_version: {core: 2, middle: 3, long: 4}
+    alpha_intl_middle: "0.87 (range 0.85-0.87; ES, DE, SE, TR)"
+items_total: 148
+short_forms:
+  - name: "International middle version"
+    items: 60
+    citation: "Burr et al. (2019): 'international middle version consists of 60 items covering 26 dimensions (the COPSOQ III also comes in a long version consisting of 148 items covering 45 dimensions)'. Short versions are national only (CORE + some MIDDLE/LONG items, decided by each national team); no international short version is defined."
+    url: "https://doi.org/10.1016/j.shaw.2019.10.002"
+  - name: "Russian national middle (standard) version COPSOQ-RU"
+    items: 79
+    citation: "Novikova & Shirokov, COPSOQ-RU validation presentation (F.F. Erisman Federal Research Center for Hygiene): medium version 79 items across 29 dimensions."
+    url: "https://copsoq-network.org/assets/Novikova-COPSOQ-RU_Validation_Presentation.pdf"
+response_format:
+  points: 5
+  anchors: "Varies by scale; mostly 5-point, scored 0-100 in the direction of the scale name. Type 1 (frequency): Always 100 / Often 75 / Sometimes 50 / Seldom 25 / Never-hardly ever 0. Type 2 (extent): To a very large extent 100 ... To a very small extent 0. Type 9 (health scales incl. Burnout, Stress): All the time 100 / A large part of the time 75 / Part of the time 50 / A small part of the time 25 / Not at all 0. Some items reverse-scored (1R, 2R). Job satisfaction: very satisfied ... very unsatisfied; negative acts: yes daily/weekly/monthly/a few times/no; self-efficacy 4-point."
+  type: other
+instruction_time_frame: "Work-environment scales: no recall window. Health and well-being scales (Burnout, Stress, Sleep, etc.): 'during the last four weeks'. Offensive behaviours: 'during the last 12 months'."
+validated_population: "Burr et al. 2019: 23,361 employees in Canada (English and French), Spain, France, Germany, Sweden and Turkey, 2016-2017; national random samples (participation 7.3% Canada to 70% Spain) and company-based samples (response 59-83%). Tested 26 middle-version dimensions plus Commitment to the Workplace and Work Engagement."
+reliability_original: "Burr et al. 2019: most international middle dimensions had satisfactory Cronbach alpha in most countries (values per subscale above); some ceiling/floor effects; Demands for Hiding Emotions alpha 0.66. Network: 'national validation studies are still the valid ones for each country'."
+estimated_minutes: null
+languages:
+  en:
+    status: original
+    citation: "International COPSOQ III (English) in: Llorens-Serrano, C., Pérez-Franco, J., Oudyk, J., Berthelsen, H., Dupret, E., Nübling, M., Burr, H., & Moncada, S. (2020). COPSOQ III. Guidelines and questionnaire. COPSOQ International Network. Reliability tested in Burr et al. (2019) incl. Canadian English sample."
+    url: "https://www.copsoq-network.org/assets/Uploads/COPSOQ-network-guidelines-for-the-use-of-COPSOQ-III-290618sig.pdf"
+    notes: "The English text is the international reference version (Annex 1), not a validated national version for any particular English-speaking country; national English versions exist (Canada, Australia per guidelines footnote; Australian COPSOQ III validation listed on network site)."
+  he:
+    status: not_found
+    citation: null
+    url: null
+    notes: "Israel is absent from the network's national validation-studies list and from the network-members list; Hebrew not listed among COPSOQ languages in the guidelines. Under the licence, a new translation should be coordinated with the network to avoid parallel versions."
+  ru:
+    status: validated
+    citation: "Novikova, A. V., Shirokov, V. A., Kuzmin, S. V., Novikov, A. A., & Perevezentseva, A. S. (2026). Validation of the Russian version of the Copenhagen Psychosocial Questionnaire. Journal of Occupational and Environmental Hygiene. doi:10.1080/15459624.2026.2649753 (volume/pages not verified). Preceded by: Novikova, A. V., Perevezentseva, A. S., & Shirokov, V. A. (2024). Development of the Russian version of the Copenhagen psychosocial questionnaire COPSOQ III and its adaptation in various occupational groups. Gigiena i Sanitariya (Hygiene and Sanitation), 103(2). doi:10.47470/0016-9900-2024-103-2-130-135."
+    url: "https://doi.org/10.1080/15459624.2026.2649753"
+    notes: "Listed by the network as the Russian national validation. 2024 paper: forward/back translation of all 146 items, national short/middle/long versions formed, pilot N=290 Rospotrebnadzor staff (usability/face validity only; authors state full validation still needed). 2026 validation (from network-hosted presentation; journal full text not accessed): N=1,075 valid responses from >12,000 invited across four organisations, online only; middle version 79 items / 29 dimensions; alpha > 0.50 for all dimensions; 'Control over Working Time' flagged as problematic; EFA 22 factors / 62.3% variance; CFA fit reported as excellent. National team: F.F. Erisman Federal Research Center for Hygiene; national portal copsoq.ru (operated by a commercial company, OOO MULMOD)."
+license:
+  commercial_use: free
+  permission_required: false
+  owner_or_contact: "COPSOQ International Network (licensor); national COPSOQ teams decide national versions (Russia: F.F. Erisman Federal Research Center for Hygiene)."
+  terms_url: "https://www.copsoq-network.org/licence-guidelines-and-questionnaire"
+  terms_quote: "'The COPSOQ questionnaire is free to use under the creative commons CC BY-NC-ND 4.0 on the following conditions: Licensee must pay respect to the guidelines and provide proper recognition of the instrument ... If Licensee remixes, transforms, or builds on the material, the licensee may not distribute the modified material as \"COPSOQ\". ... When used for commercial purposes the questionnaire is free to use when following the guidelines presented below. Notice, no fee can be charged for use of the questionnaire per se, but fees for assessment, advice, analysis, training etc is allowed.' Exception (Annex 1): 'commercial use of the work engagement items (WE_T, WE1, WE2, WE3) is only allowed with special agreement with Triple i'."
+item_text_availability: "International English items for all 45 dimensions in Annex 1 of the network guidelines PDF (terms_url); national versions on national team websites. Do not copy."
+notes: "1) Licence is internally inconsistent: CC BY-NC-ND 4.0 (non-commercial, no derivatives) plus an explicit network statement that commercial use is free if the guidelines are followed - rely on the network's explicit commercial clause, keep a dated copy, and do not charge for the questionnaire itself (charge for the service/analysis). 2) Guideline conditions that bind a deterministic questionnaire builder: CORE items are mandatory and 'can never stand alone'; national validated wording, response categories and scoring must be respected ('Non modification'); a subset of scales assembled into a custom questionnaire may not be distributed under the name 'COPSOQ'; workplace use must be part of a participatory process with guaranteed anonymity; 'Never start a psychosocial risk assessment unless there is a clear intention of taking action'. 3) Burnout and Stress are LONG-only scales (0 core, 0 middle items internationally) and were not reliability-tested in Burr et al. 2019. 4) Work Engagement items are UWES-9 items and need a separate commercial agreement with Triple i. 5) Designed for workplaces; for schools it covers staff, not pupils. 6) Scales are short (2-4 items), so alpha is modest for some (Role Conflicts 0.73; Hiding Emotions 0.66); Russian validation flags Control over Working Time. 7) Many scales are interpreted at job/department/company level (Burr Table 2 'Level'), e.g. Vertical Trust and Justice ask about the workplace as a whole - aggregate reporting fits the privacy-threshold model. 8) Mixed keying: reverse-scored items exist (QD4, TM3, etc.)."
+confidence: medium
+sources:
+  - "https://www.copsoq-network.org/licence-guidelines-and-questionnaire"
+  - "https://www.copsoq-network.org/assets/Uploads/COPSOQ-network-guidelines-for-the-use-of-COPSOQ-III-290618sig.pdf"
+  - "https://www.copsoq-network.org/assets/Uploads/The-Third-Version-of-the-Copenhagen-Psychosocial-Questionnaire.pdf"
+  - "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC6933167&resultType=core&format=json"
+  - "https://www.copsoq-network.org/validation-studies"
+  - "https://www.copsoq-network.org/network-members"
+  - "https://copsoq-network.org/assets/Novikova-COPSOQ-RU_Validation_Presentation.pdf"
+  - "https://journals.eco-vector.com/0016-9900/article/xml/638250/en_US"
+  - "https://journals.eco-vector.com/0016-9900/article/view/638250/153628"
+  - "https://www.copsoq.ru/"
+  - "https://orcid.org/0000-0001-6915-0355"
+open_questions:
+  - "Russian 2026 validation: journal full text and the network-hosted manuscript PDF were unreachable (bot-blocked / unreachable); volume, pages and per-scale alpha not verified; whether Burnout and Stress are in the Russian middle version not verified. 2024 paper page range '130-135' inferred from the DOI string only."
+  - "Hebrew: searched 'Copenhagen Psychosocial Questionnaire Hebrew version Israel validation COPSOQ', '\"COPSOQ\" Hebrew translation Israeli ... study', Hebrew 'שאלון קופנהגן COPSOQ גורמי סיכון פסיכוסוציאליים עברית'; checked network validation-studies and members pages - nothing found."
+  - "How the network reconciles CC BY-NC-ND with its commercial-use clause (no formal statement found); whether the Russian national team imposes extra conditions for commercial use of COPSOQ-RU (copsoq.ru is a commercial service; its terms were not found)."
+  - "Completion time for middle/long versions not reported in sources opened."

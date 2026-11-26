@@ -1,0 +1,73 @@
+id: smbm
+name: Shirom-Melamed Burnout Measure
+abbreviation: SMBM
+authors: [Shirom A., Melamed S.]
+original_publication:
+  citation: "Shirom, A., & Melamed, S. (2006). A comparison of the construct validity of two burnout measures in two groups of professionals. International Journal of Stress Management, 13(2), 176-200."
+  doi_or_url: "https://doi.org/10.1037/1072-5245.13.2.176"
+construct: "Burnout as depletion of energetic resources at work (Conservation of Resources theory): physical fatigue, cognitive weariness and emotional exhaustion, rated by frequency over the past 30 workdays."
+does_not_measure: "Not the Maslach (MBI) construct: it has no depersonalization/cynicism and no reduced professional efficacy component. Not a clinical diagnosis of exhaustion disorder. Distinct from the older 22-item SMBQ (which also had tension and listlessness subscales)."
+subscales:
+  - {name: Physical fatigue, items: 6}
+  - {name: Cognitive weariness, items: 5}
+  - {name: Emotional exhaustion, items: 3}
+items_total: 14
+short_forms:
+  - name: "SMBM-11 / SMBM-6 (Swedish population study)"
+    items: null
+    citation: "Construct validation and normative data for different versions of the Shirom-Melamed burnout questionnaire/measure in a Swedish population sample (2022). Authors and journal NOT verified - seen only as a PubMed search-result title/snippet; item counts 11 and 6 implied by the version names only."
+    url: "https://pubmed.ncbi.nlm.nih.gov/36166816"
+response_format:
+  points: 7
+  anchors: "1 = (never or) almost never ... 7 = always or almost always (intermediate labels on the English form include 'very infrequently' and 'infrequently'; full anchor set not transcribed)"
+  type: frequency
+instruction_time_frame: "in the past 30 workdays (English form, Ver 2, July 2005: 'Please indicate how often, in the past 30 workdays, you have felt each of the following feelings')"
+validated_population: "Original 2006 paper: two groups of professionals completing questionnaires at work - human service (N=196) and other professionals (N=226). Country not stated in the abstract seen."
+reliability_original: "Not verified from the original paper (full text not accessed). For reference only, a German-language validation (Front. Psychiatry 2019, doi 10.3389/fpsyt.2019.00536; two samples of adult workers and police officers) reported alpha: physical exhaustion .92, cognitive weariness .95, emotional exhaustion .90, total .95."
+estimated_minutes: null
+languages:
+  en:
+    status: original
+    citation: "Shirom & Melamed (2006), Int J Stress Manag 13(2):176-200; English form 'Ver 2. july 2005' distributed on the authors' site."
+    url: "https://web.archive.org/web/20180301201211id_/http://www.shirom.org/arie/publications/BurnoutAndVigorScales/articles.html"
+    notes: "Shoman et al. (2023) list the language of the original version as 'Hebrew and English'. The 2006 abstract reports CFA factor-structure invariance across the two occupational groups."
+  he:
+    status: original
+    citation: "Developed in Israel by Shirom & Melamed; Hebrew form distributed by the authors ('Shirom-Melamed Burnout Measure (SMBM Hebrew)'). Figueiredo et al. (2024), J Patient Rep Outcomes, systematic review: 'The Hebrew and French versions demonstrated high levels of structural validity and internal consistency.'"
+    url: "https://www.scholarlink.com/article/10.1186/s41687-024-00788-8"
+    notes: "Treated as a co-original language version (not a translation). Israeli Institute for Occupational Safety and Hygiene report describes it as a burnout questionnaire 'built and validated in Hebrew' and used it with 2,011 Israeli workers (2020 survey). Which specific study validated the Hebrew 14-item form (sample, alpha) was not opened."
+  ru:
+    status: translated_unvalidated
+    citation: "Russian version distributed on the authors' site ('SMBM - (Shirom-Melamed Burnout Measure) Russian version'); translator and date unknown."
+    url: "https://web.archive.org/web/20180301201211id_/http://www.shirom.org/arie/publications/BurnoutAndVigorScales/articles.html"
+    notes: "Frontiers in Psychiatry 2019 (German validation) states the SMBM was translated into Czech, French, German, Hebrew, Polish, Russian and Spanish but 'the validity and psychometric properties of these translations have not been evaluated systematically'. No Russian psychometric validation found (see open_questions). The archived Russian file itself could not be retrieved (parked domain)."
+license:
+  commercial_use: research_only
+  permission_required: true
+  owner_or_contact: "Authors (Arie Shirom; Samuel Melamed, Sackler Faculty of Medicine, Tel Aviv University). The notice asks users to send results to Prof. Melamed and two co-workers at TAU / Haifa University; addresses are in the notice at terms_url."
+  terms_url: "https://www.mta.ac.il/wp-content/uploads/2024/08/SMVM-web-1.pdf"
+  terms_quote: "You are welcomed to use the SMBM and the SMVM provided that you agree to the following two conditions: 1. The use is for noncommercial educational or research purposes only. This means no one is charging anyone a fee. 2. You agree to share some of your results ... with the authors."
+item_text_availability: "English and Hebrew forms were distributed via the authors' site shirom.org (now offline / parked; English .doc retrievable from the Wayback Machine). Items are also reproduced in validation papers (e.g., Front. Psychiatry 2019, doi 10.3389/fpsyt.2019.00536). Do not copy."
+notes: "1) No commercial licence route is published: the only stated terms forbid any fee-charging use, and the owner's website has lapsed, so commercial permission must be sought directly from the surviving author(s) - treat as NOT usable for paying clients until written permission exists. 2) All 14 items are negatively keyed (higher = more burnout); scored as item means per subscale and total. 3) COSMIN-based reviews rate content validity insufficient (Shoman et al. 2023; Figueiredo et al. 2024 say it 'should not be utilized for clinical purposes'); Shoman et al. conclude the BAT is psychometrically superior. 4) The 2006 PsycNET abstract reads 'supported a two-factor and a three-factor structure ... for the SMBM and the MBI-GS, respectively' - this conflicts with the usual three-subscale scoring; check the full text before fixing the scoring model. 5) Version confusion: SMBQ (22 items), SMBM-14, SMBM-12 (one review), and Swedish SMBM-11/-6 versions all circulate. 6) Companion positive scale: Shirom-Melamed Vigor Measure (SMVM, 12 items) under the same terms. 7) Subscale item counts (6/5/3) and the 30-workday frame are from the authors' English form (Ver 2, July 2005) and agree with the Front. Psychiatry 2019 description."
+confidence: medium
+sources:
+  - "https://www.mta.ac.il/wp-content/uploads/2024/08/SMVM-web-1.pdf"
+  - "https://www.mta.ac.il/evaluation_tools_spychology_2"
+  - "https://web.archive.org/web/20180301201211id_/http://www.shirom.org/arie/publications/BurnoutAndVigorScales/articles.html"
+  - "https://web.archive.org/web/20191225151659id_/http://www.shirom.org:80/arie/index.html"
+  - "https://web.archive.org/cdx/search/cdx?url=shirom.org/arie/*&fl=original&collapse=urlkey&limit=200"
+  - "https://web.archive.org/web/20170829143355id_/http://www.shirom.org/arie/publications/BurnoutAndVigorScales/smbm-eng.doc"
+  - "https://psycnet.apa.org/record/2006-07100-003"
+  - "https://doi.org/10.3389/fpsyt.2019.00536"
+  - "https://www.scholarlink.com/article/10.1186/s41687-024-00788-8"
+  - "https://reference-global.com/article/10.2478/aiht-2023-74-3769"
+  - "https://osh.org.il/UploadedImages/08_2021/Assessing__extent_occupational_burnout_Israel.pdf"
+  - "https://psytests.org/stress/smbmen.html"
+open_questions:
+  - "Commercial-use permission: who currently holds rights (Arie Shirom's estate? Samuel Melamed? TAU?) - no commercial terms found; shirom.org now redirects to a parked domain (Forbidden)."
+  - "Original alpha per subscale from Shirom & Melamed (2006) - full text not accessed."
+  - "Factor structure wording in the 2006 abstract (two-factor vs three-factor) - verify against full text."
+  - "Which study psychometrically validated the Hebrew 14-item form (sample, alpha, CFA) - Figueiredo et al. (2024) cite an English/Hebrew study but the full text was not opened."
+  - "Russian: searched Russian ('Широм-Меламед опросник выгорания SMBM русскоязычная версия адаптация', 'Shirom-Melamed выгорание психометрические свойства российская выборка валидизация', CyberLeninka query) and English ('SMBM Russian version validation') - no Russian validation study found; HSE Organizational Psychology 2025 review (Trukhan) mentions SMBM but could not be opened."
+  - "Short forms SMBM-11/-6 (Swedish) and SMBM-9/-3 mentioned in secondary sources were not verified."
+  - "Completion time not reported in sources opened."

@@ -1,0 +1,112 @@
+id: rizzo-rc-ra
+name: Role Conflict and Role Ambiguity Scales (Rizzo, House & Lirtzman)
+abbreviation: RC/RA (also called "Role Questionnaire", RQ)
+authors: [Rizzo J. R., House R. J., Lirtzman S. I.]
+original_publication:
+  citation: "Rizzo, J. R., House, R. J., & Lirtzman, S. I. (1970). Role conflict and ambiguity in complex organizations. Administrative Science Quarterly, 15(2), 150-163."
+  doi_or_url: "https://doi.org/10.2307/2391486"
+construct: >-
+  Perceived role stressors of a job incumbent. Role conflict (RC) is incompatibility
+  or incongruence among the requirements of the role (person-role, intersender,
+  interrole conflict, overload); role ambiguity (RA) is lack of clarity or
+  predictability of behavioural requirements and of the outcomes of one's behaviour.
+  Definitions as quoted from Rizzo et al. (1970, pp. 155-156) in Hill, Hensel & Bruner (1993).
+does_not_measure: >-
+  Not role overload as a separate dimension (overload is folded into RC content), not
+  work-family conflict, and not general job stress or strain. Often confused with
+  "role clarity" scales: RA here is scored so that a high score = high ambiguity.
+subscales:
+  - {name: Role conflict, items: 8}
+  - {name: Role ambiguity, items: 6}
+items_total: 14
+short_forms: []
+response_format:
+  points: 7
+  anchors: "1 = very false ... 7 = very true"
+  type: agreement
+instruction_time_frame: "None specified in the sources opened (respondent describes the current job)."
+validated_population: >-
+  Managerial and technical personnel of one heavy-manufacturing firm (US): central office and
+  main plant n = 199; research and engineering n = 91 (sample listing in Jackson & Schuler, 1985,
+  appendix). Item selection from a 30-item pool by factor analysis of the n = 199 sample
+  (Hill, Hensel & Bruner, 1993).
+reliability_original: >-
+  Original paper not opened directly. Secondary account: Kuder-Richardson internal consistency
+  (Spearman-Brown corrected) "exceeding .70" for both scales (Hill, Hensel & Bruner, 1993).
+  Later studies: RA alpha .76-.90, RC alpha .78-.88 (Hill et al., 1993 review); meta-analytic mean
+  reliability .89 for RA (k = 63) and .89 for RC (k = 45) (Jackson & Schuler, 1985, Table 1).
+estimated_minutes: 3   # estimate from item count (14 items), not reported in a source
+languages:
+  en:
+    status: original
+    citation: "Rizzo, House & Lirtzman (1970), Administrative Science Quarterly 15(2), 150-163."
+    url: "https://doi.org/10.2307/2391486"
+    notes: >-
+      Used in about 85% of role ambiguity/conflict research up to the early 1980s (Jackson & Schuler,
+      1985, citing Van Sell, Brief & Schuler, 1981). Many studies changed the response format to
+      5 points (e.g. Bedeian & Armenakis, 1981, "very false" to "very true"), so published norms are
+      not on a common metric.
+  he:
+    status: translated_unvalidated
+    citation: >-
+      Hebrew-language book chapter "קונפליקט תפקידי ועמימות תפקידית" (social-worker sample) on the
+      Kotar/CET platform, book id 101603482 - title and author of the book not identified.
+    url: "https://kotar.cet.ac.il/kotarapp/index/Chapter.aspx?nBookID=101603482&nTocEntryID=101604473"
+    notes: >-
+      Uses the 8 RC + 6 RA items in Hebrew on a 7-point scale; reports alpha = .89 (RA) and .72 (RC)
+      in its sample. This is a study that used a translation, not a validation study. Hemi & Maor
+      (Ha-Yeutz Ha-Chinuchi, vol. 23) review the RQ for school counsellors and call it outdated and
+      not counsellor-specific, but do not translate or validate it. No dedicated Hebrew
+      psychometric validation was found.
+  ru:
+    status: not_found
+    citation: ""
+    url: ""
+    notes: >-
+      Gornostay (2007, "Личность и роль", Kyiv) describes the Rizzo scale in Russian but gives no
+      adapted version. Lukashenko & Alyokhin (2026, Человеческий капитал 11(215), 250-263) explicitly
+      state that for role conflict/ambiguity measures a Russian-language adaptation and its
+      psychometrics still need to be checked before use. No Russian validation found.
+license:
+  commercial_use: unclear
+  permission_required: unclear
+  owner_or_contact: >-
+    Copyright of the 1970 article: Cornell University (Johnson Graduate School), Administrative
+    Science Quarterly, now published by SAGE. No current owner statement about use of the items
+    was found; all three authors' current status was not checked.
+  terms_url: ""
+  terms_quote: >-
+    No terms found. In his 1983 Citation Classic commentary Rizzo writes only that "we had requests
+    for the scale before it was published" - no licence is stated.
+item_text_availability: >-
+  Item texts are printed in the original 1970 ASQ article (JSTOR/SAGE, paywalled) and reproduced in
+  many dissertations and in the 1977 scale analysis by Schuler, Aldag & Brief (Organizational
+  Behavior and Human Performance 20, 111-128).
+notes: >-
+  (1) Keying confound: the RC items are worded as stressors and the RA items as comfort/clarity
+  statements (RA is reverse-scored), so the two-factor structure has been argued to partly reflect
+  item wording rather than two constructs. Jackson & Schuler (1985) summarise this criticism
+  (House, Schuler & Levanoni, 1983; Tracy & Johnson, 1981, "What do the role conflict and role
+  ambiguity scales measure?", JAP 66, 464-) and still conclude the scales are satisfactory. A
+  methodologist should not mix RA and RC items in one block, and should expect method variance.
+  (2) Many published uses are partial or re-scaled (5- vs 7-point); Rizzo himself noted in 1983 that
+  "not all have administered the entire scale". (3) Developed in 1970 on managers in one US
+  manufacturing firm; no teacher or school norms in the original. (4) Some sources state the item
+  counts per subscale the other way round (e.g. Bedeian & Armenakis, 1981 text says six RC and eight
+  RA items); the standard and majority description is 8 RC + 6 RA.
+confidence: medium
+sources:
+  - "https://api.crossref.org/works/10.2307/2391486"
+  - "https://garfield.library.upenn.edu/classics1983/A1983QC03500001.pdf"
+  - "https://www.smlr.rutgers.edu/sites/default/files/Documents/Faculty-Staff-Docs/AMetaAnalysisandConceptualCritique.pdf"
+  - "https://scaleresearch.siu.edu/reports/tr9306.pdf"
+  - "https://faculty.lsu.edu/bedeian/files/path-analytic-study-of-the-consequences-of-role-conflict.pdf"
+  - "https://kotar.cet.ac.il/kotarapp/index/Chapter.aspx?nBookID=101603482&nTocEntryID=101604473"
+  - "https://www.shaanan.ac.il/wp-content/uploads/2022/01/23-3-Hemi-and-Maor.pdf"
+  - "http://gorn.kiev.ua/Personality.pdf"
+  - "https://humancapital.su/wp-content/uploads/2026/11/202611_p250-263.pdf"
+open_questions:
+  - "The original 1970 article was not opened (paywalled); reliability and sample figures come from secondary sources (Hill et al. 1993; Jackson & Schuler 1985). A search snippet (not opened) attributes .82 (RC) and .78 (RA) to Rizzo et al.; unverified."
+  - "Licence: no statement from the authors, Cornell/ASQ or SAGE on reuse of the items, research or commercial. Needs a written enquiry to SAGE/ASQ permissions before commercial use."
+  - "Hebrew: the book that used the Hebrew version could not be identified (title/author). Shenkar & Zeira (1992, JIBS, CEOs of international joint ventures in Israel) reportedly back-translated the scale into Hebrew and reproduced the two factors - seen only in a search snippet, page could not be opened."
+  - "Russian searches run: 'ролевой конфликт ролевая неопределенность опросник Rizzo русскоязычная адаптация', 'ролевой неопределенности опросник Риццо адаптирован надежность', CyberLeninka 'Rizzo 1970 ролевой конфликт ролевая неясность опросник'. Found only reviews (e.g. Ключник 2021 review of foreign role-conflict methods, not opened) and no validation."

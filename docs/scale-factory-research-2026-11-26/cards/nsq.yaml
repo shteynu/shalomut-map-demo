@@ -1,0 +1,62 @@
+id: nsq
+name: Newcomer Socialization Questionnaire
+abbreviation: NSQ
+authors: [Haueter J.A., Macan T.H., Winter J.]
+original_publication:
+  citation: "Haueter, J.A., Macan, T.H., & Winter, J. (2003). Measurement of newcomer socialization: Construct validation of a multidimensional scale. Journal of Vocational Behavior, 63, 20-39."
+  doi_or_url: "https://doi.org/10.1016/S0001-8791(02)00017-9"
+construct: "How socialized a newcomer is in three domains: the organization, the work group and the job/task. Each domain covers both factual knowledge and knowledge of expected role behaviours."
+does_not_measure: "It does not measure socialization tactics or proactive information seeking, and it does not measure affective outcomes such as satisfaction or commitment. It was developed to address problems with Chao et al.'s (1994) socialization content scale, whose dimensions mix domains; it overlaps with role clarity."
+subscales:
+  - {name: "Organization socialization (NSQ-O)", items: 12}
+  - {name: "Group socialization (NSQ-G)", items: 12}
+  - {name: "Task socialization (NSQ-T)", items: 11}
+items_total: 35
+short_forms: []
+response_format:
+  points: 7
+  anchors: "1 = strongly disagree ... 7 = strongly agree (Appendix A: 'A 7-point Likert-type response format ... is used')"
+  type: agreement
+instruction_time_frame: "None stated. The instructions were slightly modified after a comprehension check with 31 employed undergraduates; the instruction wording was not captured here."
+validated_population: "USA. Study 1: 492 working graduate and undergraduate students (68% female) at an urban midwestern university, with a 2-week retest of 240. The NSQ then had 43 items (16 O / 16 G / 11 T) and was reduced to 35 on the basis of Study 1. Study 2: 320 new hires (64% female) of three organizations (201 financial institution, 79 brewery, 40 computer support), mean tenure 2.4 months, plus 188 supervisor and 230 peer reports."
+reliability_original: "Study 1 alphas .88-.92 across the three scales, test-retest .71-.79. Spagnoli et al. (2018) cite the original alphas as .88 (O), .92 (G) and .89 (T). In Study 2, one-factor CFAs per scale had NFI and CFI of at least .90 and acceptable SRMR."
+estimated_minutes: 7
+languages:
+  en:
+    status: original
+    citation: "Haueter, Macan & Winter (2003), JVB 63, 20-39, Appendix A."
+    url: "http://bernard.bianca.pivot.free.fr/Articles/Socialisation%20Organisationnelle/Haueter,%20Macan,%20Winter%20(2003).pdf"
+    notes: "Convergent and discriminant validity against Chao et al. (1994); criterion correlations with job satisfaction, organizational commitment and supervisor-rated performance. Validated adaptation in another language: Italian (Spagnoli, Livi & Farnese 2018, TPM 25(4), 485-502). It used forward-back translation and a pilot; Study 1 tested invariance between 279 newcomers and 284 full members, and Study 2 had 476 employees. Alphas were O .90, G .92, T .90. Invariance was full for NSQ-G and NSQ-T and partial for NSQ-O, with two loadings (items O4 and O5) relaxed."
+  he:
+    status: not_found
+    citation: null
+    url: null
+    notes: "No Hebrew translation or Israeli validation found."
+  ru:
+    status: validated
+    citation: "Богатырева О.О. (2005). Диагностика организационной социализации. Психологическая диагностика, № 3."
+    url: "https://psytests.org/work/nss.html"
+    notes: "Russian adaptation of all 35 items on a 7-point scale. psytests.org, which hosts it 'по первоисточнику', states that the authors' three-way split into organizational, group and task socialization was not confirmed in the adaptation ('что не нашло подтверждения в процессе адаптации'). Bogatyreva's 2009 candidate dissertation describes the method as 'апробированная на российской выборке'. Status 'validated' is provisional: the 2005 article was not read, so its sample, reliability and replacement factor structure are unknown."
+license:
+  commercial_use: unclear
+  permission_required: true
+  owner_or_contact: "Article (c) 2003 Elsevier Science (USA), all rights reserved; the authors state the scale is copyrighted. Corresponding author: Therese H. Macan (contact email on the article is at umsl.edu)."
+  terms_url: "https://doi.org/10.1016/S0001-8791(02)00017-9"
+  terms_quote: "Appendix A note: 'Please note the scale is copyrighted.' Study 2 method: 'Users of the questionnaire are asked to provide the second author with their NSQ raw data so further scale development and refinement can be made.'"
+item_text_availability: "The full 35 items are in Appendix A of the 2003 article. A Russian version (Bogatyreva 2005) is reproduced on psytests.org and in Bogatyreva's dissertation appendix. Not copied here."
+notes: "This measures knowledge acquired during socialization, not wellbeing, and is meaningful only for newcomers. Record time since hire: Study 2 newcomers had been employed for about 1-3 months, and the Italian study warns that comparing newcomers with full members on NSQ-O needs caution. Use the 35-item published version (12/12/11). The 43-item count is the pre-Study-1 draft. At about 35 items it is long for a modular catalogue, and no validated short form was found. The scale is copyrighted and its use carries a request to send raw data to the second author; commercial use needs permission from the authors and/or Elsevier. The Russian adaptation reportedly did not reproduce the three-factor structure, so subscale scores in Russian are not supported until Bogatyreva (2005) is read."
+confidence: high
+sources:
+  - "http://bernard.bianca.pivot.free.fr/Articles/Socialisation%20Organisationnelle/Haueter,%20Macan,%20Winter%20(2003).pdf"
+  - "https://www.tpmap.org/wp-content/uploads/2018/12/25.4.2.pdf"
+  - "https://psytests.org/work/nss.html"
+  - "https://psytests.org/work/nss-bl.html"
+  - "https://psytests.org/book/pd2005.html"
+  - "https://www.dissercat.com/content/lichnostnye-faktory-professionalnoi-samorealizatsii"
+  - "https://rjm.spbu.ru/article/view/12025"
+open_questions:
+  - "Bogatyreva (2005) full text: sample, reliability, and the factor structure found in place of O/G/T. A snippet gives pages 45-56 (unverified)."
+  - "Kabalina & Stepanenko (2021), Российский журнал менеджмента 19(3), 336-360, https://doi.org/10.21638/spbu18.2021.304. The landing page was opened, but the PDF timed out. A snippet says they used the NSQ, translated forward and back by four experts. Their psychometrics are unknown, and it is unknown whether they used Bogatyreva's version."
+  - "Commercial-licence terms from Elsevier and/or the authors. The ScienceDirect page was bot-blocked."
+  - "Snippet-only leads, not opened: a Turkish adaptation (METU thesis, https://etd.lib.metu.edu.tr/upload/12614963/index.pdf); an Algerian French/Arabic adaptation for nurses (https://dspace.univ-ouargla.dz/jspui/bitstream/123456789/10652/1/S2423.pdf); an undergraduate version, USQ (Farnese et al. 2022, BJEP); an ad hoc 9-item subset (https://jbs.sljol.info/articles/53/files/submission/proof/53-1-146-1-10-20210419.pdf)."
+  - "Hebrew searches: 'Newcomer Socialization Questionnaire Hebrew OR Israel OR Russian translation validation'; 'שאלון חיברות ארגונית עובדים חדשים Haueter חיברות קליטת עובדים חדשים תוקף מהימנות'. Nothing found."

@@ -1,0 +1,100 @@
+id: edmondson-ps
+name: Team Psychological Safety Scale (Edmondson)
+abbreviation: TPS (also "TPS-7", "PSS")
+authors: [Edmondson A. C.]
+original_publication:
+  citation: "Edmondson, A. (1999). Psychological safety and learning behavior in work teams. Administrative Science Quarterly, 44(2), 350-383."
+  doi_or_url: "https://doi.org/10.2307/2666999"
+construct: >-
+  Team psychological safety: "a shared belief held by members of a team that the team is safe for
+  interpersonal risk taking" (Edmondson, 1999, abstract). It is a team-level construct, measured by
+  individual reports that are aggregated to the team after the agreement and ICC checks.
+does_not_measure: >-
+  Not interpersonal trust in a specific person, not team efficacy (modelled separately in the 1999 study),
+  and not individual-level felt safety. Not the Russian-literature construct "психологическая безопасность"
+  (security of the person or educational environment against threats; e.g. Baeva's school), which
+  shares the Russian label but is a different construct.
+subscales: []
+items_total: 7
+short_forms: []
+response_format:
+  points: 7
+  anchors: "1 = very inaccurate ... 7 = very accurate"
+  type: other   # accuracy-of-description scale
+instruction_time_frame: "None in the 1999 article; items refer to 'this team' (the respondent's current team)."
+validated_population: >-
+  427 members of 51 work teams (functional, self-managed, product-development and project teams) in one US
+  manufacturing company (pseudonym "ODI"); 86% individual response rate. ICCs were computed on the 427 cases
+  to justify aggregation; analyses at group level (N = 51).
+reliability_original: "Cronbach alpha = .82 (group-level, Table 2 of Edmondson, 1999)."
+estimated_minutes: 2   # estimate from item count (7 items), not reported in a source
+languages:
+  en:
+    status: original
+    citation: "Edmondson (1999), ASQ 44(2), 350-383, Appendix 'Survey Scales and Item Correlations'."
+    url: "https://doi.org/10.2307/2666999"
+    notes: >-
+      Unidimensional by design; the 1999 paper reports inter-item correlations in the appendix and a factor
+      analysis separating psychological safety from team learning behaviour. Wording variants are common
+      (e.g. "If you make a mistake..." vs "If I make a mistake..."), so name the exact version used.
+  he:
+    status: translated_unvalidated
+    citation: "Nadiv, R., & Delegach, M. (2025). Double Shield: The roles of personal and organizational resources in promoting positive outcomes for employees during wartime. International Journal of Environmental Research and Public Health, 22(9), 1384. doi:10.3390/ijerph22091384"
+    url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12469473/fullTextXML"
+    notes: >-
+      Israeli employees (two-wave survey, Nov-Dec 2023). All scales were translated into Hebrew by back-translation;
+      the 7-item TPS was used on a 7-point agree-disagree scale and gave alpha = 0.65, which is low. This is a use of
+      a translation, not a validation. No dedicated Hebrew validation was found.
+  ru:
+    status: translated_unvalidated
+    citation: "Edmondson, A. (2020). Работа без страха [The Fearless Organization], transl. I. Okunkova. Moscow: Intellektualnaya Literatura (via psytests.org listing of TPS-7, 'Перевод: И. Окунькова (2020)')."
+    url: "https://psytests.org/work/tpss.html"
+    notes: >-
+      There is a Russian wording of the 7 items from the trade-book translation, offered as an online test. No
+      psychometric validation was found. The 2024 Russian review in Экстремальная психология и безопасность
+      личности 1(3) and Kislyakov & Shmeleva (2023, Современная зарубежная психология 12(3), 8-18) describe the
+      TPS but report no Russian adaptation, although they do report adaptations of other safety scales.
+license:
+  commercial_use: unclear
+  permission_required: unclear
+  owner_or_contact: >-
+    Amy C. Edmondson (Harvard Business School). Copyright of the 1999 article: Cornell University (ASQ), now
+    published by SAGE. The commercial instrument built on her work is the Fearless Organization Scan, run by
+    Bright Instruments "in collaboration with" Edmondson.
+  terms_url: ""
+  terms_quote: >-
+    No owner statement on use of the 1999 seven items was found on amycedmondson.com or on the Fearless
+    Organization Scan site (FAQ, About). Third-party catalogues disagree: psychology.me labels it "open with
+    attribution" and says to confirm with the copyright holder for commercial use; assessmentcloud.com says to
+    "check the licensing" if you sell it. Neither is the owner.
+item_text_availability: "Full item list in the Appendix of Edmondson (1999), ASQ 44(2), p. 382 (JSTOR/SAGE; a course-reading PDF is hosted at web.mit.edu)."
+notes: >-
+  (1) It is a team construct, so it needs intact, identifiable teams and an aggregation check (ICC, r_wg).
+  Reporting it for whole schools or companies, or for teams below the privacy threshold, changes its meaning.
+  The minimum-team-size rule interacts with the product's anonymity threshold. (2) Three of the seven items are
+  negatively worded and reverse-scored (items 1, 3, 5 in the appendix order). This mixed keying is a known source
+  of lower alpha in translation; the Hebrew use reported .65. (3) A commercial competitor product (the Fearless
+  Organization Scan) belongs to the author's ecosystem, so the commercial risk is higher than for other
+  academic scales. (4) Anchors: the original uses an accuracy scale (very inaccurate to very accurate), while many
+  reuses switch to agree-disagree and 5 points. Pin one format.
+confidence: medium
+sources:
+  - "https://api.crossref.org/works/10.2307/2666999"
+  - "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Performance/Edmondson%20Psychological%20safety.pdf"
+  - "https://amycedmondson.com/psychological-safety/"
+  - "https://fearlessorganizationscan.com/frequently-asked-questions"
+  - "https://fearlessorganizationscan.com/about-the-fearless-organization-scan"
+  - "https://assessmentcloud.com/blog/psychological-safety-survey-questions"
+  - "https://psychology.me/instruments/io-work-attitudes-wellbeing/psychological-safety"
+  - "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12469473/fullTextXML"
+  - "https://psytests.org/work/tpss.html"
+  - "https://psyjournals.ru/journals/epps/archive/epps_2024_n3.pdf"
+  - "https://psyjournals.ru/journals/jmfp/archive/jmfp_2023_n3.pdf"
+  - "https://kotar.cet.ac.il/kotarapp/index/Chapter.aspx?nBookID=111594314&nTocEntryID=111594633"
+  - "https://avneyrosha.org.il/wp-content/uploads/2025/08/Psychological-Safety-in-Team-mitve.pdf"
+open_questions:
+  - "Licence: no statement from Edmondson, HBS, SAGE/ASQ or Bright Instruments on research or commercial reuse of the 1999 items. Needs a written enquiry, especially given the competing commercial product."
+  - "Whether the Russian book translation (Работа без страха, 2020) reproduces the 1999 items verbatim and with which response format was not verified; the book itself was not opened."
+  - "Hebrew searches run: 'ביטחון פסיכולוגי בצוות שאלון אדמונדסון מהימנות תוקף עברית', 'psychological safety Edmondson scale Hebrew version Israeli teams reliability'. A Hebrew chapter 'כיוונים חדשים למדידה של ביטחון פסיכולוגי' (Analiza Irgunit 29, Kotar) was found but only its opening paragraph was visible; it may describe Hebrew measurement work."
+  - "The Avney Rosha (Israeli school principals' institute) workshop guide uses a 'personal questionnaire' on team psychological safety for school staff; whether it is the Edmondson scale could not be seen."
+  - "Russian searches run: 'адаптация шкалы психологической безопасности команды Эдмондсон русскоязычная версия валидизация', 'Russian version Edmondson team psychological safety scale validation', '\"психологической безопасности\" команды Edmondson 1999 шкала конфирматорный факторный анализ российская выборка'. A study of Russian Post teams that used the scale was found on ResearchGate, which blocked access, so whether it validated a translation is unknown."

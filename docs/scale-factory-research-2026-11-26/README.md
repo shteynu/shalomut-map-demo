@@ -1,0 +1,43 @@
+# Scale factory — staging research, 2026-11-26
+
+**Staging, not Shalomut product documentation.** This folder holds the first
+materials for a separate project: a catalog of workplace-wellbeing scales and an
+agent pipeline that writes and validates questionnaire items in Hebrew, English
+and Russian, for schools and businesses. It is committed here only so that it
+survives until that project has its own private repository, and it moves there
+as a whole. Nothing in Shalomut reads it, and nothing here may be implemented
+in Shalomut.
+
+Written in Russian and English as produced; the scale cards are YAML.
+
+## Contents
+
+| File | What it is |
+| --- | --- |
+| [`CARD_SCHEMA.md`](CARD_SCHEMA.md) | Schema of one scale card: construct, items, response format, per-language validation status, licence, sources |
+| [`cards/`](cards/) | 16 scale cards: SMBM, WHO-5, UWES, COPSOQ III, HSE Indicator Tool, QWI, OCS, ICAWS, Rizzo RC/RA, BITS, Edmondson psychological safety, SPOS, TIS-6, Global Job Embeddedness, NSQ, newcomer-adjustment indicators |
+| [`sources-methodology.md`](sources-methodology.md) | 75 sources on scale development, item writing, translation and adaptation, and validation |
+| [`sources-theory.md`](sources-theory.md) | 82 sources on the theory of nine constructs and on psychosocial-risk frameworks |
+| [`skills-plan.md`](skills-plan.md) | Plan of 33 agent skills in three layers (universal, domain, project binding), with phases |
+| [`agent-pipeline.html`](agent-pipeline.html) | The same plan drawn: roles, human decisions, item statuses, engineering team, skill layers |
+
+## How far to trust it
+
+- Every card field cites a URL that an agent opened; what could not be verified
+  is listed in each card's `open_questions`. Four cards (TIS-6, Global Job
+  Embeddedness, NSQ, newcomer-adjustment) were first filled from search
+  snippets and then re-verified against primary pages.
+- Several originals were paywalled; their figures come from secondary sources
+  and are marked so.
+- No card contains item texts of any scale, by design: most are copyrighted.
+- Nothing here has been reviewed by a methodologist.
+
+## The one finding that concerns Shalomut now
+
+The Shirom–Melamed Burnout Measure is part of the research instrument
+(`src/lib/research-instrument.ts`). The authors' published terms allow it only
+for noncommercial educational or research use, "no one is charging anyone a
+fee" — see [`cards/smbm.yaml`](cards/smbm.yaml), `license`. A free pilot fits
+those terms; charging a school does not, without the authors' written
+permission or a replacement scale. Recorded as item 27 of
+[`../open-decisions.md`](../open-decisions.md).

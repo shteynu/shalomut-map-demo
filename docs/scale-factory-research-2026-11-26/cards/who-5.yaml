@@ -1,0 +1,66 @@
+id: who-5
+name: World Health Organization-Five Well-Being Index
+abbreviation: WHO-5
+authors: [Bech P. (Psychiatric Centre North Zealand), WHO Regional Office for Europe]
+original_publication:
+  citation: "World Health Organization Regional Office for Europe (1998). Wellbeing measures in primary health care/the DepCare Project: report on a WHO meeting, Stockholm, Sweden, 12-13 February 1998. Copenhagen: WHO Regional Office for Europe. Current authoritative edition: World Health Organization (2024). The World Health Organization-Five Well-Being Index (WHO-5). Geneva: WHO; WHO/UCN/MSD/MHE/2024.1. Licence: CC BY-NC-SA 3.0 IGO."
+  doi_or_url: "https://iris.who.int/handle/10665/349766"
+construct: "Current subjective (positive) mental well-being over the last two weeks: positive mood, calm, vitality, restedness and interest in daily life. Generic, not work-specific."
+does_not_measure: "Not a depression diagnosis (used as a screen: raw score < 13 / percentage < 50 suggested as cut-off for poor well-being and further assessment). Not work engagement, job satisfaction or burnout; not life satisfaction (cognitive evaluation)."
+subscales: []
+items_total: 5
+short_forms:
+  - name: "WHO-4 (WHO-5 without item 1), proposed for adolescents"
+    items: 4
+    citation: "Cosma, A., Költő, A., Chzhen, Y., Kleszczewska, D., Kalman, M., & Martin, G. (2022). Measurement invariance of the WHO-5 Well-Being Index: Evidence from 15 European countries. Int. J. Environ. Res. Public Health, 19(16), 9798."
+    url: "https://doi.org/10.3390/ijerph19169798"
+response_format:
+  points: 6
+  anchors: "5 = all of the time, 4 = most of the time, 3 = more than half of the time, 2 = less than half of the time, 1 = some of the time, 0 = at no time"
+  type: frequency
+instruction_time_frame: "over the last two weeks ('which is closest to how you have been feeling over the last two weeks')"
+validated_population: "Not established from sources opened. WHO 2024 edition: derived in the 1990s from other scales and studies by the WHO Regional Office for Europe; 'translated, tested and used in a wide range of languages and settings' (Topp et al. 2015 systematic review)."
+reliability_original: "Not verified for the original. Adolescent HBSC 2017/18 data (15 countries, N=74,071): alpha .75 (Kazakhstan) to .92 (Czechia) for WHO-5; WHO-4 overall .86 (Cosma et al. 2022)."
+estimated_minutes: null
+languages:
+  en:
+    status: original
+    citation: "World Health Organization (2024). The World Health Organization-Five Well-Being Index (WHO-5). WHO/UCN/MSD/MHE/2024.1."
+    url: "https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original4da539d6ed4b49389e3afe47cda2326a.pdf"
+    notes: "English is the binding version per WHO. Adult cross-national IRT/invariance study (Sischka et al. 2020, J Affect Disord Rep 1:100020; EWCS 2015, 35 European countries, N=43,469): configural and metric invariance supported, scalar not (as summarised by Cosma et al. 2022). Adolescents (Cosma et al. 2022): one-factor WHO-5 fit poor in 12 of 15 countries; WHO-4 achieved partial scalar invariance."
+  he:
+    status: translated_unvalidated
+    citation: "Hebrew translation published by WHO (2024), originally published by the Psychiatric Centre North Zealand; translator and translation method not stated."
+    url: "https://cdn.who.int/media/docs/default-source/mental-health/five-well-being-index-(who-5)/who-5_hebrew.pdf?sfvrsn=382e294a_7"
+    notes: "WHO disclaimer: translation completed before 2024, 'WHO is not responsible for the content or accuracy of this translation'; English is binding. Widely used in Israeli studies with internal consistency reported (e.g., alpha .88 in a 2011 Bar-Ilan thesis listed by Kshalem; other Israeli papers seen only as search snippets), but no dedicated psychometric validation study of the Hebrew WHO-5 was found. A gendered (feminine) Hebrew wording circulates in Kshalem's research-tool file - wording consistency must be checked."
+  ru:
+    status: translated_unvalidated
+    citation: "Russian translation 'Индекс общего (хорошего) самочувствия/ВОЗ (вариант 1999 г.)', © Psychiatric Research Unit, WHO Collaborating Centre in Mental Health, Frederiksborg General Hospital; republished by WHO 2024."
+    url: "https://cdn.who.int/media/docs/default-source/mental-health/who-5_russian.pdf?sfvrsn=ed43f352_11"
+    notes: "Same WHO disclaimer as Hebrew. The 1999 Russian variant phrases statements in present tense while the English instruction refers to the last two weeks and English items are in past/perfect tense - a known source of non-equivalence to check. Partial evidence: Cosma et al. (2022) included a Russian Federation HBSC adolescent sample (translation used by HBSC not specified): WHO-5 one-factor fit was good only in Armenia, Kazakhstan and Moldova (so not in Russia), whereas WHO-4 fit very well in the Russian sample (CFI 1.000, RMSEA .014). This is cross-national evidence for adolescents, not a validation of the adult Russian form."
+license:
+  commercial_use: unclear
+  permission_required: true
+  owner_or_contact: "World Health Organization (copyright assigned by Psychiatric Centre North Zealand to WHO in 2024); requests via WHO permissions form."
+  terms_url: "https://www.who.int/about/policies/publishing/copyright"
+  terms_quote: "WHO-5 PDF: 'available under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO licence ... you may copy, redistribute and adapt the work for non-commercial purposes ... To submit requests for commercial use and queries on rights and licensing, see https://www.who.int/copyright.' WHO copyright page: 'Permission is required for commercial uses and licensing of WHO materials, such as using the material in the context of a commercial activity.'"
+item_text_availability: "Freely downloadable from WHO: English original and 30+ translations including Hebrew and Russian (https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01). Do not copy into the catalog."
+notes: "1) Licensing changed in 2024: older sources describe WHO-5 as freely usable without permission (Psychiatric Research Unit era); the current owner (WHO) publishes it under CC BY-NC-SA 3.0 IGO, so use for paying business clients needs WHO permission - fee/terms for commercial use not published. 2) Translations/adaptations must carry WHO's translation disclaimer and be licensed share-alike; WHO logo may not be used and no WHO endorsement may be implied. 3) All five items positively keyed; raw 0-25, x4 = 0-100 percentage score; WHO suggests <50 (raw <13) as cut-off for poor mental well-being. 4) Not work-specific - pairs well with work measures but will overlap with vigor/energy content of UWES and inversely with exhaustion scales (SMBM, COPSOQ Burnout). 5) Cross-country mean comparisons are not supported (no scalar invariance in adult and adolescent multi-country studies); for school-age respondents consider WHO-4. 6) Item 1 and item 2 residuals covary in adolescents."
+confidence: medium
+sources:
+  - "https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original4da539d6ed4b49389e3afe47cda2326a.pdf"
+  - "https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
+  - "https://www.who.int/about/policies/publishing/copyright"
+  - "https://cdn.who.int/media/docs/default-source/mental-health/five-well-being-index-(who-5)/who-5_hebrew.pdf?sfvrsn=382e294a_7"
+  - "https://cdn.who.int/media/docs/default-source/mental-health/who-5_russian.pdf?sfvrsn=ed43f352_11"
+  - "https://www.kshalem.org.il/uploads/file/Research/ResearchTools/Quantitative/EyhutHayaim/RevahaNafshitVeharada/SheelonRevahaNafshit-who.pdf.pdf"
+  - "https://www.mdpi.com/1660-4601/19/16/9798"
+  - "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/psyc-ogdan/he/subjects_medical-professions-licensing_forms_ogdan.pdf"
+open_questions:
+  - "Commercial licence fee/conditions from WHO - only 'permission required' is stated; must apply via the WHO permissions form."
+  - "Whether WHO's 2024 CC BY-NC-SA licence also governs the pre-2024 translations (Hebrew, Russian), which WHO says it is 'not responsible for'."
+  - "Original validation population and original reliability - DepCare 1998 report and Topp et al. 2015 (doi 10.1159/000376585) not opened."
+  - "Hebrew: searched 'WHO-5 Hebrew version validation Israel psychometric', '\"Hebrew version of the WHO-5\" Cronbach alpha', Hebrew 'WHO-5 עברית מדד רווחה תוקף מהימנות שאלון'; checked Israeli MoH self-report questionnaire compendium (WHO-5 not included). No validation study found."
+  - "Russian: searched 'индекс благополучия ВОЗ WHO-5 русскоязычная версия валидизация', '\"WHO-5\" индекс психометрическая проверка русская версия надежность факторная структура', English 'WHO-5 Russian version psychometric validation'. Found only usage studies and the HBSC cross-national evidence; no adult Russian validation."
+  - "Whether Israel/Russia are in the 43-country HBSC 2022 WHO-5 study (Sischka et al. 2025, Assessment, doi 10.1177/10731911241309452) - full text not accessible."
+  - "Completion time not reported in sources opened."

@@ -86,6 +86,11 @@ do them and nothing in it can verify them either.
    staff member's address. **Unblocks:** nothing — an invitation is an
    entitlement and needs no delivery, so this buys a notification rather than a
    mechanism. → [multi-tenancy plan](multi-tenancy-plan-2026-08-20.md) §6.2.
+27. **Written permission to use the SMBM commercially**, from its authors, or a
+    replacement for its fourteen items in the research instrument. Its published
+    terms allow noncommercial educational or research use only. **Unblocks:**
+    charging any school for a round on the instrument; a free pilot does not
+    need it. → [`scale-factory-research-2026-11-26/cards/smbm.yaml`](scale-factory-research-2026-11-26/cards/smbm.yaml), `license`.
 
 ## Product decisions that are holding code
 

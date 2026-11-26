@@ -1,0 +1,63 @@
+id: ocs
+name: Organizational Constraints Scale
+abbreviation: OCS
+authors: [Spector P. E., Jex S. M.]
+original_publication:
+  citation: "Spector, P. E., & Jex, S. M. (1998). Development of four self-report measures of job stressors and strain: Interpersonal Conflict at Work Scale, Organizational Constraints Scale, Quantitative Workload Inventory, and Physical Symptoms Inventory. Journal of Occupational Health Psychology, 3(4), 356-367."
+  doi_or_url: "https://doi.org/10.1037/1076-8998.3.4.356"
+construct: "Frequency with which situational conditions at work (e.g., faulty equipment, incomplete information, rules and procedures, other people) make it difficult or impossible to do one's job; based on Peters & O'Connor's (1980) situational-constraints areas, one item per area, summed."
+does_not_measure: "Not a reflective latent trait (e.g., general job dissatisfaction or perceived organisational support): the author defines it as a causal-indicator index. Not workload amount (QWI) and not interpersonal conflict (ICAWS), though it includes items about other people."
+subscales: []
+items_total: 11
+short_forms: []
+response_format:
+  points: 5
+  anchors: "1 = less than once per month or never, 2 = once or twice per month, 3 = once or twice per week, 4 = once or twice per day, 5 = several times per day"
+  type: frequency
+instruction_time_frame: "None stated; stem asks how often the respondent finds it difficult or impossible to do the job because of each item."
+validated_population: "US working samples summarised in Spector & Jex (1998); total N and composition not verified (full text not accessed). US validation means as cited by Baka & Bazińska (2016): M = 21.3, SD = 7.4."
+reliability_original: "Author's position: coefficient alpha is NOT an appropriate reliability index because OCS is a causal-indicator scale. Baka & Bazińska (2016) nevertheless cite alpha = .85 for the US validation."
+estimated_minutes: null   # not reported in any source opened
+languages:
+  en:
+    status: original
+    citation: "Spector & Jex (1998)"
+    url: "https://paulspector.com/assessment-files/stressor-scales-english.doc"
+    notes: "US English; total score 11-55."
+  he:
+    status: validated
+    citation: "Pindek, S. (2018). Stressor scales: Translation to Hebrew, reliability/validity. University of Haifa. Unpublished report hosted on Spector's site."
+    url: "https://paulspector.com/assessment-files/stressor-scales-hebrew-overview.pdf"
+    notes: "Hebrew translation (with ICAWS and QWI) at https://paulspector.com/assessment-files/stressor-scales-hebrew.docx. Unpublished, not peer-reviewed: N = 110 employees from university classes for working adults. OCS alpha = .90; CFA loadings .51-.77; EFA gives a clean single OCS factor. Overall three-scale CFA fit was poor (CFI .835-.85, RMSEA .095). Note the CFA treats OCS as reflective, which conflicts with the author's causal-indicator view. Preliminary evidence only."
+  ru:
+    status: translated_unvalidated
+    citation: "Maksymenko, S., Kokun, O., Topolov, I., Nemesh, O., & Flaherty, M. (2021). The influence of occupational stress on employees' mental health. Wiadomości Lekarskie, 74(11 p.I), 2818-2822. doi:10.36740/WLek202111124"
+    url: "https://wiadlek.pl/wp-content/uploads/archive/2021/WLek202111124.pdf"
+    notes: "Used a 'Russian adaptation' of the OCS (N = 771 Russian-speaking employees, online) without reporting reliability, structure or the adaptation's source. OCS correlated r = .38-.60 with burnout, withdrawal and negative affect. Spector's OCS translations page lists no Russian version. No psychometric validation of a Russian OCS found."
+license:
+  commercial_use: unclear
+  permission_required: true
+  owner_or_contact: "Paul E. Spector and Steve M. Jex (copyright holders); contact Paul Spector, paul@paulspector.com. NIOSH lists the older address spector@shell.cas.usf.edu."
+  terms_url: "https://paulspector.com/assessments/pauls-no-cost-assessments/organizational-constraints-scale-ocs/"
+  terms_quote: "OCS page: 'Note: The OCS can be used free of charge for noncommercial educational and research purposes. The stressor scales are copyright © 1997, Paul E. Spector and Steve M. Jex, All rights reserved.' Conditions page: free use 'in return for the sharing of results'. NIOSH (for sister scales ICAWS/QWI): 'For commercial use, contact Dr. Paul Spector'."
+item_text_availability: "English: https://paulspector.com/assessment-files/stressor-scales-english.doc. Translations list: https://paulspector.com/assessments/pauls-no-cost-assessments/organizational-constraints-scale-ocs/organizational-constraints-scale-translations/ (Chinese, Finnish, German, Hebrew, Italian, Polish, Spanish, Urdu)."
+notes: "This is the only one of the three Spector scales whose page explicitly restricts the free grant to NONCOMMERCIAL educational and research purposes - the strongest signal that business use needs a separate licence. Psychometric caveat: Spector & Jex treat it as a causal (formative) indicator index - items are not interchangeable, so internal-consistency alpha, item deletion and reflective CFA are conceptually inappropriate, and short forms or dropped items change the construct. Many adaptations (Polish, Hebrew) nonetheless report alpha and one-factor CFA. All items keyed the same direction (higher = more constraints). Spector's pages are internally inconsistent about the source framework: the current page says Peters & O'Connor listed 8 areas expanded to 11; the older USF page says 11. Free-use conditions: share results, attribute, keep the copyright notice, send any translation to Spector. Overlap: the item about other employees/supervisor touches the ICAWS and MSIT Relationships/Support domains."
+confidence: medium
+sources:
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/"
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/conditions-for-using-these-assessments/"
+  - "https://paulspector.com/assessments/"
+  - "https://paulspector.com/?p=858 (resolves to https://paulspector.com/assessments/pauls-no-cost-assessments/organizational-constraints-scale-ocs/)"
+  - "https://paulspector.com/assessments/pauls-no-cost-assessments/organizational-constraints-scale-ocs/organizational-constraints-scale-translations/"
+  - "https://paulspector.com/assessment-files/stressor-scales-english.doc"
+  - "https://paulspector.com/assessment-files/stressor-scales-hebrew-overview.pdf"
+  - "http://shell.cas.usf.edu/~pspector/scales/sscaledesc.html"
+  - "https://archive.cdc.gov/www_cdc_gov/niosh/topics/workorg/detail094.html"
+  - "https://archive.cdc.gov/www_cdc_gov/niosh/topics/workorg/detail095.html"
+  - "https://wiadlek.pl/wp-content/uploads/archive/2021/WLek202111124.pdf"
+  - "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4784511/fullTextXML (Baka & Bazińska 2016, Polish adaptation)"
+open_questions:
+  - "Commercial terms not published; written permission (and any fee) must be obtained from Spector. NIOSH has no OCS-specific entry opened here - the 'contact for commercial use' wording was seen on the ICAWS and QWI entries."
+  - "Spector & Jex (1998) full text not accessed: total N, samples and validity data not verified; whether the .85 alpha cited by Baka & Bazińska appears in the original not checked."
+  - "Hebrew: only an unpublished report; no peer-reviewed Hebrew validation found (searched English 'Hebrew version Organizational Constraints Scale Israel reliability' and Hebrew 'אילוצים ארגוניים שאלון ספקטור ... מהימנות תוקף')."
+  - "Russian: source of the adaptation used by Maksymenko et al. (2021) unknown. Searched Russian 'организационных ограничений' шкала русскоязычная адаптация; 'Кокун адаптация шкала организационных ограничений Спектор'; English 'Russian version Organizational Constraints Scale validation'. eLibrary.ru not directly searchable from this session."

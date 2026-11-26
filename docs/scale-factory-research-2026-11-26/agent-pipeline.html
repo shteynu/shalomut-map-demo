@@ -1,0 +1,555 @@
+<title>Агентный конвейер шкал</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; three figures, each a mechanism; colour encodes who acts (agent / person / code) */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --fg: #18202c; --muted: #5b6678; --line: #cfd6e0; --edge: #6b7688;
+  --agent: #2d5bc9; --agent-bg: #e6edfb;
+  --eng: #6a4fc4; --eng-bg: #eee9fb;
+  --human: #a8680f; --human-bg: #fbefd9;
+  --code: #237565; --code-bg: #e0f2ed;
+  --data-bg: #eef1f5;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151c; --surface: #181e27; --fg: #e5e9ef; --muted: #9aa5b6; --line: #354050; --edge: #8a96a8;
+  --agent: #8eaefc; --agent-bg: #1c2944; --eng: #b8a5f5; --eng-bg: #2a2246;
+  --human: #f1b558; --human-bg: #3a2b12; --code: #6ccfb9; --code-bg: #12322c; --data-bg: #1f2631;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --fg: #e5e9ef; --muted: #9aa5b6; --line: #354050; --edge: #8a96a8;
+  --agent: #8eaefc; --agent-bg: #1c2944; --eng: #b8a5f5; --eng-bg: #2a2246;
+  --human: #f1b558; --human-bg: #3a2b12; --code: #6ccfb9; --code-bg: #12322c; --data-bg: #1f2631;
+  color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 40px; }
+header { display: grid; gap: 10px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; font-weight: 700; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; margin: 0; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 18px; height: 12px; border-radius: 3px; border: 1.5px solid; display: inline-block; }
+.sw.a { background: var(--agent-bg); border-color: var(--agent); }
+.sw.e { background: var(--eng-bg); border-color: var(--eng); }
+.sw.h { background: var(--human-bg); border-color: var(--human); border-radius: 8px; }
+.sw.c { background: var(--code-bg); border-color: var(--code); }
+.sw.d { background: var(--data-bg); border-color: var(--edge); border-style: dashed; }
+section { display: grid; gap: 14px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 14px 14px; display: grid; gap: 12px; }
+.scroll { overflow-x: auto; }
+figcaption { font-size: 13.5px; color: var(--muted); max-width: 72ch; }
+svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+svg.tall { min-width: 700px; }
+svg.wide { min-width: 640px; }
+
+/* SVG node and edge styling — page CSS, so both themes follow tokens */
+.n-a rect { fill: var(--agent-bg); stroke: var(--agent); stroke-width: 1.5; }
+.n-e rect { fill: var(--eng-bg); stroke: var(--eng); stroke-width: 1.5; }
+.n-h rect { fill: var(--human-bg); stroke: var(--human); stroke-width: 1.5; }
+.n-c rect { fill: var(--code-bg); stroke: var(--code); stroke-width: 1.5; }
+.n-d rect { fill: var(--data-bg); stroke: var(--edge); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.n-x rect { fill: none; stroke: var(--edge); stroke-width: 1.3; stroke-dasharray: 3 4; }
+.t { fill: var(--fg); font-size: 14px; font-weight: 600; }
+.s { fill: var(--muted); font-size: 12px; }
+.ht { fill: var(--human); font-size: 13.5px; font-weight: 600; }
+.l { fill: var(--muted); font-size: 11.5px; font-family: var(--mono); }
+.lh { fill: var(--human); font-size: 11.5px; font-family: var(--mono); }
+.la { fill: var(--agent); font-size: 11.5px; font-family: var(--mono); }
+.hd { fill: var(--muted); font-size: 11px; font-family: var(--mono); letter-spacing: 0.08em; }
+.e { stroke: var(--edge); stroke-width: 1.5; fill: none; }
+.eh { stroke: var(--human); stroke-width: 1.6; fill: none; }
+.ea { stroke: var(--agent); stroke-width: 1.6; fill: none; }
+.ed { stroke: var(--edge); stroke-width: 1.3; fill: none; stroke-dasharray: 4 4; }
+.er { stroke: var(--agent); stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+.mk { fill: var(--edge); }
+.mkh { fill: var(--human); }
+.mka { fill: var(--agent); }
+.dot { fill: var(--agent); }
+
+.roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px 22px; font-size: 14px; padding: 0; margin: 0; list-style: none; }
+.roles li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; min-width: 0; }
+.roles b { font-weight: 600; }
+.num { font-family: var(--mono); color: var(--agent); font-size: 13px; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.num.e { color: var(--eng); }
+.num.c { color: var(--code); }
+.roles span.d { color: var(--muted); }
+
+/* skills plan */
+.sub { display: grid; gap: 10px; }
+h3 { font-size: 1rem; margin: 0; font-weight: 600; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 11.5px; font-family: var(--mono); font-weight: 500; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; background: var(--bg); }
+td.k { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+td.n { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+td.dep { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ku { color: var(--agent); } .ke { color: var(--eng); } .kd { color: var(--fg); } .kp { color: var(--human); }
+.note { color: var(--muted); font-size: 13.5px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.rules li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; font-size: 14px; min-width: 0; }
+.rules b { font-weight: 600; }
+.rules span { color: var(--muted); }
+ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72ch; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Агентный конвейер шкал</h1>
+    <p class="lede">Как пункт опросника проходит путь от источника до каталога: кто его пишет, кто проверяет и где решение остаётся за человеком. Ниже отдельно — инженерная команда, которая строит сам сервис, и план дерева скиллов для всех ролей.</p>
+    <div class="legend" aria-label="Обозначения">
+      <span><i class="sw a"></i>агент производства</span>
+      <span><i class="sw e"></i>агент инженерной команды</span>
+      <span><i class="sw h"></i>решение человека</span>
+      <span><i class="sw c"></i>код, детерминированно</span>
+      <span><i class="sw d"></i>данные</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>1. Производство: от источника до каталога</h2>
+    <figure>
+      <div class="scroll">
+      <svg class="tall" viewBox="0 0 1000 1360" role="img" aria-label="Пункт проходит девять агентских ролей и пять решений человека; рецензент, симулированные респонденты и психометрист возвращают слабые пункты авторам; цитаты, совпадения с известными шкалами и статистику проверяет код.">
+        <defs>
+          <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+
+        <!-- column heads -->
+        <text class="hd" x="290" y="86" text-anchor="end">ВОЗВРАТ АВТОРАМ</text>
+        <text class="hd" x="500" y="86" text-anchor="middle">ПУТЬ ПУНКТА</text>
+        <text class="hd" x="855" y="86" text-anchor="middle">ПРОВЕРЯЕТ КОД</text>
+
+        <!-- coordinator band -->
+        <g class="n-c"><rect x="330" y="14" width="640" height="44" rx="6"/></g>
+        <text class="t" x="346" y="34">Координатор</text>
+        <text class="s" x="346" y="50">код: ведёт пункт по шагам, валидатор схем проверяет каждый файл и каждый переход</text>
+
+        <!-- S0 sources -->
+        <g class="n-d"><rect x="330" y="100" width="340" height="50" rx="6"/></g>
+        <text class="t" x="500" y="121" text-anchor="middle">База источников</text>
+        <text class="s" x="500" y="138" text-anchor="middle">67 бесплатных + купленные книги</text>
+        <line class="e" x1="500" y1="150" x2="500" y2="178" marker-end="url(#m1)"/>
+        <text class="l" x="512" y="168">фрагменты</text>
+
+        <!-- A1 analyst -->
+        <g class="n-a"><rect x="330" y="180" width="340" height="56" rx="6"/></g>
+        <text class="t" x="500" y="203" text-anchor="middle">1 · Аналитик конструкта</text>
+        <text class="s" x="500" y="222" text-anchor="middle">определение, грани, границы, цитаты</text>
+        <g class="n-c"><rect x="740" y="180" width="230" height="56" rx="6"/></g>
+        <text class="t" x="855" y="203" text-anchor="middle">Проверка цитат</text>
+        <text class="s" x="855" y="222" text-anchor="middle">дословный поиск в корпусе</text>
+        <line class="ed" x1="670" y1="208" x2="738" y2="208" marker-end="url(#m1)"/>
+        <text class="l" x="704" y="200" text-anchor="middle">цитаты</text>
+        <line class="e" x1="500" y1="236" x2="500" y2="264" marker-end="url(#m1)"/>
+        <text class="l" x="512" y="254">спецификация</text>
+
+        <!-- G1 -->
+        <g class="n-h"><rect x="330" y="266" width="340" height="40" rx="20"/></g>
+        <text class="ht" x="500" y="291" text-anchor="middle">Методолог утверждает спецификацию</text>
+        <line class="e" x1="500" y1="306" x2="500" y2="334" marker-end="url(#m1)"/>
+
+        <!-- A2 writers -->
+        <g class="n-a"><rect x="330" y="336" width="340" height="56" rx="6"/></g>
+        <text class="t" x="500" y="359" text-anchor="middle">2 · Авторы пунктов ×2</text>
+        <text class="s" x="500" y="378" text-anchor="middle">независимо, с запасом ×3–5 на грань</text>
+
+        <!-- fork to A3/A4 -->
+        <line class="e" x1="500" y1="392" x2="500" y2="410"/>
+        <line class="e" x1="412" y1="410" x2="588" y2="410"/>
+        <line class="e" x1="412" y1="410" x2="412" y2="420" marker-end="url(#m1)"/>
+        <line class="e" x1="588" y1="410" x2="588" y2="420" marker-end="url(#m1)"/>
+        <text class="l" x="512" y="404">пул пунктов</text>
+
+        <g class="n-a"><rect x="330" y="422" width="165" height="56" rx="6"/></g>
+        <text class="t" x="412" y="445" text-anchor="middle">3 · Рецензент</text>
+        <text class="s" x="412" y="464" text-anchor="middle">вслепую</text>
+        <g class="n-a"><rect x="505" y="422" width="165" height="56" rx="6"/></g>
+        <text class="t" x="588" y="445" text-anchor="middle">4 · Страж прав</text>
+        <text class="s" x="588" y="464" text-anchor="middle">нет пересказов шкал</text>
+        <g class="n-c"><rect x="740" y="422" width="230" height="56" rx="6"/></g>
+        <text class="t" x="855" y="445" text-anchor="middle">Поиск совпадений</text>
+        <text class="s" x="855" y="464" text-anchor="middle">с текстами известных шкал</text>
+        <line class="ed" x1="670" y1="450" x2="738" y2="450" marker-end="url(#m1)"/>
+
+        <!-- merge -->
+        <line class="e" x1="412" y1="478" x2="412" y2="492"/>
+        <line class="e" x1="588" y1="478" x2="588" y2="492"/>
+        <line class="e" x1="412" y1="492" x2="588" y2="492"/>
+        <line class="e" x1="500" y1="492" x2="500" y2="518" marker-end="url(#m1)"/>
+        <text class="l" x="512" y="510">принятые</text>
+
+        <!-- A5 translators -->
+        <g class="n-a"><rect x="330" y="520" width="340" height="56" rx="6"/></g>
+        <text class="t" x="500" y="543" text-anchor="middle">5 · Переводчики</text>
+        <text class="s" x="500" y="562" text-anchor="middle">по 2 независимых на иврит и на русский</text>
+        <line class="e" x1="500" y1="576" x2="500" y2="604" marker-end="url(#m1)"/>
+        <text class="l" x="512" y="594">4 перевода</text>
+
+        <!-- A6 reconciler -->
+        <g class="n-a"><rect x="330" y="606" width="340" height="56" rx="6"/></g>
+        <text class="t" x="500" y="629" text-anchor="middle">6 · Сверщик переводов</text>
+        <text class="s" x="500" y="648" text-anchor="middle">расхождения смысла, компромисс</text>
+        <line class="e" x1="500" y1="662" x2="500" y2="690" marker-end="url(#m1)"/>
+
+        <!-- G2 -->
+        <g class="n-h"><rect x="330" y="692" width="340" height="40" rx="20"/></g>
+        <text class="ht" x="500" y="717" text-anchor="middle">Двуязычный эксперт выбирает перевод</text>
+        <line class="e" x1="500" y1="732" x2="500" y2="760" marker-end="url(#m1)"/>
+
+        <!-- A7 personas -->
+        <g class="n-a"><rect x="330" y="762" width="340" height="56" rx="6"/></g>
+        <text class="t" x="500" y="785" text-anchor="middle">7 · Симулированные респонденты</text>
+        <text class="s" x="500" y="804" text-anchor="middle">персоны пересказывают, как поняли пункт</text>
+        <line class="e" x1="500" y1="818" x2="500" y2="846" marker-end="url(#m1)"/>
+
+        <!-- G3, G4 -->
+        <g class="n-h"><rect x="330" y="848" width="340" height="40" rx="20"/></g>
+        <text class="ht" x="500" y="873" text-anchor="middle">Когнитивные интервью с живыми людьми</text>
+        <line class="e" x1="500" y1="888" x2="500" y2="916" marker-end="url(#m1)"/>
+        <g class="n-h"><rect x="330" y="918" width="340" height="40" rx="20"/></g>
+        <text class="ht" x="500" y="943" text-anchor="middle">Методолог допускает к пилоту</text>
+        <line class="e" x1="500" y1="958" x2="500" y2="986" marker-end="url(#m1)"/>
+
+        <!-- S1 pilot -->
+        <g class="n-d"><rect x="330" y="988" width="340" height="50" rx="6"/></g>
+        <text class="t" x="500" y="1009" text-anchor="middle">Пилот</text>
+        <text class="s" x="500" y="1026" text-anchor="middle">живые респонденты, сотни на каждый язык</text>
+        <line class="e" x1="500" y1="1038" x2="500" y2="1066" marker-end="url(#m1)"/>
+        <text class="l" x="512" y="1056">ответы</text>
+
+        <!-- A8 psychometrician -->
+        <g class="n-a"><rect x="330" y="1068" width="340" height="56" rx="6"/></g>
+        <text class="t" x="500" y="1091" text-anchor="middle">8 · Психометрист</text>
+        <text class="s" x="500" y="1110" text-anchor="middle">интерпретирует, предлагает сокращения</text>
+        <g class="n-c"><rect x="740" y="1068" width="230" height="56" rx="6"/></g>
+        <text class="t" x="855" y="1091" text-anchor="middle">Анализ данных</text>
+        <text class="s" x="855" y="1110" text-anchor="middle">факторы, надёжность</text>
+        <line class="e" x1="740" y1="1096" x2="672" y2="1096" marker-end="url(#m1)"/>
+        <text class="l" x="706" y="1088" text-anchor="middle">числа</text>
+        <line class="e" x1="500" y1="1124" x2="500" y2="1152" marker-end="url(#m1)"/>
+
+        <!-- G5 -->
+        <g class="n-h"><rect x="330" y="1154" width="340" height="40" rx="20"/></g>
+        <text class="ht" x="500" y="1179" text-anchor="middle">Методолог признаёт пункты проверенными</text>
+        <line class="e" x1="500" y1="1194" x2="500" y2="1222" marker-end="url(#m1)"/>
+
+        <!-- S2 catalog -->
+        <g class="n-d"><rect x="330" y="1224" width="340" height="50" rx="6"/></g>
+        <text class="t" x="500" y="1245" text-anchor="middle">Каталог</text>
+        <text class="s" x="500" y="1262" text-anchor="middle">пункты, версии, происхождение · 9 · Хранитель</text>
+        <g class="n-c"><rect x="740" y="1224" width="230" height="50" rx="6"/></g>
+        <text class="t" x="855" y="1245" text-anchor="middle">Сборщик анкет</text>
+        <text class="s" x="855" y="1262" text-anchor="middle">одинаковый вход → та же анкета</text>
+        <line class="e" x1="670" y1="1249" x2="738" y2="1249" marker-end="url(#m1)"/>
+        <text class="l" x="704" y="1241" text-anchor="middle">наборы</text>
+        <line class="e" x1="855" y1="1274" x2="855" y2="1302" marker-end="url(#m1)"/>
+        <g class="n-d"><rect x="740" y="1304" width="230" height="40" rx="6"/></g>
+        <text class="t" x="855" y="1329" text-anchor="middle">Анкета на 3 языках</text>
+
+        <!-- return rail -->
+        <line class="er" x1="300" y1="364" x2="300" y2="1096"/>
+        <line class="er" x1="300" y1="364" x2="328" y2="364" marker-end="url(#m1a)"/>
+        <line class="er" x1="330" y1="450" x2="300" y2="450"/>
+        <line class="er" x1="330" y1="790" x2="300" y2="790"/>
+        <line class="er" x1="330" y1="1096" x2="300" y2="1096"/>
+        <circle class="dot" cx="300" cy="450" r="3"/>
+        <circle class="dot" cx="300" cy="790" r="3"/>
+        <circle class="dot" cx="300" cy="1096" r="3"/>
+        <text class="la" x="290" y="368" text-anchor="end">переписать</text>
+        <text class="la" x="290" y="454" text-anchor="end">замечания рецензента</text>
+        <text class="la" x="290" y="794" text-anchor="end">двусмысленность</text>
+        <text class="la" x="290" y="1100" text-anchor="end">слабые по данным</text>
+      </svg>
+      </div>
+      <figcaption>Агенты делают работу между решениями, но ни одно решение им не принадлежит: пять оранжевых шагов — это методолог, двуязычный эксперт и живые люди на интервью. Пункт, который не прошёл рецензию, персон или пилот, возвращается к авторам, а не исправляется тем, кто его забраковал.</figcaption>
+    </figure>
+
+    <ul class="roles" aria-label="Роли производства">
+      <li><span class="num">1</span><span><b>Аналитик конструкта</b> <span class="d">— спецификация по источникам, каждое утверждение с цитатой</span></span></li>
+      <li><span class="num">2</span><span><b>Авторы пунктов</b> <span class="d">— двое, независимо, свои пункты не оценивают</span></span></li>
+      <li><span class="num">3</span><span><b>Рецензент содержания</b> <span class="d">— вслепую: релевантность, ясность, двойные и наводящие пункты</span></span></li>
+      <li><span class="num">4</span><span><b>Страж прав</b> <span class="d">— пункт не пересказывает защищённую шкалу</span></span></li>
+      <li><span class="num">5</span><span><b>Переводчики</b> <span class="d">— шаг T в TRAPD, не видят друг друга</span></span></li>
+      <li><span class="num">6</span><span><b>Сверщик переводов</b> <span class="d">— шаг R, предлагает, но не выбирает</span></span></li>
+      <li><span class="num">7</span><span><b>Симулированные респонденты</b> <span class="d">— фильтр перед людьми, не данные</span></span></li>
+      <li><span class="num">8</span><span><b>Психометрист</b> <span class="d">— читает числа, которые посчитал код</span></span></li>
+      <li><span class="num">9</span><span><b>Хранитель каталога</b> <span class="d">— версии, происхождение, документация (шаг D)</span></span></li>
+      <li><span class="num c">К</span><span><b>Координатор</b> <span class="d">— код, а не агент: порядок шагов и правила переходов</span></span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Статусы пункта: кто может его сдвинуть</h2>
+    <figure>
+      <div class="scroll">
+      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Шесть статусов пункта. Только первый переход, из черновика в прошедшие рецензию, делает агент; остальные четыре делают люди. Пункт с плохими показателями в пилоте отклоняется.">
+        <defs>
+          <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mkh" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <!-- row 1 -->
+        <g class="n-d"><rect x="40" y="40" width="170" height="50" rx="6"/></g>
+        <text class="t" x="125" y="70" text-anchor="middle">Черновик</text>
+        <g class="n-d"><rect x="295" y="40" width="170" height="50" rx="6"/></g>
+        <text class="t" x="380" y="70" text-anchor="middle">Прошёл рецензию</text>
+        <g class="n-d"><rect x="550" y="40" width="170" height="50" rx="6"/></g>
+        <text class="t" x="635" y="70" text-anchor="middle">Переведён</text>
+        <line class="ea" x1="210" y1="72" x2="293" y2="72" marker-end="url(#m2a)"/>
+        <text class="la" x="252" y="50" text-anchor="middle">рецензент</text>
+        <text class="la" x="252" y="63" text-anchor="middle">и страж</text>
+        <line class="eh" x1="465" y1="72" x2="548" y2="72" marker-end="url(#m2h)"/>
+        <text class="lh" x="507" y="50" text-anchor="middle">эксперт по</text>
+        <text class="lh" x="507" y="63" text-anchor="middle">переводу</text>
+        <!-- wrap -->
+        <polyline class="eh" points="635,90 635,140 125,140 125,188" marker-end="url(#m2h)"/>
+        <text class="lh" x="380" y="132" text-anchor="middle">когнитивные интервью с людьми</text>
+        <!-- row 2 -->
+        <g class="n-d"><rect x="40" y="190" width="170" height="50" rx="6"/></g>
+        <text class="t" x="125" y="220" text-anchor="middle">Прошёл интервью</text>
+        <g class="n-d"><rect x="295" y="190" width="170" height="50" rx="6"/></g>
+        <text class="t" x="380" y="220" text-anchor="middle">В пилоте</text>
+        <g class="n-c"><rect x="550" y="190" width="170" height="50" rx="6"/></g>
+        <text class="t" x="635" y="220" text-anchor="middle">Проверен</text>
+        <line class="eh" x1="210" y1="222" x2="293" y2="222" marker-end="url(#m2h)"/>
+        <text class="lh" x="252" y="200" text-anchor="middle">методолог</text>
+        <text class="lh" x="252" y="213" text-anchor="middle">допускает</text>
+        <line class="eh" x1="465" y1="222" x2="548" y2="222" marker-end="url(#m2h)"/>
+        <text class="lh" x="507" y="200" text-anchor="middle">методолог</text>
+        <text class="lh" x="507" y="213" text-anchor="middle">по данным</text>
+        <!-- rejected -->
+        <g class="n-x"><rect x="295" y="276" width="170" height="40" rx="6"/></g>
+        <text class="t" x="380" y="301" text-anchor="middle">Отклонён</text>
+        <line class="ed" x1="380" y1="240" x2="380" y2="274" marker-end="url(#m2)"/>
+        <text class="l" x="392" y="262">слабые показатели</text>
+      </svg>
+      </div>
+      <figcaption>Агент сдвигает пункт только на первом шаге; четыре остальных перехода выполняет человек, и координатор не даст агенту выполнить их за него. Из любого статуса до «Проверен» пункт можно вернуть в черновик с замечаниями.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Инженерная команда: кто строит сервис</h2>
+    <figure>
+      <div class="scroll">
+      <svg class="wide" viewBox="0 0 760 290" role="img" aria-label="Владелец ставит задачу архитектору и утверждает его решения; программист пишет код; ревьюер и QA проверяют его независимо и возвращают при ошибке; слияние утверждает владелец; результат — сервис, внутри которого работает производственная команда.">
+        <defs>
+          <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mkh" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m3e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <g class="n-h"><rect x="20" y="40" width="120" height="50" rx="20"/></g>
+        <text class="ht" x="80" y="62" text-anchor="middle">Вы</text>
+        <text class="s" x="80" y="79" text-anchor="middle">задача, решения</text>
+        <g class="n-e"><rect x="210" y="40" width="120" height="50" rx="6"/></g>
+        <text class="t" x="270" y="62" text-anchor="middle">Архитектор</text>
+        <text class="s" x="270" y="79" text-anchor="middle">схемы, ADR</text>
+        <g class="n-e"><rect x="400" y="40" width="115" height="50" rx="6"/></g>
+        <text class="t" x="457" y="62" text-anchor="middle">Программист</text>
+        <text class="s" x="457" y="79" text-anchor="middle">код</text>
+        <g class="n-e"><rect x="600" y="10" width="140" height="50" rx="6"/></g>
+        <text class="t" x="670" y="32" text-anchor="middle">Ревьюер кода</text>
+        <text class="s" x="670" y="49" text-anchor="middle">ошибки, безопасность</text>
+        <g class="n-e"><rect x="600" y="80" width="140" height="50" rx="6"/></g>
+        <text class="t" x="670" y="102" text-anchor="middle">QA</text>
+        <text class="s" x="670" y="119" text-anchor="middle">тесты и эталоны</text>
+
+        <line class="e" x1="140" y1="58" x2="208" y2="58" marker-end="url(#m3)"/>
+        <text class="l" x="174" y="50" text-anchor="middle">задача</text>
+        <line class="eh" x1="210" y1="78" x2="142" y2="78" marker-end="url(#m3h)"/>
+        <text class="lh" x="175" y="106" text-anchor="middle">ADR на утверждение</text>
+        <line class="e" x1="330" y1="65" x2="398" y2="65" marker-end="url(#m3)"/>
+        <text class="l" x="364" y="57" text-anchor="middle">схемы</text>
+        <line class="e" x1="515" y1="65" x2="560" y2="65"/>
+        <polyline class="e" points="560,35 560,105"/>
+        <line class="e" x1="560" y1="35" x2="598" y2="35" marker-end="url(#m3)"/>
+        <line class="e" x1="560" y1="105" x2="598" y2="105" marker-end="url(#m3)"/>
+        <text class="l" x="537" y="58" text-anchor="middle">PR</text>
+
+        <!-- return -->
+        <polyline class="er" points="640,130 640,160 457,160 457,92" marker-end="url(#m3e)"/>
+        <text class="la" x="548" y="176" text-anchor="middle">вернуть: ошибка, тест упал</text>
+
+        <!-- merge gate -->
+        <line class="e" x1="710" y1="130" x2="710" y2="198" marker-end="url(#m3)"/>
+        <text class="l" x="720" y="170">оба ✓</text>
+        <g class="n-h"><rect x="600" y="200" width="140" height="50" rx="20"/></g>
+        <text class="ht" x="670" y="222" text-anchor="middle">Вы утверждаете</text>
+        <text class="s" x="670" y="239" text-anchor="middle">слияние</text>
+
+        <!-- service -->
+        <g class="n-c"><rect x="20" y="200" width="500" height="70" rx="6"/></g>
+        <text class="t" x="36" y="223">Сервис</text>
+        <text class="s" x="36" y="243">координатор · валидаторы · проверка цитат · сборщик · экран методолога</text>
+        <text class="s" x="36" y="260">внутри работает производственная команда со схемы 1</text>
+        <line class="e" x1="600" y1="225" x2="522" y2="225" marker-end="url(#m3)"/>
+        <text class="l" x="561" y="217" text-anchor="middle">выкладка</text>
+      </svg>
+      </div>
+      <figcaption>Программист не принимает свой код: ревьюер и QA проверяют независимо, QA пишет тесты по спецификации, а не по готовой реализации. Решения архитектора и слияние в основную ветку утверждаете вы.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Дерево скиллов: три слоя</h2>
+    <p>Одна роль — один скилл, а общие знания вынесены в скиллы, от которых зависят ролевые. Дерево делится по тому, кому скилл нужен: механизм работы агентов нужен любому проекту, предмет — только этому, а конкретные люди и пути — только этой установке. Всего 33 скилла.</p>
+    <figure>
+      <div class="scroll">
+      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Два проекта подключают один универсальный набор скиллов по версии. У каждого проекта свой доменный пакет и своя привязка; правки универсальных скиллов идут только в источник.">
+        <defs>
+          <marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <!-- project A -->
+        <g class="n-x"><rect x="20" y="14" width="340" height="128" rx="8"/></g>
+        <text class="hd" x="36" y="34">ФАБРИКА ШКАЛ</text>
+        <g class="n-d"><rect x="36" y="44" width="308" height="40" rx="6"/></g>
+        <text class="t" x="50" y="69">D · 12 доменных</text>
+        <text class="s" x="190" y="69">шкалы и пункты</text>
+        <g class="n-h"><rect x="36" y="92" width="308" height="38" rx="19"/></g>
+        <text class="ht" x="50" y="116">P · привязка</text>
+        <text class="s" x="160" y="116">методолог, эксперты, пути</text>
+        <!-- project B -->
+        <g class="n-x"><rect x="400" y="14" width="340" height="128" rx="8"/></g>
+        <text class="hd" x="416" y="34">НЕЗАВИСИМЫЙ ПРОЕКТ</text>
+        <g class="n-d"><rect x="416" y="44" width="308" height="40" rx="6"/></g>
+        <text class="t" x="430" y="69">D · свой домен</text>
+        <text class="s" x="556" y="69">например, база знаний</text>
+        <g class="n-h"><rect x="416" y="92" width="308" height="38" rx="19"/></g>
+        <text class="ht" x="430" y="116">P · привязка</text>
+        <text class="s" x="540" y="116">свои люди, пути, модели</text>
+        <!-- kit -->
+        <g class="n-x"><rect x="20" y="196" width="720" height="118" rx="8"/></g>
+        <text class="hd" x="36" y="216">УНИВЕРСАЛЬНЫЙ НАБОР · СВОЙ РЕПОЗИТОРИЙ · ВЕРСИИ</text>
+        <g class="n-a"><rect x="36" y="228" width="334" height="72" rx="6"/></g>
+        <text class="t" x="50" y="252">U · 11 общих</text>
+        <text class="s" x="50" y="271">роли и файлы, решения людей, цитаты,</text>
+        <text class="s" x="50" y="287">источники, права, языки, приватность</text>
+        <g class="n-e"><rect x="390" y="228" width="334" height="72" rx="6"/></g>
+        <text class="t" x="404" y="252">E · 9 инженерных</text>
+        <text class="s" x="404" y="271">архитектура, разработка, ревью, QA,</text>
+        <text class="s" x="404" y="287">эвалы агентов, координатор, гейты</text>
+        <!-- arrows -->
+        <line class="e" x1="190" y1="142" x2="190" y2="194" marker-end="url(#m4)"/>
+        <text class="l" x="200" y="172">подключает версию</text>
+        <line class="e" x1="500" y1="142" x2="500" y2="194" marker-end="url(#m4)"/>
+        <text class="l" x="490" y="172" text-anchor="end">та же версия</text>
+        <line class="er" x1="720" y1="194" x2="720" y2="144" marker-end="url(#m4a)"/>
+        <text class="la" x="710" y="164" text-anchor="end">дефект →</text>
+        <text class="la" x="710" y="178" text-anchor="end">правка в источнике</text>
+      </svg>
+      </div>
+      <figcaption>Оба проекта подключают один и тот же универсальный набор по закреплённой версии и пишут только свой доменный пакет и привязку. Если второму проекту пришлось править универсальный скилл, это дефект: правка идёт в набор, а не в копию.</figcaption>
+    </figure>
+
+    <div class="sub">
+      <h3>Универсальные · U</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Код</th><th>Скилл</th><th>Что внутри</th><th>Зависит от</th></tr></thead>
+        <tbody>
+          <tr><td class="k ku">U0</td><td class="n">skill-authoring</td><td>Как писать скилл дерева: имя, зависимости, карта чтения, вход / выход / не делает / эскалация, эталонный набор</td><td class="dep">—</td></tr>
+          <tr><td class="k ku">U1</td><td class="n">agent-foundations</td><td>Правила любой роли: оставаться в роли, ничего не выдумывать, работать через файлы, сообщать неудачи как есть</td><td class="dep">—</td></tr>
+          <tr><td class="k ku">U2</td><td class="n">pipeline-artifacts</td><td>Файлы по схемам с полями происхождения, статусы и разрешённые переходы; единица работы абстрактна</td><td class="dep">U1</td></tr>
+          <tr><td class="k ku">U3</td><td class="n">human-gates</td><td>Типы решений людей, запрет агенту их выполнять, как подготовить и записать решение</td><td class="dep">U2</td></tr>
+          <tr><td class="k ku">U4</td><td class="n">evidence-citing</td><td>Цитата = фрагмент корпуса, который код находит дословно; коды проверки V / C / K</td><td class="dep">U1</td></tr>
+          <tr><td class="k ku">U5</td><td class="n">source-research</td><td>Поиск источников: первоисточник, только легальный доступ, «открыл» отличается от «видел в выдаче»</td><td class="dep">U4</td></tr>
+          <tr><td class="k ku">U6</td><td class="n">third-party-rights</td><td>Лицензии чужого контента: OGL, CC NC / ND, «только для исследований», договор; вопрос для человека, не заключение</td><td class="dep">U1</td></tr>
+          <tr><td class="k ku">U7</td><td class="n">multilingual-equivalence</td><td>TRAPD, параллельные переводы; иврит — род и RTL, русский — единое «вы/ты»</td><td class="dep">U1</td></tr>
+          <tr><td class="k ku">U8</td><td class="n">persona-simulation</td><td>Симулированные пользователи как фильтр перед людьми, никогда не данные</td><td class="dep">U1</td></tr>
+          <tr><td class="k ku">U9</td><td class="n">personal-data-handling</td><td>Агрегаты вместо записей, порог публикации, подавление малых ячеек, что нельзя отдавать модели</td><td class="dep">U1</td></tr>
+          <tr><td class="k ku">U10</td><td class="n">provenance-versioning</td><td>Версии, родословная, неизменяемость опубликованного, новая версия вместо правки</td><td class="dep">U2</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <h3>Инженерные · E</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Код</th><th>Скилл</th><th>Что внутри</th><th>Зависит от</th></tr></thead>
+        <tbody>
+          <tr><td class="k ke">E0</td><td class="n">engineering-foundations</td><td>Ветки, проверка по риску, готовность только с доказательством; обобщение shalomut-verification</td><td class="dep">U1</td></tr>
+          <tr><td class="k ke">E1</td><td class="n">architecture-decisions</td><td>ADR; схемы файлов как контракт между ролями, новая версия схемы — сначала потребитель</td><td class="dep">E0</td></tr>
+          <tr><td class="k ke">E2</td><td class="n">implementation</td><td>Разработка по спецификации мелкими шагами; что делать, когда спецификация молчит</td><td class="dep">E0</td></tr>
+          <tr><td class="k ke">E3</td><td class="n">code-review</td><td>Независимое чтение: корректность, безопасность, архитектура, тесты</td><td class="dep">E0</td></tr>
+          <tr><td class="k ke">E4</td><td class="n">qa-testing</td><td>Тесты по спецификации; переход человека недоступен агенту, сборка детерминирована</td><td class="dep">E0</td></tr>
+          <tr><td class="k ke">E5</td><td class="n">agent-evals</td><td>Эталонные наборы для ролей; гейт на падение от базового уровня, не на абсолютный порог</td><td class="dep">E4</td></tr>
+          <tr><td class="k ke">E6</td><td class="n">orchestration</td><td>Координатор-код: порядок ролей, повторы, идемпотентность, бюджет, видимая ошибка вместо подмены</td><td class="dep">U2</td></tr>
+          <tr><td class="k ke">E7</td><td class="n">task-handoff</td><td>Файл задачи ветки, сохранение прогресса, передача агенту; обобщение shalomut-tracker</td><td class="dep">E0</td></tr>
+          <tr><td class="k ke">E8</td><td class="n">gate-management</td><td>Добавление и изменение гейтов с дорогой обратно к правилу; обобщение shalomut-guardrails</td><td class="dep">E0</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <h3>Доменные · D и привязка · P</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Код</th><th>Скилл</th><th>Роль</th><th>Что внутри</th><th>Зависит от</th></tr></thead>
+        <tbody>
+          <tr><td class="k kd">D1</td><td class="n">scale-domain-foundations</td><td>—</td><td>Конструкт, грань, пункт, шкала, набор; валидность — свойство данных; карточка шкалы</td><td class="dep">U1, U2</td></tr>
+          <tr><td class="k kd">D2</td><td class="n">construct-analysis</td><td>1</td><td>Спецификация: определение, грани, границы, соседи; каждое утверждение с цитатой</td><td class="dep">D1, U4</td></tr>
+          <tr><td class="k kd">D3</td><td class="n">item-quality-rules</td><td>2, 3</td><td>Один вопрос в пункте, без подсказки, «как часто» лучше «согласен», мало обратных пунктов</td><td class="dep">D1</td></tr>
+          <tr><td class="k kd">D4</td><td class="n">item-writing</td><td>2</td><td>Запас ×3–5 на грань, привязка к грани, обоснование; двое пишут независимо</td><td class="dep">D3</td></tr>
+          <tr><td class="k kd">D5</td><td class="n">item-review</td><td>3</td><td>Рубрика: относится ли к грани, ясность, двойной, наводящий; оценка вслепую</td><td class="dep">D3</td></tr>
+          <tr><td class="k kd">D6</td><td class="n">scale-ip-guard</td><td>4</td><td>Близкие пересказы известных шкал по карточкам каталога</td><td class="dep">D1, U6</td></tr>
+          <tr><td class="k kd">D7</td><td class="n">item-translation</td><td>5</td><td>Перевод пунктов: шкала ответов, временная рамка, род в иврите</td><td class="dep">D1, U7</td></tr>
+          <tr><td class="k kd">D8</td><td class="n">translation-reconciliation</td><td>6</td><td>Расхождения смысла, компромисс, пакет решения для эксперта</td><td class="dep">D1, U7</td></tr>
+          <tr><td class="k kd">D9</td><td class="n">respondent-personas</td><td>7</td><td>Учитель, менеджер по продажам, новичок, русскоязычный репатриант</td><td class="dep">D1, U8</td></tr>
+          <tr><td class="k kd">D10</td><td class="n">psychometric-analysis</td><td>8</td><td>Факторы, надёжность, эквивалентность языков; числа считает код</td><td class="dep">D1, U9</td></tr>
+          <tr><td class="k kd">D11</td><td class="n">scale-catalog-keeping</td><td>9</td><td>Схема каталога, статусы пункта, карточки шкал, лицензии</td><td class="dep">D1, U10</td></tr>
+          <tr><td class="k kd">D12</td><td class="n">bundle-assembly</td><td>—</td><td>Правила набора: порядок блоков, формы шкал, модули, свой блок клиента</td><td class="dep">D11</td></tr>
+          <tr><td class="k kp">P1</td><td class="n">scale-factory-binding</td><td>—</td><td>Кто принимает какие решения, пути к схемам и корпусу, модели по ролям, версия набора U</td><td class="dep">всё выше</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <h3>Как универсальный слой остаётся универсальным</h3>
+      <ul class="rules">
+        <li><b>Словарь запрещённых слов</b><span>Гейт не пускает в U и E слова «шкала», «пункт», «школа», «учитель». Доменный пример — только в references с пометкой.</span></li>
+        <li><b>Правило второго потребителя</b><span>Скилл пишется без доменных слов сразу, но проверенным считается, когда второй проект берёт его без правок.</span></li>
+        <li><b>Механизм в U, конкретика в P</b><span>Имя человека, путь или модель в универсальном скилле значит, что это место привязки.</span></li>
+        <li><b>Гейт дерева</b><span>Зависимости существуют и без циклов, карта чтения полная, у ролевого скилла есть эталонный набор, копия набора совпадает с версией.</span></li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <h3>Порядок работ</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Фаза</th><th>Скиллы</th><th>Чем заканчивается</th></tr></thead>
+        <tbody>
+          <tr><td class="k">0 · Основа</td><td class="dep">U0, гейт дерева, заготовка E5</td><td>Гейт ловит намеренно сломанный скилл каждого вида</td></tr>
+          <tr><td class="k">1 · Ядро</td><td class="dep">U1–U6, E0, E7</td><td>Две роли-заглушки передают файл по схеме, переход человека заблокирован</td></tr>
+          <tr><td class="k">2 · Пилот</td><td class="dep">D1–D6, E5, P1</td><td>Один конструкт до пула после рецензии; методолог оценивает пункты, его оценки сверяются с рецензентом-агентом</td></tr>
+          <tr><td class="k">3 · Языки</td><td class="dep">U7, U8, D7–D9</td><td>Те же пункты на иврите и русском, отчёт персон, оценка двуязычных экспертов</td></tr>
+          <tr><td class="k">4 · Сервис</td><td class="dep">E1–E4, E6, E8</td><td>Координатор ведёт пункт до «переведён» без ручных шагов, кроме решений людей</td></tr>
+          <tr><td class="k">5 · Данные</td><td class="dep">U9, U10, D10–D12</td><td>Анализ на синтетических данных с известным ответом; каталог и сборка набора</td></tr>
+          <tr><td class="k">6 · Вынос</td><td class="dep">—</td><td>Набор U и E в своём репозитории с версией; фабрика подключает его по версии</td></tr>
+          <tr><td class="k">7 · Второй проект</td><td class="dep">—</td><td>Независимый проект подключает набор и пишет свой домен; всё, что пришлось править, — дефекты универсальности</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Фазы 0–2 отвечают на главный вопрос — получаются ли годные пункты — раньше, чем написан сервис. Скилл готов, когда у него есть карта чтения, зависимости, вход и выход, «не делает», эскалация, эталонный набор для роли, пройденный гейт и утверждение владельца слоя: U, E и P — вы, D — методолог.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Открытые решения</h3>
+      <ol class="open">
+        <li>Где живёт универсальный набор: сразу в своём репозитории (рекомендация) или в фабрике до второго проекта.</li>
+        <li>Как его подключать: git submodule или закреплённая копия с контрольной суммой.</li>
+        <li>Кто владелец набора, когда проектов станет больше одного.</li>
+        <li>Одни правила пункта для автора и рецензента (рекомендация) или отдельная рубрика, которую автор не видит.</li>
+      </ol>
+    </div>
+  </section>
+</div>
