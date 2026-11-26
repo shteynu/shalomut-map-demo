@@ -191,7 +191,7 @@ under "Live plans" above:
 - [`scale-factory-research-2026-11-26/`](scale-factory-research-2026-11-26/README.md)
   — staging for a separate project, not Shalomut documentation: 16 licence-
   and language-checked cards of workplace-wellbeing scales, 157 sources on
-  scale development and construct theory, and a plan of 33 agent skills for a
+  scale development and construct theory, and a plan of 34 agent skills for a
   pipeline that writes items in Hebrew, English and Russian. Kept here only
   until that project has its own repository. One finding concerns Shalomut:
   the SMBM in the research instrument is licensed for noncommercial use only —

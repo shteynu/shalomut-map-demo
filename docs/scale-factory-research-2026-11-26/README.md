@@ -18,7 +18,7 @@ Written in Russian and English as produced; the scale cards are YAML.
 | [`cards/`](cards/) | 16 scale cards: SMBM, WHO-5, UWES, COPSOQ III, HSE Indicator Tool, QWI, OCS, ICAWS, Rizzo RC/RA, BITS, Edmondson psychological safety, SPOS, TIS-6, Global Job Embeddedness, NSQ, newcomer-adjustment indicators |
 | [`sources-methodology.md`](sources-methodology.md) | 75 sources on scale development, item writing, translation and adaptation, and validation |
 | [`sources-theory.md`](sources-theory.md) | 82 sources on the theory of nine constructs and on psychosocial-risk frameworks |
-| [`skills-plan.md`](skills-plan.md) | Plan of 33 agent skills in three layers (universal, domain, project binding), with phases |
+| [`skills-plan.md`](skills-plan.md) | Plan of 34 agent skills in three layers (universal, domain, project binding), with phases |
 | [`agent-pipeline.html`](agent-pipeline.html) | The same plan drawn: roles, human decisions, item statuses, engineering team, skill layers |
 
 ## How far to trust it

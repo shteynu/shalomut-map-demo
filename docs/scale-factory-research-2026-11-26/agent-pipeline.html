@@ -99,6 +99,8 @@ td.dep { font-family: var(--mono); font-size: 12px; color: var(--muted); white-s
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
 .rules li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; font-size: 14px; min-width: 0; }
 .rules b { font-weight: 600; }
+b.own { color: var(--human); font-weight: 600; }
+td code { font-family: var(--mono); font-size: 12px; }
 .rules span { color: var(--muted); }
 ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72ch; }
 </style>
@@ -138,8 +140,8 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
 
         <!-- S0 sources -->
         <g class="n-d"><rect x="330" y="100" width="340" height="50" rx="6"/></g>
-        <text class="t" x="500" y="121" text-anchor="middle">База источников</text>
-        <text class="s" x="500" y="138" text-anchor="middle">67 бесплатных + купленные книги</text>
+        <text class="t" x="500" y="121" text-anchor="middle">База источников · RAG</text>
+        <text class="s" x="500" y="138" text-anchor="middle">поиск пишете вы; до него — заглушка</text>
         <line class="e" x1="500" y1="150" x2="500" y2="178" marker-end="url(#m1)"/>
         <text class="l" x="512" y="168">фрагменты</text>
 
@@ -344,7 +346,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
     <h2>3. Инженерная команда: кто строит сервис</h2>
     <figure>
       <div class="scroll">
-      <svg class="wide" viewBox="0 0 760 290" role="img" aria-label="Владелец ставит задачу архитектору и утверждает его решения; программист пишет код; ревьюер и QA проверяют его независимо и возвращают при ошибке; слияние утверждает владелец; результат — сервис, внутри которого работает производственная команда.">
+      <svg class="wide" viewBox="0 0 760 300" role="img" aria-label="Владелец ставит задачу архитектору и утверждает его решения; программист пишет код; ревьюер и QA проверяют его независимо и возвращают при ошибке; слияние утверждает владелец; результат — сервис, внутри которого работает производственная команда.">
         <defs>
           <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
           <marker id="m3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mkh" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -390,21 +392,22 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <text class="s" x="670" y="239" text-anchor="middle">слияние</text>
 
         <!-- service -->
-        <g class="n-c"><rect x="20" y="200" width="500" height="70" rx="6"/></g>
+        <g class="n-c"><rect x="20" y="200" width="500" height="86" rx="6"/></g>
         <text class="t" x="36" y="223">Сервис</text>
         <text class="s" x="36" y="243">координатор · валидаторы · проверка цитат · сборщик · экран методолога</text>
         <text class="s" x="36" y="260">внутри работает производственная команда со схемы 1</text>
+        <text class="lh" x="36" y="277">поиск по литературе (RAG) пишете вы</text>
         <line class="e" x1="600" y1="225" x2="522" y2="225" marker-end="url(#m3)"/>
         <text class="l" x="561" y="217" text-anchor="middle">выкладка</text>
       </svg>
       </div>
-      <figcaption>Программист не принимает свой код: ревьюер и QA проверяют независимо, QA пишет тесты по спецификации, а не по готовой реализации. Решения архитектора и слияние в основную ветку утверждаете вы.</figcaption>
+      <figcaption>Программист не принимает свой код: ревьюер и QA проверяют независимо, QA пишет тесты по спецификации, а не по готовой реализации. Решения архитектора и слияние в основную ветку утверждаете вы. Поиск по литературе (RAG) — единственный компонент, который пишете вы сами, по контракту E9.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>4. Дерево скиллов: три слоя</h2>
-    <p>Одна роль — один скилл, а общие знания вынесены в скиллы, от которых зависят ролевые. Дерево делится по тому, кому скилл нужен: механизм работы агентов нужен любому проекту, предмет — только этому, а конкретные люди и пути — только этой установке. Всего 33 скилла.</p>
+    <p>Одна роль — один скилл, а общие знания вынесены в скиллы, от которых зависят ролевые. Дерево делится по тому, кому скилл нужен: механизм работы агентов нужен любому проекту, предмет — только этому, а конкретные люди и пути — только этой установке. Всего 34 скилла.</p>
     <figure>
       <div class="scroll">
       <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Два проекта подключают один универсальный набор скиллов по версии. У каждого проекта свой доменный пакет и своя привязка; правки универсальных скиллов идут только в источник.">
@@ -438,9 +441,9 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <text class="s" x="50" y="271">роли и файлы, решения людей, цитаты,</text>
         <text class="s" x="50" y="287">источники, права, языки, приватность</text>
         <g class="n-e"><rect x="390" y="228" width="334" height="72" rx="6"/></g>
-        <text class="t" x="404" y="252">E · 9 инженерных</text>
+        <text class="t" x="404" y="252">E · 10 инженерных</text>
         <text class="s" x="404" y="271">архитектура, разработка, ревью, QA,</text>
-        <text class="s" x="404" y="287">эвалы агентов, координатор, гейты</text>
+        <text class="s" x="404" y="287">эвалы, координатор, гейты, контракт RAG</text>
         <!-- arrows -->
         <line class="e" x1="190" y1="142" x2="190" y2="194" marker-end="url(#m4)"/>
         <text class="l" x="200" y="172">подключает версию</text>
@@ -488,6 +491,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
           <tr><td class="k ke">E6</td><td class="n">orchestration</td><td>Координатор-код: порядок ролей, повторы, идемпотентность, бюджет, видимая ошибка вместо подмены</td><td class="dep">U2</td></tr>
           <tr><td class="k ke">E7</td><td class="n">task-handoff</td><td>Файл задачи ветки, сохранение прогресса, передача агенту; обобщение shalomut-tracker</td><td class="dep">E0</td></tr>
           <tr><td class="k ke">E8</td><td class="n">gate-management</td><td>Добавление и изменение гейтов с дорогой обратно к правилу; обобщение shalomut-guardrails</td><td class="dep">E0</td></tr>
+          <tr><td class="k ke">E9</td><td class="n">retrieval-corpus</td><td><b class="own">Реализацию RAG пишете вы.</b> Скилл — контракт: фрагмент с источником, страницей, языком и кодом проверки; <code>search</code>, <code>get</code>, <code>verify_quote</code>; детерминированная выдача, многоязычный поиск, набор вопросов для проверки. До вашей реализации агенты работают с заглушкой через тот же интерфейс</td><td class="dep">E0, U4</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -533,12 +537,13 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
           <tr><td class="k">1 · Ядро</td><td class="dep">U1–U6, E0, E7</td><td>Две роли-заглушки передают файл по схеме, переход человека заблокирован</td></tr>
           <tr><td class="k">2 · Пилот</td><td class="dep">D1–D6, E5, P1</td><td>Один конструкт до пула после рецензии; методолог оценивает пункты, его оценки сверяются с рецензентом-агентом</td></tr>
           <tr><td class="k">3 · Языки</td><td class="dep">U7, U8, D7–D9</td><td>Те же пункты на иврите и русском, отчёт персон, оценка двуязычных экспертов</td></tr>
-          <tr><td class="k">4 · Сервис</td><td class="dep">E1–E4, E6, E8</td><td>Координатор ведёт пункт до «переведён» без ручных шагов, кроме решений людей</td></tr>
+          <tr><td class="k">4 · Сервис</td><td class="dep">E1–E4, E6, E8, E9 (контракт)</td><td>Координатор ведёт пункт до «переведён» без ручных шагов, кроме решений людей</td></tr>
           <tr><td class="k">5 · Данные</td><td class="dep">U9, U10, D10–D12</td><td>Анализ на синтетических данных с известным ответом; каталог и сборка набора</td></tr>
           <tr><td class="k">6 · Вынос</td><td class="dep">—</td><td>Набор U и E в своём репозитории с версией; фабрика подключает его по версии</td></tr>
           <tr><td class="k">7 · Второй проект</td><td class="dep">—</td><td>Независимый проект подключает набор и пишет свой домен; всё, что пришлось править, — дефекты универсальности</td></tr>
         </tbody>
       </table></div>
+      <p class="note"><b class="own">RAG пишете вы, параллельно и в своём темпе.</b> Контракт E9 утверждается в фазе 1; до вашей реализации пилот идёт на заглушке — пакет чтения по конструкту и полнотекстовый поиск, — и замена не меняет ни одного ролевого скилла.</p>
       <p class="note">Фазы 0–2 отвечают на главный вопрос — получаются ли годные пункты — раньше, чем написан сервис. Скилл готов, когда у него есть карта чтения, зависимости, вход и выход, «не делает», эскалация, эталонный набор для роли, пройденный гейт и утверждение владельца слоя: U, E и P — вы, D — методолог.</p>
     </div>
 
@@ -549,6 +554,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <li>Как его подключать: git submodule или закреплённая копия с контрольной суммой.</li>
         <li>Кто владелец набора, когда проектов станет больше одного.</li>
         <li>Одни правила пункта для автора и рецензента (рекомендация) или отдельная рубрика, которую автор не видит.</li>
+        <li>Утвердить контракт поиска E9 до того, как вы начнёте писать RAG.</li>
       </ol>
     </div>
   </section>
