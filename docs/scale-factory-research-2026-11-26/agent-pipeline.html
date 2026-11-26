@@ -42,6 +42,7 @@ p { margin: 0; max-width: 68ch; }
 .sw.e { background: var(--eng-bg); border-color: var(--eng); }
 .sw.h { background: var(--human-bg); border-color: var(--human); border-radius: 8px; }
 .sw.c { background: var(--code-bg); border-color: var(--code); }
+.sw.p { background: var(--agent-bg); border-color: var(--agent); border-radius: 8px; }
 .sw.d { background: var(--data-bg); border-color: var(--edge); border-style: dashed; }
 section { display: grid; gap: 14px; }
 figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 14px 14px; display: grid; gap: 12px; }
@@ -61,6 +62,7 @@ svg.wide { min-width: 640px; }
 .t { fill: var(--fg); font-size: 14px; font-weight: 600; }
 .s { fill: var(--muted); font-size: 12px; }
 .ht { fill: var(--human); font-size: 13.5px; font-weight: 600; }
+.ta { fill: var(--agent); font-size: 13.5px; font-weight: 600; }
 .l { fill: var(--muted); font-size: 11.5px; font-family: var(--mono); }
 .lh { fill: var(--human); font-size: 11.5px; font-family: var(--mono); }
 .la { fill: var(--agent); font-size: 11.5px; font-family: var(--mono); }
@@ -113,6 +115,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
       <span><i class="sw a"></i>агент производства</span>
       <span><i class="sw e"></i>агент инженерной команды</span>
       <span><i class="sw h"></i>решение человека</span>
+      <span><i class="sw p"></i>решение панели агентов, предварительно</span>
       <span><i class="sw c"></i>код, детерминированно</span>
       <span><i class="sw d"></i>данные</span>
     </div>
@@ -122,7 +125,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
     <h2>1. Производство: от источника до каталога</h2>
     <figure>
       <div class="scroll">
-      <svg class="tall" viewBox="0 0 1000 1360" role="img" aria-label="Пункт проходит девять агентских ролей и пять решений человека; рецензент, симулированные респонденты и психометрист возвращают слабые пункты авторам; цитаты, совпадения с известными шкалами и статистику проверяет код.">
+      <svg class="tall" viewBox="0 0 1000 1360" role="img" aria-label="Пункт проходит девять агентских ролей, два предварительных решения панели методологов и три решения людей; рецензент, симулированные респонденты и психометрист возвращают слабые пункты авторам; цитаты, совпадения с известными шкалами и статистику проверяет код.">
         <defs>
           <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
           <marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -158,8 +161,8 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <text class="l" x="512" y="254">спецификация</text>
 
         <!-- G1 -->
-        <g class="n-h"><rect x="330" y="266" width="340" height="40" rx="20"/></g>
-        <text class="ht" x="500" y="291" text-anchor="middle">Методолог утверждает спецификацию</text>
+        <g class="n-a"><rect x="330" y="266" width="340" height="40" rx="20"/></g>
+        <text class="ta" x="500" y="291" text-anchor="middle">Панель методологов утверждает спецификацию</text>
         <line class="e" x1="500" y1="306" x2="500" y2="334" marker-end="url(#m1)"/>
 
         <!-- A2 writers -->
@@ -206,8 +209,8 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <line class="e" x1="500" y1="662" x2="500" y2="690" marker-end="url(#m1)"/>
 
         <!-- G2 -->
-        <g class="n-h"><rect x="330" y="692" width="340" height="40" rx="20"/></g>
-        <text class="ht" x="500" y="717" text-anchor="middle">Двуязычный эксперт выбирает перевод</text>
+        <g class="n-a"><rect x="330" y="692" width="340" height="40" rx="20"/></g>
+        <text class="ta" x="500" y="717" text-anchor="middle">Панель выбирает перевод</text>
         <line class="e" x1="500" y1="732" x2="500" y2="760" marker-end="url(#m1)"/>
 
         <!-- A7 personas -->
@@ -221,7 +224,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <text class="ht" x="500" y="873" text-anchor="middle">Когнитивные интервью с живыми людьми</text>
         <line class="e" x1="500" y1="888" x2="500" y2="916" marker-end="url(#m1)"/>
         <g class="n-h"><rect x="330" y="918" width="340" height="40" rx="20"/></g>
-        <text class="ht" x="500" y="943" text-anchor="middle">Методолог допускает к пилоту</text>
+        <text class="ht" x="500" y="943" text-anchor="middle">Вы допускаете к пилоту</text>
         <line class="e" x1="500" y1="958" x2="500" y2="986" marker-end="url(#m1)"/>
 
         <!-- S1 pilot -->
@@ -244,7 +247,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
 
         <!-- G5 -->
         <g class="n-h"><rect x="330" y="1154" width="340" height="40" rx="20"/></g>
-        <text class="ht" x="500" y="1179" text-anchor="middle">Методолог признаёт пункты проверенными</text>
+        <text class="ht" x="500" y="1179" text-anchor="middle">Критерии по данным + вы подтверждаете</text>
         <line class="e" x1="500" y1="1194" x2="500" y2="1222" marker-end="url(#m1)"/>
 
         <!-- S2 catalog -->
@@ -275,7 +278,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <text class="la" x="290" y="1100" text-anchor="end">слабые по данным</text>
       </svg>
       </div>
-      <figcaption>Агенты делают работу между решениями, но ни одно решение им не принадлежит: пять оранжевых шагов — это методолог, двуязычный эксперт и живые люди на интервью. Пункт, который не прошёл рецензию, персон или пилот, возвращается к авторам, а не исправляется тем, кто его забраковал.</figcaption>
+      <figcaption>Синие овалы — предварительные решения панели методологов-агентов: они остаются предварительными, пока человек-методолог не откалибрует панель. Оранжевые — решения людей: интервью с живыми респондентами, допуск к пилоту и подтверждение по заранее зафиксированным критериям. Пункт, который не прошёл рецензию, персон или пилот, возвращается к авторам, а не исправляется тем, кто его забраковал.</figcaption>
     </figure>
 
     <ul class="roles" aria-label="Роли производства">
@@ -288,15 +291,17 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
       <li><span class="num">7</span><span><b>Симулированные респонденты</b> <span class="d">— фильтр перед людьми, не данные</span></span></li>
       <li><span class="num">8</span><span><b>Психометрист</b> <span class="d">— читает числа, которые посчитал код</span></span></li>
       <li><span class="num">9</span><span><b>Хранитель каталога</b> <span class="d">— версии, происхождение, документация (шаг D)</span></span></li>
+      <li><span class="num">M</span><span><b>Панель методологов</b> <span class="d">— три агента вслепую: психометрист, предметный и кросс-культурный эксперт; расхождения — в вашу очередь</span></span></li>
       <li><span class="num c">К</span><span><b>Координатор</b> <span class="d">— код, а не агент: порядок шагов и правила переходов</span></span></li>
     </ul>
+    <p class="note"><b class="own">Методолог-человек остаётся в двух разовых задачах, обе в конце.</b> Калибровка: он оценивает выборку, например 50 пунктов и 2 спецификации, и согласие с панелью решает, можно ли ей доверять. Аудит: просматривает итоговый пакет. До калибровки ни одно решение панели не выходит из статуса «предварительно».</p>
   </section>
 
   <section>
     <h2>2. Статусы пункта: кто может его сдвинуть</h2>
     <figure>
       <div class="scroll">
-      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Шесть статусов пункта. Только первый переход, из черновика в прошедшие рецензию, делает агент; остальные четыре делают люди. Пункт с плохими показателями в пилоте отклоняется.">
+      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Шесть статусов пункта. Первые два перехода делают агенты, второй — предварительно; остальные три делают люди. Пункт с плохими показателями в пилоте отклоняется.">
         <defs>
           <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
           <marker id="m2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mkh" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -312,9 +317,9 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <line class="ea" x1="210" y1="72" x2="293" y2="72" marker-end="url(#m2a)"/>
         <text class="la" x="252" y="50" text-anchor="middle">рецензент</text>
         <text class="la" x="252" y="63" text-anchor="middle">и страж</text>
-        <line class="eh" x1="465" y1="72" x2="548" y2="72" marker-end="url(#m2h)"/>
-        <text class="lh" x="507" y="50" text-anchor="middle">эксперт по</text>
-        <text class="lh" x="507" y="63" text-anchor="middle">переводу</text>
+        <line class="ea" x1="465" y1="72" x2="548" y2="72" marker-end="url(#m2a)"/>
+        <text class="la" x="507" y="50" text-anchor="middle">панель,</text>
+        <text class="la" x="507" y="63" text-anchor="middle">предварит.</text>
         <!-- wrap -->
         <polyline class="eh" points="635,90 635,140 125,140 125,188" marker-end="url(#m2h)"/>
         <text class="lh" x="380" y="132" text-anchor="middle">когнитивные интервью с людьми</text>
@@ -326,11 +331,11 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <g class="n-c"><rect x="550" y="190" width="170" height="50" rx="6"/></g>
         <text class="t" x="635" y="220" text-anchor="middle">Проверен</text>
         <line class="eh" x1="210" y1="222" x2="293" y2="222" marker-end="url(#m2h)"/>
-        <text class="lh" x="252" y="200" text-anchor="middle">методолог</text>
-        <text class="lh" x="252" y="213" text-anchor="middle">допускает</text>
+        <text class="lh" x="252" y="200" text-anchor="middle">вы</text>
+        <text class="lh" x="252" y="213" text-anchor="middle">допускаете</text>
         <line class="eh" x1="465" y1="222" x2="548" y2="222" marker-end="url(#m2h)"/>
-        <text class="lh" x="507" y="200" text-anchor="middle">методолог</text>
-        <text class="lh" x="507" y="213" text-anchor="middle">по данным</text>
+        <text class="lh" x="507" y="200" text-anchor="middle">критерии</text>
+        <text class="lh" x="507" y="213" text-anchor="middle">+ вы</text>
         <!-- rejected -->
         <g class="n-x"><rect x="295" y="276" width="170" height="40" rx="6"/></g>
         <text class="t" x="380" y="301" text-anchor="middle">Отклонён</text>
@@ -338,7 +343,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <text class="l" x="392" y="262">слабые показатели</text>
       </svg>
       </div>
-      <figcaption>Агент сдвигает пункт только на первом шаге; четыре остальных перехода выполняет человек, и координатор не даст агенту выполнить их за него. Из любого статуса до «Проверен» пункт можно вернуть в черновик с замечаниями.</figcaption>
+      <figcaption>Агенты сдвигают пункт на первых двух шагах, причём второй — только предварительно, до калибровки панели человеком; три остальных перехода выполняют люди, и координатор не даст агенту выполнить их за него. Из любого статуса до «Проверен» пункт можно вернуть в черновик с замечаниями.</figcaption>
     </figure>
   </section>
 
@@ -407,7 +412,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
 
   <section>
     <h2>4. Дерево скиллов: три слоя</h2>
-    <p>Одна роль — один скилл, а общие знания вынесены в скиллы, от которых зависят ролевые. Дерево делится по тому, кому скилл нужен: механизм работы агентов нужен любому проекту, предмет — только этому, а конкретные люди и пути — только этой установке. Всего 34 скилла.</p>
+    <p>Одна роль — один скилл, а общие знания вынесены в скиллы, от которых зависят ролевые. Дерево делится по тому, кому скилл нужен: механизм работы агентов нужен любому проекту, предмет — только этому, а конкретные люди и пути — только этой установке. Всего 35 скиллов.</p>
     <figure>
       <div class="scroll">
       <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Два проекта подключают один универсальный набор скиллов по версии. У каждого проекта свой доменный пакет и своя привязка; правки универсальных скиллов идут только в источник.">
@@ -419,7 +424,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <g class="n-x"><rect x="20" y="14" width="340" height="128" rx="8"/></g>
         <text class="hd" x="36" y="34">ФАБРИКА ШКАЛ</text>
         <g class="n-d"><rect x="36" y="44" width="308" height="40" rx="6"/></g>
-        <text class="t" x="50" y="69">D · 12 доменных</text>
+        <text class="t" x="50" y="69">D · 13 доменных</text>
         <text class="s" x="190" y="69">шкалы и пункты</text>
         <g class="n-h"><rect x="36" y="92" width="308" height="38" rx="19"/></g>
         <text class="ht" x="50" y="116">P · привязка</text>
@@ -513,6 +518,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
           <tr><td class="k kd">D10</td><td class="n">psychometric-analysis</td><td>8</td><td>Факторы, надёжность, эквивалентность языков; числа считает код</td><td class="dep">D1, U9</td></tr>
           <tr><td class="k kd">D11</td><td class="n">scale-catalog-keeping</td><td>9</td><td>Схема каталога, статусы пункта, карточки шкал, лицензии</td><td class="dep">D1, U10</td></tr>
           <tr><td class="k kd">D12</td><td class="n">bundle-assembly</td><td>—</td><td>Правила набора: порядок блоков, формы шкал, модули, свой блок клиента</td><td class="dep">D11</td></tr>
+          <tr><td class="k kd">D13</td><td class="n">methodologist-panel</td><td>M</td><td>Три независимых агента оценивают вслепую, по возможности на разных моделях; совпавшее — <b>предварительное</b> решение, расхождения — в очередь человека; предлагает критерии принятия для протокола пилота</td><td class="dep">D3, U3, E5</td></tr>
           <tr><td class="k kp">P1</td><td class="n">scale-factory-binding</td><td>—</td><td>Кто принимает какие решения, пути к схемам и корпусу, модели по ролям, версия набора U</td><td class="dep">всё выше</td></tr>
         </tbody>
       </table></div>
@@ -535,7 +541,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <tbody>
           <tr><td class="k">0 · Основа</td><td class="dep">U0, гейт дерева, заготовка E5</td><td>Гейт ловит намеренно сломанный скилл каждого вида</td></tr>
           <tr><td class="k">1 · Ядро</td><td class="dep">U1–U6, E0, E7</td><td>Две роли-заглушки передают файл по схеме, переход человека заблокирован</td></tr>
-          <tr><td class="k">2 · Пилот</td><td class="dep">D1–D6, E5, P1</td><td>Один конструкт до пула после рецензии; методолог оценивает пункты, его оценки сверяются с рецензентом-агентом</td></tr>
+          <tr><td class="k">2 · Пилот</td><td class="dep">D1–D6, D13, E5, P1</td><td>Один конструкт до пула после рецензии; спецификацию предварительно утверждает панель методологов, выборка для калибровки человеком — в итоговую очередь</td></tr>
           <tr><td class="k">3 · Языки</td><td class="dep">U7, U8, D7–D9</td><td>Те же пункты на иврите и русском, отчёт персон, оценка двуязычных экспертов</td></tr>
           <tr><td class="k">4 · Сервис</td><td class="dep">E1–E4, E6, E8, E9 (контракт)</td><td>Координатор ведёт пункт до «переведён» без ручных шагов, кроме решений людей</td></tr>
           <tr><td class="k">5 · Данные</td><td class="dep">U9, U10, D10–D12</td><td>Анализ на синтетических данных с известным ответом; каталог и сборка набора</td></tr>
@@ -544,7 +550,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         </tbody>
       </table></div>
       <p class="note"><b class="own">RAG пишете вы, параллельно и в своём темпе.</b> Контракт E9 утверждается в фазе 1; до вашей реализации пилот идёт на заглушке — пакет чтения по конструкту и полнотекстовый поиск, — и замена не меняет ни одного ролевого скилла.</p>
-      <p class="note">Фазы 0–2 отвечают на главный вопрос — получаются ли годные пункты — раньше, чем написан сервис. Скилл готов, когда у него есть карта чтения, зависимости, вход и выход, «не делает», эскалация, эталонный набор для роли, пройденный гейт и утверждение владельца слоя: U, E и P — вы, D — методолог.</p>
+      <p class="note">Фазы 0–2 отвечают на главный вопрос — получаются ли годные пункты — раньше, чем написан сервис. Скилл готов, когда у него есть карта чтения, зависимости, вход и выход, «не делает», эскалация, эталонный набор для роли, пройденный гейт и утверждение владельца слоя: U, E и P — вы, D — методолог-человек при итоговом аудите, до него — предварительно.</p>
     </div>
 
     <div class="sub">
@@ -555,6 +561,7 @@ ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 72
         <li>Кто владелец набора, когда проектов станет больше одного.</li>
         <li>Одни правила пункта для автора и рецензента (рекомендация) или отдельная рубрика, которую автор не видит.</li>
         <li>Утвердить контракт поиска E9 до того, как вы начнёте писать RAG.</li>
+        <li>Признаётся ли агентская панель там, где инструмент будет использоваться: для опросов в израильских школах, вероятно, нужен ответственный исследователь-человек и разрешение Главного учёного; клиент или публикация обычно требуют панель из людей.</li>
       </ol>
     </div>
   </section>

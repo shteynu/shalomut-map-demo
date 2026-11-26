@@ -27,7 +27,7 @@ item 27 (SMBM commercial licence).
 The owner discussed, in a chat session, an engine that assembles questionnaires
 from validated scales for schools and businesses, then a pipeline where agents
 write their own items. Research agents produced 16 scale cards and two source
-lists; the session produced a 34-skill plan and a diagram.
+lists; the session produced a 35-skill plan and a diagram.
 
 ## Scope
 
