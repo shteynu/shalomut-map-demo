@@ -19,6 +19,7 @@ Written in Russian and English as produced; the scale cards are YAML.
 | [`sources-methodology.md`](sources-methodology.md) | 75 sources on scale development, item writing, translation and adaptation, and validation |
 | [`sources-theory.md`](sources-theory.md) | 82 sources on the theory of nine constructs and on psychosocial-risk frameworks |
 | [`skills-plan.md`](skills-plan.md) | Plan of 34 agent skills in three layers (universal, domain, project binding), with phases |
+| [`adr-e9-retrieval-contract.md`](adr-e9-retrieval-contract.md) | Draft ADR: the contract for searching the literature (fragment ids as text spans, `search` / `get` / `verify_quote` / `list_sources`, normalization, evaluation set). The owner implements the search |
 | [`agent-pipeline.html`](agent-pipeline.html) | The same plan drawn: roles, human decisions, item statuses, engineering team, skill layers |
 
 ## How far to trust it

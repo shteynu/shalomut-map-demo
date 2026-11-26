@@ -80,7 +80,7 @@ None.
 
 ## Changed files
 
-- `docs/scale-factory-research-2026-11-26/**` (new)
+- `docs/scale-factory-research-2026-11-26/**` (new; includes the draft ADR for the retrieval contract)
 - `docs/README.md`
 - `docs/open-decisions.md`
 - `docs/agent-tasks/active/claude--brave-lamport-j5pflg.md` (new)
