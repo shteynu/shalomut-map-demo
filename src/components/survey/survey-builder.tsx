@@ -6,8 +6,8 @@ import { CheckCircle2, Eye, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { RoundSwitcher } from "@/components/round/round-switcher";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { MetricCard } from "@/components/ui/metric-card";
 import { PageIntro } from "@/components/ui/page-intro";
-import { PrivacyTooltip } from "@/components/ui/privacy-tooltip";
 import { SaveStatus, parseSavedAt } from "@/components/ui/save-status";
 import { useClipboard } from "@/lib/hooks/use-clipboard";
 import { dimensionPresentations } from "@/lib/dashboard/dimension-presentation";
@@ -719,21 +719,16 @@ export function SurveyBuilder({
       ) : null}
 
       <section className="metric-grid survey-builder-metric-grid" aria-label="תקציר שאלון">
-        {summaryStones.map((stone) => {
-          const showTooltip = stone.label === "סף פרטיות" || stone.label === "סף הצגה";
-          return (
-            <article key={stone.label} className={`metric-card survey-builder-metric-stone ${stone.className}`}>
-              <strong>{stone.value}</strong>
-              <span>
-                {stone.label}
-                {showTooltip && (
-                  <PrivacyTooltip minimumResponses={minimumResponses} />
-                )}
-              </span>
-              <small>{stone.helper}</small>
-            </article>
-          );
-        })}
+        {summaryStones.map((stone) => (
+          <MetricCard
+            key={stone.label}
+            className={`survey-builder-metric-stone ${stone.className}`}
+            value={String(stone.value)}
+            label={stone.label}
+            helper={stone.helper}
+            minimumResponses={minimumResponses}
+          />
+        ))}
       </section>
 
       <section className="survey-builder-flow" aria-label="רצף עבודה בשאלון">

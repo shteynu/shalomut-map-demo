@@ -145,7 +145,7 @@ export function computeInscribedVerticalPadding({
   let bottomFrac = Math.max(blNeed.frac, brNeed.frac);
 
   // Guard against degenerate radii where top + bottom would leave no room.
-  const maxCombinedFrac = 0.65;
+  const maxCombinedFrac = 0.72;
   if (topFrac + bottomFrac > maxCombinedFrac) {
     const shrink = maxCombinedFrac / (topFrac + bottomFrac);
     topFrac *= shrink;
@@ -161,9 +161,9 @@ export function computeInscribedVerticalPadding({
   //               contentHeight + fixedTop + fixedBottom)
   const totalHeight = Math.max(
     minHeight,
-    contentHeight / Math.max(1 - topFrac - bottomFrac, 0.35),
-    (contentHeight + fixedTop) / Math.max(1 - bottomFrac, 0.35),
-    (contentHeight + fixedBottom) / Math.max(1 - topFrac, 0.35),
+    contentHeight / Math.max(1 - topFrac - bottomFrac, 0.28),
+    (contentHeight + fixedTop) / Math.max(1 - bottomFrac, 0.28),
+    (contentHeight + fixedBottom) / Math.max(1 - topFrac, 0.28),
     contentHeight + fixedTop + fixedBottom,
   );
 
@@ -225,34 +225,160 @@ export function isRectInsideRoundedBox(
   return true;
 }
 
+type LocalBox = { left: number; top: number; right: number; bottom: number };
+
+function measureDirectInFlowChildren(
+  container: HTMLElement,
+  containerWidth: number,
+  containerHeight: number,
+): { box: LocalBox; observed: Element[] } | null {
+  let minLeft = Number.POSITIVE_INFINITY;
+  let minTop = Number.POSITIVE_INFINITY;
+  let maxRight = Number.NEGATIVE_INFINITY;
+  let maxBottom = Number.NEGATIVE_INFINITY;
+  const observed: Element[] = [];
+
+  let containerRect: DOMRect | null = null;
+  let invTransform: DOMMatrix | null = null;
+
+  for (const child of Array.from(container.children)) {
+    const cs = getComputedStyle(child);
+    if (
+      cs.display === "none" ||
+      cs.position === "absolute" ||
+      cs.position === "fixed"
+    ) {
+      continue;
+    }
+
+    observed.push(child);
+
+    if (child instanceof HTMLElement) {
+      const w = child.offsetWidth;
+      const h = child.offsetHeight;
+      if (w <= 0 && h <= 0) continue;
+      const left =
+        child.offsetParent === container
+          ? child.offsetLeft
+          : child.offsetLeft - container.offsetLeft;
+      const top =
+        child.offsetParent === container
+          ? child.offsetTop
+          : child.offsetTop - container.offsetTop;
+      minLeft = Math.min(minLeft, left);
+      minTop = Math.min(minTop, top);
+      maxRight = Math.max(maxRight, left + w);
+      maxBottom = Math.max(maxBottom, top + h);
+      continue;
+    }
+
+    // SVGElement (e.g. lucide icons directly inside a stone) lacks offsetTop/offsetHeight.
+    const r = child.getBoundingClientRect();
+    if (r.width <= 0 && r.height <= 0) continue;
+
+    if (!containerRect) {
+      containerRect = container.getBoundingClientRect();
+      const transform = getComputedStyle(container).transform;
+      if (transform && transform !== "none" && typeof DOMMatrix !== "undefined") {
+        try {
+          invTransform = new DOMMatrix(transform).inverse();
+        } catch {
+          invTransform = null;
+        }
+      }
+    }
+
+    const cx = containerRect.left + containerRect.width / 2;
+    const cy = containerRect.top + containerRect.height / 2;
+    const corners = [
+      [r.left, r.top],
+      [r.right, r.top],
+      [r.right, r.bottom],
+      [r.left, r.bottom],
+    ] as const;
+
+    for (const [px, py] of corners) {
+      let lx: number;
+      let ly: number;
+      if (invTransform) {
+        const pt = new DOMPoint(px - cx, py - cy).matrixTransform(invTransform);
+        lx = pt.x + containerWidth / 2;
+        ly = pt.y + containerHeight / 2;
+      } else {
+        lx = px - containerRect.left;
+        ly = py - containerRect.top;
+      }
+      minLeft = Math.min(minLeft, lx);
+      minTop = Math.min(minTop, ly);
+      maxRight = Math.max(maxRight, lx);
+      maxBottom = Math.max(maxBottom, ly);
+    }
+  }
+
+  if (!Number.isFinite(minLeft) || !Number.isFinite(minTop)) {
+    return null;
+  }
+
+  return {
+    box: { left: minLeft, top: minTop, right: maxRight, bottom: maxBottom },
+    observed,
+  };
+}
+
 /**
  * Expands an organic `border-radius` stone's vertical padding around its text
  * content so the stone preserves its full asymmetric organic silhouette while
  * guaranteeing the inscribed text rectangle stays strictly inside all four
  * corner curves.
+ *
+ * Attach `containerRef` to the stone element. If `contentRef` is also attached
+ * to a single inner wrapper, that wrapper is measured directly; otherwise the
+ * hook measures the union box of all direct in-flow children so existing DOM
+ * structure and direct-child CSS selectors remain untouched.
  */
-export function useBlobFit(dependencyKey: string) {
+export function useBlobFit(
+  dependencyKey: string,
+  options?: { minPaddingTop?: number; minPaddingBottom?: number },
+) {
   const containerRef = useRef<HTMLDivElement | HTMLElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
+  const minPaddingTop = options?.minPaddingTop;
+  const minPaddingBottom = options?.minPaddingBottom;
 
   useEffect(() => {
     const container = containerRef.current;
-    const content = contentRef.current;
-    if (!container || !content) return;
+    if (!container) return;
 
     let lastPaddingTop = -1;
     let lastPaddingBottom = -1;
 
     const adjust = () => {
       const width = container.offsetWidth;
-      const contentHeight = content.offsetHeight;
-      if (width <= 0 || contentHeight <= 0) return;
+      const height = container.offsetHeight;
+      if (width <= 0) return;
 
       const style = getComputedStyle(container);
       const borderRadius = style.borderRadius;
-      const paddingLeft = Number.parseFloat(style.paddingLeft) || 0;
-      const paddingRight = Number.parseFloat(style.paddingRight) || 0;
+      const cssPaddingLeft = Number.parseFloat(style.paddingLeft) || 0;
+      const cssPaddingRight = Number.parseFloat(style.paddingRight) || 0;
       const minHeight = Number.parseFloat(style.minHeight) || 0;
+
+      const content = contentRef.current;
+      let contentHeight: number;
+      let paddingLeft = cssPaddingLeft;
+      let paddingRight = cssPaddingRight;
+
+      if (content) {
+        contentHeight = content.offsetHeight;
+      } else {
+        const measured = measureDirectInFlowChildren(container, width, height);
+        if (!measured) return;
+        contentHeight = measured.box.bottom - measured.box.top;
+        paddingLeft = Math.max(cssPaddingLeft, measured.box.left);
+        paddingRight = Math.max(cssPaddingRight, width - measured.box.right);
+      }
+
+      if (contentHeight <= 0) return;
 
       const { paddingTop, paddingBottom } = computeInscribedVerticalPadding({
         borderRadius,
@@ -261,6 +387,8 @@ export function useBlobFit(dependencyKey: string) {
         paddingLeft,
         paddingRight,
         minHeight,
+        ...(minPaddingTop !== undefined ? { minPaddingTop } : {}),
+        ...(minPaddingBottom !== undefined ? { minPaddingBottom } : {}),
       });
 
       if (paddingTop !== lastPaddingTop || paddingBottom !== lastPaddingBottom) {
@@ -275,14 +403,27 @@ export function useBlobFit(dependencyKey: string) {
 
     const resizeObserver = new ResizeObserver(adjust);
     resizeObserver.observe(container);
-    resizeObserver.observe(content);
+    if (contentRef.current) {
+      resizeObserver.observe(contentRef.current);
+    } else {
+      for (const child of Array.from(container.children)) {
+        const cs = getComputedStyle(child);
+        if (
+          cs.display !== "none" &&
+          cs.position !== "absolute" &&
+          cs.position !== "fixed"
+        ) {
+          resizeObserver.observe(child);
+        }
+      }
+    }
 
     return () => {
       resizeObserver.disconnect();
       container.style.paddingTop = "";
       container.style.paddingBottom = "";
     };
-  }, [dependencyKey]);
+  }, [dependencyKey, minPaddingTop, minPaddingBottom]);
 
   return { containerRef, contentRef };
 }

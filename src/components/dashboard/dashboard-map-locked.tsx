@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { dimensionPresentations } from "@/lib/dashboard/dimension-presentation";
+import { useBlobFit } from "@/lib/hooks/use-blob-fit";
 import { getNavigationAction, helpRoute } from "@/lib/navigation";
 import { helpTopicAnchor } from "@/lib/help/manager-help";
 
@@ -31,9 +34,13 @@ export function DashboardMapLocked({
   const showProgressPebbles =
     minimumResponses > 0 && minimumResponses <= MAX_PROGRESS_PEBBLES;
   const filledPebbles = Math.min(Math.max(responseCount, 0), minimumResponses);
+  const { containerRef } = useBlobFit(
+    `${responseCount}-${minimumResponses}-${isCollecting}`,
+  );
 
   return (
     <section
+      ref={containerRef as React.RefObject<HTMLElement>}
       className="map-locked-stone"
       aria-label={
         isCollecting

@@ -503,6 +503,26 @@
 .map-locked-stone {
   position: relative;
   padding: clamp(3rem, 5vw, 4.2rem) 16% clamp(4.2rem, 7vw, 6rem);
+  overflow-wrap: break-word;
+}
+
+.stat-stone {
+  padding-inline: 16%;
+  overflow-wrap: break-word;
+}
+
+.survey-builder-metric-stone {
+  height: auto;
+  overflow-wrap: break-word;
+}
+
+.stone-page .metric-card {
+  overflow-wrap: break-word;
+}
+
+.answer-stone {
+  padding-inline: 15%;
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 760px) {
@@ -1123,8 +1143,8 @@ html[data-design-system="organic"] .dashboard-map-blob:focus-visible {
 }
 
 html[data-design-system="organic"] .dashboard-map-blob-copy {
-  gap: 0.25rem;
-  padding: 0.85rem 1.35rem 2.3rem;
+  gap: 0.18rem;
+  padding: 0.72rem 1.35rem 2.45rem;
 }
 
 html[data-design-system="organic"] .dashboard-map-blob-icon {
@@ -1152,7 +1172,7 @@ html[data-design-system="organic"] .dashboard-map-blob-score {
 html[data-design-system="organic"] .dashboard-map-blob-status {
   left: auto;
   right: 50%;
-  bottom: 0.72rem;
+  bottom: 0.95rem;
   transform: translateX(50%) rotate(var(--blob-counter-rotate));
   padding: 0.2rem 0.68rem;
   border-radius: 999px;

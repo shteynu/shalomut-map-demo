@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Frown, Meh, Smile, type LucideIcon } from "lucide-react";
+import { useBlobFit } from "@/lib/hooks/use-blob-fit";
 import { responseScale } from "@/lib/shalomut-source";
 import { getAnswerScale } from "@/lib/survey/answer-scales";
 import { allocationTotal, type SurveyStep } from "@/lib/survey/survey-steps";
@@ -91,6 +92,39 @@ export function SurveyAnswerInput({
   return <NumberField question={question} value={answers[question.id]} onAnswer={onAnswer} />;
 }
 
+function AnswerStoneButton({
+  option,
+  selected,
+  onSelect,
+}: {
+  option: (typeof responseScale)[number];
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  const Icon = colourIcons[option.value];
+  const { containerRef } = useBlobFit(
+    `${option.value}-${option.title}-${option.text}`,
+    { minPaddingTop: 18, minPaddingBottom: 18 },
+  );
+
+  return (
+    <button
+      ref={containerRef as React.RefObject<HTMLButtonElement>}
+      className={`answer-stone answer-stone-${option.value}`}
+      type="button"
+      aria-pressed={selected}
+      onClick={onSelect}
+    >
+      {Icon ? <Icon size={30} aria-hidden="true" /> : null}
+      <strong>{option.title}</strong>
+      <span>{option.text}</span>
+      {selected ? (
+        <Check className="answer-stone-check" size={18} aria-hidden="true" />
+      ) : null}
+    </button>
+  );
+}
+
 function ColourStones({
   question,
   value,
@@ -108,30 +142,17 @@ function ColourStones({
   // reads on a stone.
   return (
     <div className="survey-answer-stones">
-      {responseScale.map((option) => {
-        const Icon = colourIcons[option.value];
-        const selected = value === option.value;
-
-        return (
-          <button
-            key={option.value}
-            className={`answer-stone answer-stone-${option.value}`}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => {
-              onAnswer(question.id, option.value);
-              onAdvance();
-            }}
-          >
-            {Icon ? <Icon size={30} aria-hidden="true" /> : null}
-            <strong>{option.title}</strong>
-            <span>{option.text}</span>
-            {selected ? (
-              <Check className="answer-stone-check" size={18} aria-hidden="true" />
-            ) : null}
-          </button>
-        );
-      })}
+      {responseScale.map((option) => (
+        <AnswerStoneButton
+          key={option.value}
+          option={option}
+          selected={value === option.value}
+          onSelect={() => {
+            onAnswer(question.id, option.value);
+            onAdvance();
+          }}
+        />
+      ))}
     </div>
   );
 }

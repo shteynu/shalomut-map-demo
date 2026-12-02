@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useBlobFit } from "@/lib/hooks/use-blob-fit";
 
 type StatStoneProps = {
   value: string;
@@ -41,8 +44,14 @@ export function StatStone({
   mark,
   labelNote,
 }: StatStoneProps) {
+  const { containerRef } = useBlobFit(
+    `${value}-${label}-${helper ?? ""}-${shape}`,
+    { minPaddingTop: 20, minPaddingBottom: 20 },
+  );
+
   return (
     <article
+      ref={containerRef as React.RefObject<HTMLElement>}
       className={`stat-stone organic-shape-${shape}`}
       style={{ backgroundColor: tint, "--stone-rotate": `${rotate}deg` } as React.CSSProperties}
     >

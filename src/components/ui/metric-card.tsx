@@ -1,4 +1,7 @@
+"use client";
+
 import { PrivacyTooltip } from "@/components/ui/privacy-tooltip";
+import { useBlobFit } from "@/lib/hooks/use-blob-fit";
 
 type MetricCardProps = {
   value: string;
@@ -45,9 +48,14 @@ export function MetricCard({
   minimumResponses,
 }: MetricCardProps) {
   const showTooltip = label === "סף פרטיות" || label === "סף הצגה";
+  const { containerRef } = useBlobFit(
+    `${value}-${label}-${helper}-${className}`,
+    { minPaddingTop: 18, minPaddingBottom: 18 },
+  );
 
   return (
     <article
+      ref={containerRef as React.RefObject<HTMLElement>}
       className={`metric-card ${className}${valueWidthClass(value)}`.trim()}
     >
       <strong>{value}</strong>
