@@ -457,60 +457,23 @@
   }
 }
 
-/* ── Prose stone containment (prevents text from crossing curved stone corners) ──
-   Capped organic border-radii (`min(pct%, maxRem)`) paired with ellipse-safe
-   padding guarantee that every line of text — short or long — stays strictly
-   inside all four corner curves in both Organic and Classic themes. */
+/* ── Prose stone containment (inscribed rectangle inside original stone curves) ──
+   Original asymmetric percentage `border-radius` silhouettes from `globals.css`
+   stay intact; horizontal padding reserves the inscribed rectangle width on SSR,
+   and `useBlobFit` expands `padding-top` / `padding-bottom` dynamically from the
+   exact corner-ellipse equations so text never crosses any stone curve. */
 
 .dashboard-recommendation-blob {
   position: relative;
-  padding: 2.85rem clamp(2.6rem, 11.5%, 4.25rem) 3.35rem;
+  padding: 2.8rem 16% 4.5rem;
   overflow-wrap: break-word;
 }
 
-.dashboard-recommendation-blob-top-left {
-  border-radius:
-    min(40%, 8rem) min(48%, 9.5rem) min(44%, 8.5rem) min(38%, 7.5rem) /
-    min(34%, 4.5rem) min(28%, 3.75rem) min(42%, 5.375rem) min(38%, 4.875rem);
-}
-
-.dashboard-recommendation-blob-top-right {
-  border-radius:
-    min(38%, 7.5rem) min(50%, 9.75rem) min(42%, 8.25rem) min(44%, 8.75rem) /
-    min(34%, 4.5rem) min(30%, 4rem) min(40%, 5.25rem) min(38%, 4.875rem);
-}
-
-.dashboard-recommendation-blob-bottom-left {
-  border-radius:
-    min(38%, 7rem) min(46%, 8.5rem) min(42%, 7.75rem) min(40%, 7.25rem) /
-    min(36%, 4.75rem) min(28%, 3.75rem) min(42%, 5.25rem) min(36%, 4.75rem);
-}
-
-.dashboard-recommendation-blob-bottom-center {
-  border-radius:
-    min(40%, 7.375rem) min(46%, 8.5rem) min(38%, 7rem) min(44%, 8.125rem) /
-    min(32%, 4.25rem) min(28%, 3.75rem) min(42%, 5.25rem) min(38%, 4.875rem);
-}
-
-.dashboard-recommendation-blob-bottom-right {
-  border-radius:
-    min(36%, 6.75rem) min(48%, 8.75rem) min(40%, 7.375rem) min(44%, 8.125rem) /
-    min(34%, 4.5rem) min(30%, 4rem) min(40%, 5.125rem) min(38%, 4.875rem);
-}
-
-.dashboard-recommendation-blob-generic {
-  border-radius:
-    min(40%, 7.75rem) min(48%, 9rem) min(42%, 8rem) min(40%, 7.75rem) /
-    min(34%, 4.5rem) min(30%, 4rem) min(40%, 5.25rem) min(38%, 4.875rem);
-}
-
 .dashboard-recommendation-blob h2 {
-  font-size: calc(clamp(1.25rem, 1.65vw, 1.75rem) * var(--blob-scale, 1));
   overflow-wrap: break-word;
 }
 
 .dashboard-recommendation-blob p {
-  font-size: calc(clamp(0.9rem, 0.98vw, 1.05rem) * var(--blob-scale, 1));
   line-height: 1.55;
   overflow-wrap: break-word;
   text-wrap: pretty;
@@ -518,56 +481,34 @@
 
 .dashboard-single-blob {
   position: relative;
-  border-radius:
-    min(36%, 8.75rem) min(48%, 10.5rem) min(40%, 9.25rem) min(44%, 9.75rem) /
-    min(28%, 4.75rem) min(28%, 4.75rem) min(40%, 5.875rem) min(40%, 5.875rem);
-  padding: clamp(2.85rem, 5vw, 4rem) clamp(2.8rem, 12%, 5rem) clamp(3.35rem, 5.5vw, 4.4rem);
+  padding: 3rem 16% 5.2rem;
   overflow-wrap: break-word;
 }
 
 .dashboard-single-blob-copy p {
-  font-size: calc(clamp(1.02rem, 1.25vw, 1.25rem) * var(--blob-scale, 1));
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 .dashboard-metric-blob {
   position: relative;
-  border-radius:
-    min(40%, 8.5rem) min(48%, 9.75rem) min(38%, 8rem) min(46%, 9.25rem) /
-    min(34%, 4.75rem) min(30%, 4.25rem) min(40%, 5.5rem) min(38%, 5.125rem);
-  padding: 2.85rem clamp(2.6rem, 11.5%, 4.25rem) 3.35rem;
+  padding: 2.8rem 16% 4.5rem;
   overflow-wrap: break-word;
 }
 
 .dashboard-metric-blob p {
-  font-size: calc(clamp(0.96rem, 1.15vw, 1.15rem) * var(--blob-scale, 1));
   overflow-wrap: break-word;
 }
 
 .map-locked-stone {
-  border-radius:
-    min(36%, 8.75rem) min(48%, 10.5rem) min(40%, 9.25rem) min(44%, 9.75rem) /
-    min(28%, 4.75rem) min(28%, 4.75rem) min(40%, 5.875rem) min(40%, 5.875rem);
-  padding: clamp(2.8rem, 4.5vw, 3.8rem) clamp(2.6rem, 11%, 4.5rem) clamp(3.2rem, 5vw, 4.2rem);
-}
-
-@media (max-width: 980px) {
-  .dashboard-single-blob {
-    border-radius:
-      min(34%, 6.5rem) min(44%, 8rem) min(38%, 7rem) min(40%, 7.25rem) /
-      min(26%, 4rem) min(26%, 4rem) min(36%, 5rem) min(36%, 5rem);
-  }
+  position: relative;
+  padding: clamp(3rem, 5vw, 4.2rem) 16% clamp(4.2rem, 7vw, 6rem);
 }
 
 @media (max-width: 760px) {
   .dashboard-single-blob,
   .dashboard-metric-blob,
   .dashboard-recommendation-blob,
-  .dashboard-recommendation-blob-top-left,
-  .dashboard-recommendation-blob-top-right,
-  .dashboard-recommendation-blob-bottom-left,
-  .dashboard-recommendation-blob-bottom-center,
-  .dashboard-recommendation-blob-bottom-right,
   .dashboard-recommendation-blob-generic,
   .map-locked-stone {
     border-radius: 28px;
