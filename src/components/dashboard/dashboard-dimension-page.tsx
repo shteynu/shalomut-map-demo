@@ -3,7 +3,11 @@
 import type { RefObject } from "react";
 import { useBlobFit } from "@/lib/hooks/use-blob-fit";
 import type { DimensionPresentation } from "@/lib/dashboard/dimension-presentation";
-import { getDimensionSurface } from "@/lib/dashboard/dimension-presentation";
+import {
+  getDimensionSurface,
+  statusLabels,
+} from "@/lib/dashboard/dimension-presentation";
+import { SCORING_BANDS } from "@/lib/scoring-bands";
 import {
   getDashboardStone,
   type DashboardStone,
@@ -170,6 +174,10 @@ export function DashboardDimensionDetail({
 }) {
   const actionPresentation = getDimensionActionPresentation(stone.status);
   const dimensionSurface = getDimensionSurface(stone.status);
+  const statusBand = SCORING_BANDS.find((band) => band.status === stone.status);
+  const bandRangeText = statusBand
+    ? `טווח הקטגוריה: ${statusBand.min}–${statusBand.max}`
+    : null;
 
   return (
     <div className="dashboard-page dashboard-detail-screen">
@@ -181,41 +189,56 @@ export function DashboardDimensionDetail({
       <DimensionIdentityChip dimension={dimension} status={stone.status} />
       <DashboardAiArrivedNotice watch={watch} />
 
-      <article
-        ref={blobRefs?.containerRef as any}
-        className="dashboard-single-blob"
-        style={{ backgroundColor: dimensionSurface, display: "grid" }}
-      >
-        <div ref={blobRefs?.contentRef as any} className="dashboard-single-blob-copy">
-          {stone.interpretationUnavailable ? (
-            <p role="status">
-              {gapCopy(stone.interpretationUnavailableReason)}
-            </p>
-          ) : (
-            <>
-              {stone.summary.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {stone.summaryIsDeterministic ? (
-                <>
-                  <p className="dashboard-blob-provenance" role="note">
-                    הפסקאות האלה נגזרו מן הנתונים המצרפיים של הסבב ולא נכתבו על
-                    ידי המודל. הן אינן מוסיפות סיבה או פרשנות מעבר למספרים,
-                    ואפשר להפעיל ניתוח מחדש לממד הזה כדי לקבל קריאה מלאה.
-                  </p>
-                  {mayAct ? (
-                    <DashboardDimensionRerun
-                      roundId={roundId}
-                      dimensionId={dimension.id}
-                      onQueued={onRerunQueued}
-                    />
-                  ) : null}
-                </>
-              ) : null}
-            </>
-          )}
-        </div>
-      </article>
+      <div className="dashboard-detail-layout">
+        <article
+          ref={blobRefs?.containerRef as any}
+          className="dashboard-single-blob"
+          style={{ backgroundColor: dimensionSurface, display: "grid" }}
+        >
+          <div ref={blobRefs?.contentRef as any} className="dashboard-single-blob-copy">
+            {stone.interpretationUnavailable ? (
+              <p role="status">
+                {gapCopy(stone.interpretationUnavailableReason)}
+              </p>
+            ) : (
+              <>
+                {stone.summary.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {stone.summaryIsDeterministic ? (
+                  <>
+                    <p className="dashboard-blob-provenance" role="note">
+                      הפסקאות האלה נגזרו מן הנתונים המצרפיים של הסבב ולא נכתבו על
+                      ידי המודל. הן אינן מוסיפות סיבה או פרשנות מעבר למספרים,
+                      ואפשר להפעיל ניתוח מחדש לממד הזה כדי לקבל קריאה מלאה.
+                    </p>
+                    {mayAct ? (
+                      <DashboardDimensionRerun
+                        roundId={roundId}
+                        dimensionId={dimension.id}
+                        onQueued={onRerunQueued}
+                      />
+                    ) : null}
+                  </>
+                ) : null}
+              </>
+            )}
+          </div>
+        </article>
+
+        <aside className="dashboard-detail-aside" aria-label="נתוני הממד">
+          <div className={`dashboard-detail-score-card is-${stone.status}`}>
+            <strong className="dashboard-detail-score-number">{stone.score}</strong>
+            <span className="dashboard-detail-score-caption">
+              מתוך 100 · {stone.status === "green" ? "חוזקה לשימור" : statusLabels[stone.status]}
+            </span>
+          </div>
+          <div className="dashboard-detail-meta-card">
+            <p>{stone.metrics.length} מדדים מרכזיים בממד</p>
+            {bandRangeText ? <p>{bandRangeText}</p> : null}
+          </div>
+        </aside>
+      </div>
 
       <DashboardCtaRow
         actions={getDashboardDetailActions(dimension.id, roundId)}

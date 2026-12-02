@@ -3,10 +3,12 @@ import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./organic-theme.css";
 import { HeaderGate } from "@/components/layout/header-gate";
 import { getManagerRole } from "@/lib/server/manager-scope";
 import { SessionRenewal } from "@/components/layout/session-renewal";
 import { HelpBadgeGate } from "@/components/layout/help-badge-gate";
+import { resolveDesignSystem } from "@/lib/design-system";
 
 /**
  * The typeface ships in the repository instead of being fetched while the
@@ -49,6 +51,47 @@ const notoSansHebrew = localFont({
   adjustFontFallback: "Arial",
 });
 
+/**
+ * Organic design-system font pairing: Caprasimo + Varela Round for headings and
+ * display numbers, Figtree + Assistant for body copy. All four ship locally so
+ * `npm run lint:fonts` stays green and builds never touch Google Fonts.
+ */
+const caprasimo = localFont({
+  src: "./fonts/caprasimo-latin.woff2",
+  weight: "400",
+  variable: "--font-caprasimo",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const varelaRound = localFont({
+  src: "./fonts/varela-round-hebrew.woff2",
+  weight: "400",
+  variable: "--font-varela-round",
+  display: "swap",
+  preload: true,
+  adjustFontFallback: false,
+});
+
+const figtree = localFont({
+  src: "./fonts/figtree-latin-variable.woff2",
+  weight: "400 700",
+  variable: "--font-figtree",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const assistant = localFont({
+  src: "./fonts/assistant-hebrew-variable.woff2",
+  weight: "400 700",
+  variable: "--font-assistant",
+  display: "swap",
+  preload: true,
+  adjustFontFallback: "Arial",
+});
+
 export const metadata: Metadata = {
   title: "מפת השלומות",
   description: "מפת שלומות ארגונית בבתי ספר",
@@ -60,9 +103,22 @@ export default async function RootLayout({
   children: ReactNode;
 }>) {
   const role = getManagerRole({ headers: await headers() });
+  const designSystem = resolveDesignSystem();
+  const fontVariables = [
+    notoSansHebrew.variable,
+    caprasimo.variable,
+    varelaRound.variable,
+    figtree.variable,
+    assistant.variable,
+  ].join(" ");
 
   return (
-    <html lang="he" dir="rtl" className={notoSansHebrew.variable}>
+    <html
+      lang="he"
+      dir="rtl"
+      data-design-system={designSystem}
+      className={fontVariables}
+    >
       <body>
         <HeaderGate role={role} />
         {/* `tabIndex={-1}` so the skip link can actually land focus here;

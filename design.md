@@ -85,7 +85,15 @@ zIndex:
 
 The **Shalomut Map** design language is structured around an **organic stone metaphor** representing the multi-dimensional aspects of school wellbeing (שלומות). Instead of rigid grids and industrial rectangles, this system uses hand-drawn, asymmetrical layouts that mirror natural elements—such as stones, pebbles, and soft gradients. 
 
-This design system is implemented in a **Next.js** web application with **Tailwind CSS 4.0** and custom stylesheet values in `src/app/globals.css`.
+This design system is implemented in a **Next.js** web application with **Tailwind CSS 4.0**, base stylesheet values in `src/app/globals.css`, and the **Organic theme layer** in `src/app/organic-theme.css`.
+
+### Active Theme & Instant Rollback (`Organic` vs `Classic`)
+- **Default (`organic`):** `src/app/layout.tsx` sets `data-design-system="organic"` on `<html>` via `src/lib/design-system.ts`. All Organic tokens and overrides live inside `src/app/organic-theme.css` scoped under `html[data-design-system="organic"]`:
+  - **Palette:** Warm sand ground (`#f5ead8`), surface (`#ebddc5`), card (`#f9f4ed`), charcoal ink (`#201e1d`), terracotta accent (`#c67139` graphics / `#a65520` WCAG AA button surface with `#fffaf2` text at 5.1:1), and sage secondary (`#7a8a5e`).
+  - **OKLCH Status Ramps:** Sage (`#e1eecc` / `#56633f` / `#3d472b`), Honey (`oklch(92% 0.075 88)` / `oklch(62% 0.14 75)` / `oklch(42% 0.08 65)`), and Rose (`oklch(88% 0.06 25)` / `oklch(52% 0.16 28)` / `oklch(42% 0.12 28)`) — all verified >= 4.5:1 WCAG AA.
+  - **Typography:** Local `next/font/local` WOFF2 pairing — `Caprasimo` + `Varela Round` for headings and display numbers, `Figtree` + `Assistant` for body copy, with `Noto Sans Hebrew` retained as fallback. Consolidated type scale (`42 / 32 / 25 / 20 / 15.5 px`), fixing the Survey Builder `83.2px` H1 bug.
+  - **Stone Map & Screens:** Warm sand stage with subtle organic circles, grouped sidebar (overall terracotta ring + status count pills, AI summary, collapsible data/comparison details, sage privacy band), 0–100 threshold strip below the map, `מפה / רשימה לפי ציון` toggle, locked-map progress pebbles, and side-by-side score card on dimension detail.
+- **Instant rollback (`classic`):** Set `SHALOMUT_DESIGN_SYSTEM=classic` (or `NEXT_PUBLIC_DESIGN_SYSTEM=classic`) in the environment to switch `<html data-design-system="classic">` and immediately restore the Classic `src/app/globals.css` theme without touching any code, APIs, or persistence.
 
 ### Key System Rationale
 1. **Hebrew Right-to-Left (RTL):** The interface is designed exclusively for Hebrew readers (`dir="rtl"`). Navigation flow, chevron orientations, and text columns flow from right to left.

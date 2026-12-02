@@ -6,8 +6,9 @@ type ScoreRingProps = {
   strokeWidth?: number;
 };
 
-/* Progress ring per design system: navy track, teal fill.
-   In RTL the ring sweeps counter-clockwise from 12 o'clock. */
+/* Progress ring: CSS-variable driven so Organic uses terracotta on warm sand
+   while Classic keeps teal on navy. In RTL the ring sweeps counter-clockwise
+   from 12 o'clock. */
 export function ScoreRing({ value, size = 96, strokeWidth = 10 }: ScoreRingProps) {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -28,7 +29,7 @@ export function ScoreRing({ value, size = 96, strokeWidth = 10 }: ScoreRingProps
         cy={size / 2}
         r={radius}
         fill="none"
-        stroke="rgba(45, 48, 126, 0.18)"
+        stroke="var(--score-ring-track, rgba(45, 48, 126, 0.18))"
         strokeWidth={strokeWidth}
       />
       <circle
@@ -36,7 +37,7 @@ export function ScoreRing({ value, size = 96, strokeWidth = 10 }: ScoreRingProps
         cy={size / 2}
         r={radius}
         fill="none"
-        stroke="var(--teal)"
+        stroke="var(--score-ring-fill, var(--teal))"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeDasharray={`${filled} ${circumference - filled}`}

@@ -1,13 +1,22 @@
 "use client";
 
-import { Download, Info, MousePointer2, Move } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { Download, Info, List, Map as MapIcon, MousePointer2, Move } from "lucide-react";
+import { DimensionIcon } from "@/components/ui/dimension-icon";
 import { ScoreRing } from "@/components/ui/score-ring";
+import {
+  dimensionPresentations,
+  getDimensionSurface,
+  statusLabels,
+} from "@/lib/dashboard/dimension-presentation";
 import type { DimensionDivision } from "@/lib/dashboard/dimension-division";
 import {
   isNearBandEdge,
   minimumReadableDelta,
   type RoundComparison,
 } from "@/lib/dashboard/round-comparison";
+import { dashboardDimensionRoute } from "@/lib/navigation";
 import type { RoundSwitcherOptions } from "@/lib/rounds/round-options";
 import type { AiInsightsUiState } from "@/lib/hooks/use-ai-insights";
 import {
@@ -15,6 +24,7 @@ import {
   type AiInsightsWatchStatus,
 } from "@/lib/hooks/use-ai-insights";
 import type { WellbeingDimensionId, WellbeingStatus } from "@/lib/shalomut-source";
+import { clamp } from "@/lib/utils/math";
 import {
   DashboardAiArrivedNotice,
   DashboardAiInsightsState,
@@ -27,6 +37,7 @@ import { DashboardMapLocked } from "./dashboard-map-locked";
 import { DashboardDividedDimensionsNotice } from "./dashboard-divided-dimensions-notice";
 import { DashboardPartialMapNotice } from "./dashboard-partial-map-notice";
 import { DashboardRoundComparison } from "./dashboard-round-comparison";
+import { DashboardThresholdStrip } from "./dashboard-threshold-strip";
 import { RoundSwitcher } from "@/components/round/round-switcher";
 
 type DashboardMapPageProps = {
@@ -185,6 +196,12 @@ export function DashboardOverviewSummary({
   );
 }
 
+const SORTED_BAR_COLOR: Record<WellbeingStatus, string> = {
+  green: "var(--status-green-dot, var(--green))",
+  yellow: "var(--status-yellow-dot, var(--yellow))",
+  red: "var(--status-red-dot, var(--red-strong))",
+};
+
 function DashboardMapReady({
   roundId,
   organizationName,
@@ -200,6 +217,7 @@ function DashboardMapReady({
   mayAct,
 }: Omit<DashboardMapPageProps, "isLocked" | "isCollecting">) {
   const { state, reload, watch } = useAiInsights(roundId);
+  const [viewMode, setViewMode] = useState<"map" | "list">("map");
 
   /*
    * How many colours this round could have chosen either way.
@@ -210,9 +228,29 @@ function DashboardMapReady({
    * warnings tell a principal less than one sentence does.
    */
   const scoreResolution = minimumReadableDelta(responseCount, responseCount);
-  const dimensionsNearEdge = Object.values(dimensionScores).filter((entry) =>
+  const scoreEntries = Object.values(dimensionScores);
+  const dimensionsNearEdge = scoreEntries.filter((entry) =>
     isNearBandEdge(entry.averageScore, scoreResolution),
   ).length;
+  const greenCount = scoreEntries.filter((entry) => entry.computedStatus === "green").length;
+  const yellowCount = scoreEntries.filter((entry) => entry.computedStatus === "yellow").length;
+  const redCount = scoreEntries.filter((entry) => entry.computedStatus === "red").length;
+  const hasDataNotes = Boolean(comparison || divisions.length > 0 || dimensionsNearEdge > 0);
+
+  const sortedDimensions = dimensionPresentations
+    .map((dimension) => {
+      const entry = dimensionScores[
+        dimension.id as WellbeingDimensionId
+      ] as (typeof dimensionScores)[WellbeingDimensionId] | undefined;
+      if (!entry) return null;
+      return {
+        dimension,
+        score: clamp(entry.averageScore, 0, 100),
+        status: entry.computedStatus,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null)
+    .sort((left, right) => left.score - right.score);
 
   return (
     <div className="dashboard-page stone-page dashboard-map-screen">
@@ -233,35 +271,29 @@ function DashboardMapReady({
           />
 
           <div className="score-ring-card">
-            <div className="score-ring-value">
-              <small>ציון כולל</small>
-              <strong>{overallScore}</strong>
-              <small>מתוך 100</small>
+            <div className="score-ring-card-top">
+              <div className="score-ring-value">
+                <small>ציון כולל</small>
+                <strong>{overallScore}</strong>
+                <small>מתוך 100</small>
+              </div>
+              <ScoreRing value={overallScore} />
             </div>
-            <ScoreRing value={overallScore} />
+            <div className="map-status-counts" aria-label="התפלגות ממדים לפי סטטוס">
+              <span className="map-status-count-pill is-green">
+                <span className="status-dot status-green" aria-hidden="true" />
+                {greenCount} חוזקות
+              </span>
+              <span className="map-status-count-pill is-yellow">
+                <span className="status-dot status-yellow" aria-hidden="true" />
+                {yellowCount} סבירים
+              </span>
+              <span className="map-status-count-pill is-red">
+                <span className="status-dot status-red" aria-hidden="true" />
+                {redCount} לטיפול
+              </span>
+            </div>
           </div>
-
-          {comparison ? (
-            <DashboardRoundComparison comparison={comparison} />
-          ) : null}
-
-          <DashboardDividedDimensionsNotice divisions={divisions} />
-
-          {dimensionsNearEdge > 0 ? (
-            <p className="map-sidebar-band-note">
-              {dimensionsNearEdge === Object.keys(dimensionScores).length
-                ? "כל הממדים"
-                : `${dimensionsNearEdge} ממדים`}{" "}
-              נמצאים במרחק של פחות מ־{scoreResolution} נקודות מגבול הקטגוריה, וזה
-              בדיוק המרחק שמשיב אחד יכול להזיז ב־{responseCount} משיבים. הצבע שם
-              הוא הערכה, לא הכרעה.
-            </p>
-          ) : null}
-
-          <p className="map-sidebar-desc">
-            המפה מציגה תמונת מצב עדכנית של ממדי השלומות בבית הספר. כל אבן מייצגת ממד אחד,
-            והנקודה הצבעונית לצידה מסמנת את הסטטוס שלו.
-          </p>
 
           <DashboardOverviewSummary
             state={state}
@@ -304,6 +336,33 @@ function DashboardMapReady({
             הורדת דוח
           </button>
 
+          <details className="map-sidebar-details" open={hasDataNotes}>
+            <summary>על הנתונים וההשוואה</summary>
+            <div className="map-sidebar-details-body">
+              {comparison ? (
+                <DashboardRoundComparison comparison={comparison} />
+              ) : null}
+
+              <DashboardDividedDimensionsNotice divisions={divisions} />
+
+              {dimensionsNearEdge > 0 ? (
+                <p className="map-sidebar-band-note">
+                  {dimensionsNearEdge === Object.keys(dimensionScores).length
+                    ? "כל הממדים"
+                    : `${dimensionsNearEdge} ממדים`}{" "}
+                  נמצאים במרחק של פחות מ־{scoreResolution} נקודות מגבול הקטגוריה, וזה
+                  בדיוק המרחק שמשיב אחד יכול להזיז ב־{responseCount} משיבים. הצבע שם
+                  הוא הערכה, לא הכרעה.
+                </p>
+              ) : null}
+
+              <p className="map-sidebar-desc">
+                המפה מציגה תמונת מצב עדכנית של ממדי השלומות בבית הספר. כל אבן מייצגת ממד אחד,
+                והנקודה הצבעונית לצידה מסמנת את הסטטוס שלו.
+              </p>
+            </div>
+          </details>
+
           <div className="map-privacy-note">
             <Info size={20} aria-hidden="true" />
             <p>
@@ -314,25 +373,107 @@ function DashboardMapReady({
         </aside>
 
         <div className="map-stage-column">
-          <div className="dashboard-map-hint" aria-label="הנחיית שימוש במפה">
-            <Move className="hint-icon-desktop" size={18} aria-hidden="true" />
-            <MousePointer2 className="hint-icon-mobile" size={18} aria-hidden="true" />
-            <span className="hint-text-desktop">
-              גררו את האבנים כדי לסדר את המפה, או לחצו על אבן כדי לפתוח פירוט.
-              במקלדת: מקשי החיצים מזיזים את האבן שבמיקוד, ועם Shift בצעד גדול.
-            </span>
-            <span className="hint-text-mobile">לחצו על אבן כדי לפתוח פירוט.</span>
+          <div className="map-stage-toolbar">
+            <div className="dashboard-map-hint" aria-label="הנחיית שימוש במפה">
+              {viewMode === "map" ? (
+                <>
+                  <Move className="hint-icon-desktop" size={16} aria-hidden="true" />
+                  <MousePointer2 className="hint-icon-mobile" size={16} aria-hidden="true" />
+                  <span className="hint-text-desktop">
+                    גררו לסידור · לחצו לפירוט (במקלדת: מקשי החיצים ו־Shift)
+                  </span>
+                  <span className="hint-text-mobile">לחצו על אבן כדי לפתוח פירוט.</span>
+                </>
+              ) : (
+                <>
+                  <MousePointer2 size={16} aria-hidden="true" />
+                  <span>לחצו על ממד לפתיחת פירוט, מדדים והמלצות</span>
+                </>
+              )}
+            </div>
+
+            <div className="map-view-toggle" role="group" aria-label="תצוגת המפה">
+              <button
+                type="button"
+                aria-pressed={viewMode === "map"}
+                onClick={() => setViewMode("map")}
+              >
+                <MapIcon size={15} aria-hidden="true" />
+                מפה
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === "list"}
+                onClick={() => setViewMode("list")}
+              >
+                <List size={15} aria-hidden="true" />
+                רשימה לפי ציון
+              </button>
+            </div>
           </div>
-          <DashboardMapInteractive
-            dimensionScores={dimensionScores}
-            roundId={roundId}
-            dimensionDeltas={comparison?.dimensionDeltas ?? null}
-            divisions={divisions}
-            minimumReadableDelta={
-              comparison?.minimumReadableDelta ?? Number.POSITIVE_INFINITY
-            }
-            responseCount={responseCount}
-          />
+
+          {viewMode === "map" ? (
+            <>
+              <DashboardMapInteractive
+                dimensionScores={dimensionScores}
+                roundId={roundId}
+                dimensionDeltas={comparison?.dimensionDeltas ?? null}
+                divisions={divisions}
+                minimumReadableDelta={
+                  comparison?.minimumReadableDelta ?? Number.POSITIVE_INFINITY
+                }
+                responseCount={responseCount}
+              />
+              <DashboardThresholdStrip
+                dimensionScores={dimensionScores}
+                roundId={roundId}
+                scoreResolution={scoreResolution}
+              />
+            </>
+          ) : (
+            <ul className="map-sorted-list" aria-label="רשימת ממדי השלומות לפי ציון">
+              {sortedDimensions.map(({ dimension, score, status }) => {
+                const displayStatusLabel =
+                  status === "green" ? "חוזקה לשימור" : statusLabels[status];
+                return (
+                  <li key={dimension.id}>
+                    <Link
+                      className="map-sorted-row"
+                      href={dashboardDimensionRoute(dimension.id, roundId)}
+                    >
+                      <span
+                        className="map-sorted-pebble"
+                        style={{
+                          borderRadius: dimension.conceptPosition.radius,
+                          backgroundColor: getDimensionSurface(status),
+                        }}
+                        aria-hidden="true"
+                      >
+                        <DimensionIcon dimensionId={dimension.id} size={18} />
+                      </span>
+                      <span className="map-sorted-title">
+                        <strong>{dimension.conceptLabel}</strong>
+                        <small>{dimension.subtitle}</small>
+                      </span>
+                      <span className="map-sorted-bar" aria-hidden="true">
+                        <span
+                          style={{
+                            width: `${score}%`,
+                            backgroundColor: SORTED_BAR_COLOR[status],
+                          }}
+                        />
+                      </span>
+                      <span className="map-sorted-score">{score}</span>
+                      <span className={`map-sorted-status map-status-count-pill is-${status}`}>
+                        <span className={`status-dot status-${status}`} aria-hidden="true" />
+                        {displayStatusLabel}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
       </div>
     </div>

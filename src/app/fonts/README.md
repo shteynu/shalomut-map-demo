@@ -47,6 +47,21 @@ Noto Sans Hebrew has no glyphs for either. `next/font/local` cannot express
 `unicode-range` per source file, and a product that renders Hebrew and digits
 side by side was fetching the Hebrew and Latin subsets on every page anyway.
 
+## Organic design-system fonts
+
+Loaded locally through `next/font/local` alongside `Noto Sans Hebrew` (which
+remains in place both as the Classic design-system face and as the fallback
+when `NEXT_PUBLIC_DESIGN_SYSTEM=classic` is set). Because `Caprasimo` and
+`Figtree` carry Latin and digit glyphs without Hebrew, they pair with
+`Varela Round` (rounded Hebrew headings) and `Assistant` (Hebrew body text):
+
+| File | Family | Role | Weights | Bytes | SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| `caprasimo-latin.woff2` | `Caprasimo` | Display digits & Latin headings | `400` | 20 772 | `8be0594f223844d398b066640ab4303555978a8a72c6558ff769251007bd431a` |
+| `varela-round-hebrew.woff2` | `Varela Round` | Hebrew headings | `400` | 4 856 | `95b006d0ffb94d6aba0e31a20a7beda9560b6aa7b4186565bccc7bdb63711407` |
+| `figtree-latin-variable.woff2` | `Figtree` | Body digits & Latin | `400 700` | 20 184 | `8330490a01c60c196eae00b823de8102275aaa5862e7b76a7af21b8745338928` |
+| `assistant-hebrew-variable.woff2` | `Assistant` | Hebrew body copy | `400 700` | 7 336 | `4889f1d1e6c849b92b35142a21e301dea7082c79ed5cc33f3bbd482d2b65b083` |
+
 ## Replacing it
 
 Re-run the two steps above against a newer upstream tag, then update the

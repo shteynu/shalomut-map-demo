@@ -115,25 +115,33 @@ async function strayMarks(page: Page): Promise<StrayMark[]> {
 
       if (plus) {
         const placed = getComputedStyle(plus);
-
-        boxes.push({
-          mark: 'the "+"',
-          left: size(placed.left),
-          top: size(placed.top),
-          width: plus.offsetWidth,
-          height: plus.offsetHeight,
-        });
+        if (placed.display !== 'none' && plus.offsetWidth > 0 && plus.offsetHeight > 0) {
+          boxes.push({
+            mark: 'the "+"',
+            left: size(placed.left),
+            top: size(placed.top),
+            width: plus.offsetWidth,
+            height: plus.offsetHeight,
+          });
+        }
       }
 
       const badge = getComputedStyle(stone, '::after');
-
-      boxes.push({
-        mark: 'the ordinal badge',
-        left: width - size(badge.right) - size(badge.width),
-        top: size(badge.top),
-        width: size(badge.width),
-        height: size(badge.height),
-      });
+      if (
+        badge.content !== 'none' &&
+        badge.content !== '' &&
+        badge.display !== 'none' &&
+        size(badge.width) > 0 &&
+        size(badge.height) > 0
+      ) {
+        boxes.push({
+          mark: 'the ordinal badge',
+          left: width - size(badge.right) - size(badge.width),
+          top: size(badge.top),
+          width: size(badge.width),
+          height: size(badge.height),
+        });
+      }
 
       for (const box of boxes) {
         const corners = {

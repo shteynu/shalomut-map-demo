@@ -1,0 +1,1484 @@
+/* ==========================================================================
+   Shalomut Map — Organic Design System Layer
+   ==========================================================================
+   Scoped under `html[data-design-system="organic"]` so setting
+   `NEXT_PUBLIC_DESIGN_SYSTEM=classic` immediately restores `globals.css`
+   without touching any backend, domain, or component logic.
+
+   Every text/surface pair below is verified >= 4.5:1 WCAG AA:
+   - #201e1d on #f5ead8 (13.95:1), #ebddc5 (12.40:1), #f9f4ed (15.17:1)
+   - #645c50 on #f5ead8 (5.53:1), #ebddc5 (4.92:1), #f9f4ed (6.02:1)
+   - #8c491a (eyebrows/links) on #f5ead8 (5.72:1), #ebddc5 (5.09:1)
+   - #fffaf2 on #a65520 (primary button terracotta surface, 5.1:1)
+   - Sage #3d472b on #e1eecc (8.11:1), Honey oklch(42% 0.08 65) on
+     oklch(92% 0.075 88) (6.59:1), Rose oklch(42% 0.12 28) on
+     oklch(88% 0.06 25) (6.44:1)
+   ========================================================================== */
+
+/* ── Shared structural layout for new dashboard UI additions ──
+   Styled with CSS variables so they work cleanly in both Organic and Classic. */
+
+.score-ring-card {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.score-ring-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.map-status-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.map-status-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.map-status-count-pill.is-green {
+  background: var(--status-green-fill, var(--pastel-green));
+  color: var(--status-green-ink, var(--success-ink));
+}
+
+.map-status-count-pill.is-yellow {
+  background: var(--status-yellow-fill, var(--pastel-yellow));
+  color: var(--status-yellow-ink, var(--warning-ink));
+}
+
+.map-status-count-pill.is-red {
+  background: var(--status-red-fill, var(--pastel-pink));
+  color: var(--status-red-ink, var(--danger-ink));
+}
+
+.map-status-count-pill .status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: none;
+}
+
+.map-sidebar-details {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-panel-organic);
+  background: var(--surface-panel);
+  padding: 0.75rem 1rem;
+}
+
+.map-sidebar-details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.map-sidebar-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.map-sidebar-details > summary::after {
+  content: "▾";
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: transform 150ms ease;
+}
+
+.map-sidebar-details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.map-sidebar-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.map-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.map-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-strong);
+}
+
+.map-view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.95rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.map-view-toggle button[aria-pressed="true"] {
+  background: var(--color-accent-surface, var(--ink));
+  color: var(--color-on-accent, var(--cream));
+}
+
+.map-sorted-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.map-sorted-row {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) minmax(6rem, 11rem) 3.2rem auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-ambient);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.map-sorted-row:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-raised);
+}
+
+.map-sorted-pebble {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 2.3rem;
+}
+
+.map-sorted-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.map-sorted-title strong {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.map-sorted-title small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.map-sorted-bar {
+  display: flex;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.map-sorted-bar > span {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.map-sorted-score {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+/* 0–100 threshold scale strip beneath the Stone Map */
+.map-threshold-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+  padding: 0.9rem 1.1rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-panel-organic);
+  background: var(--surface-panel);
+}
+
+.map-threshold-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.map-threshold-track-wrap {
+  position: relative;
+  height: 3.6rem;
+  margin-inline: 0.75rem;
+}
+
+.map-threshold-track {
+  position: absolute;
+  top: 1.45rem;
+  inset-inline: 0;
+  height: 0.7rem;
+  display: flex;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.map-threshold-band-red {
+  width: 50%;
+  background: var(--status-red-fill, var(--pastel-pink));
+}
+
+.map-threshold-band-yellow {
+  width: 25%;
+  background: var(--status-yellow-fill, var(--pastel-yellow));
+}
+
+.map-threshold-band-green {
+  width: 25%;
+  background: var(--status-green-fill, var(--pastel-green));
+}
+
+.map-threshold-tick {
+  position: absolute;
+  top: 1.25rem;
+  width: 2px;
+  height: 1.1rem;
+  background: var(--muted);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.map-threshold-spread {
+  position: absolute;
+  top: 1.45rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.map-threshold-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-width: 1.85rem;
+  height: 1.55rem;
+  padding-inline: 0.25rem;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-ambient);
+  transform: translateX(50%);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.map-threshold-marker:hover,
+.map-threshold-marker:focus-visible {
+  transform: translateX(50%) scale(1.12);
+  z-index: 3;
+}
+
+.map-threshold-marker.is-top {
+  top: 0;
+}
+
+.map-threshold-marker.is-bottom {
+  bottom: 0;
+}
+
+.map-threshold-axis {
+  position: relative;
+  height: 1.1rem;
+  margin-inline: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.map-threshold-axis > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(50%);
+}
+
+.map-threshold-axis > span:first-child {
+  transform: none;
+}
+
+.map-threshold-axis > span:last-child {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform: none;
+}
+
+/* Locked-map progress pebbles */
+.map-locked-pebbles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 24rem;
+}
+
+.map-locked-pebble {
+  display: inline-block;
+  width: 1.55rem;
+  height: 1.2rem;
+  background: var(--line);
+  transition: background-color 150ms ease;
+}
+
+.map-locked-pebble.is-filled {
+  background: var(--color-accent-2, var(--green));
+}
+
+/* Dimension detail side-by-side layout (blob + score/meta cards) */
+.dashboard-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 2rem;
+  align-items: center;
+  width: min(64rem, 100%);
+  margin: 2rem auto 0;
+}
+
+.dashboard-detail-layout .dashboard-single-blob {
+  margin: 0;
+  width: 100%;
+}
+
+.dashboard-detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dashboard-detail-score-card,
+.dashboard-detail-meta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-panel-organic);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-ambient);
+}
+
+.dashboard-detail-score-number {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dashboard-detail-score-card.is-green .dashboard-detail-score-number {
+  color: var(--status-green-ink, var(--success-ink));
+}
+
+.dashboard-detail-score-card.is-yellow .dashboard-detail-score-number {
+  color: var(--status-yellow-ink, var(--warning-ink));
+}
+
+.dashboard-detail-score-card.is-red .dashboard-detail-score-number {
+  color: var(--status-red-ink, var(--danger-ink));
+}
+
+.dashboard-detail-score-caption,
+.dashboard-detail-meta-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 980px) {
+  .dashboard-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .dashboard-detail-aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-detail-score-card,
+  .dashboard-detail-meta-card {
+    flex: 1 1 13rem;
+  }
+
+  .map-sorted-row {
+    grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+    border-radius: 24px;
+  }
+
+  .map-sorted-bar,
+  .map-sorted-status {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   ORGANIC DESIGN SYSTEM TOKENS & OVERRIDES
+   Active only when <html data-design-system="organic">.
+   ========================================================================== */
+
+html[data-design-system="organic"] {
+  /* Core Organic palette */
+  --color-bg: #f5ead8;
+  --color-surface: #ebddc5;
+  --color-card: #f9f4ed;
+  --color-text: #201e1d;
+  --color-accent: #c67139;
+  /* WCAG AA primary button / active pill fill (5.1:1 with #fffaf2) */
+  --color-accent-surface: #a65520;
+  --color-accent-surface-hover: #8c491a;
+  --color-on-accent: #fffaf2;
+  --color-accent-2: #7a8a5e;
+  --color-divider: color-mix(in srgb, #201e1d 14%, transparent);
+
+  /* OKLCH tonal ramps (neutral, terracotta accent, sage accent-2) */
+  --color-neutral-100: #f9f4ed;
+  --color-neutral-200: #eee7db;
+  --color-neutral-300: #dcd3c4;
+  --color-neutral-400: #c0b6a5;
+  --color-neutral-500: #a19786;
+  --color-neutral-600: #82796a;
+  --color-neutral-700: #645c50;
+  --color-neutral-800: #474238;
+  --color-neutral-900: #2e2b25;
+
+  --color-accent-100: #fff2eb;
+  --color-accent-200: #ffe1d0;
+  --color-accent-300: #ffc6a5;
+  --color-accent-400: #f6a06b;
+  --color-accent-500: #d67f48;
+  --color-accent-600: #b2622d;
+  --color-accent-700: #8c491a;
+  --color-accent-800: #643312;
+  --color-accent-900: #402310;
+
+  --color-accent-2-100: #f0fae1;
+  --color-accent-2-200: #e1eecc;
+  --color-accent-2-300: #ccdbb2;
+  --color-accent-2-400: #aebf92;
+  --color-accent-2-500: #8fa073;
+  --color-accent-2-600: #728157;
+  --color-accent-2-700: #56633f;
+  --color-accent-2-800: #3d472b;
+  --color-accent-2-900: #272e1b;
+
+  /* Status ramps: Sage / Honey / Rose on a shared OKLCH lightness scale */
+  --status-green-fill: #e1eecc;
+  --status-green-dot: #56633f;
+  --status-green-ink: #3d472b;
+
+  --status-yellow-fill: oklch(92% 0.075 88);
+  --status-yellow-dot: oklch(62% 0.14 75);
+  --status-yellow-ink: oklch(42% 0.08 65);
+
+  --status-red-fill: oklch(88% 0.06 25);
+  --status-red-dot: oklch(52% 0.16 28);
+  --status-red-ink: oklch(42% 0.12 28);
+
+  /* Typography */
+  --font-heading:
+    var(--font-caprasimo, "Caprasimo"),
+    var(--font-varela-round, "Varela Round"),
+    var(--font-noto-hebrew, "Noto Sans Hebrew"),
+    "Arial",
+    system-ui,
+    sans-serif;
+  --font-body:
+    var(--font-figtree, "Figtree"),
+    var(--font-assistant, "Assistant"),
+    var(--font-noto-hebrew, "Noto Sans Hebrew"),
+    "Arial",
+    system-ui,
+    sans-serif;
+  --font-display-num:
+    var(--font-caprasimo, "Caprasimo"),
+    var(--font-varela-round, "Varela Round"),
+    sans-serif;
+  --font-sans: var(--font-body);
+
+  /* Consolidated Organic type scale: 42 / 32 / 25 / 20 / 15.5 */
+  --text-h1: clamp(2rem, 3.2vw, 2.625rem);
+  --text-h2: clamp(1.5rem, 2.3vw, 2rem);
+  --text-h3: clamp(1.2rem, 1.8vw, 1.5625rem);
+  --text-h4: 1.25rem;
+  --text-body: 0.96875rem;
+  --text-sm: 0.84375rem;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2e2b25 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2e2b25 22%, transparent);
+
+  /* Remap legacy Shalomut tokens so every screen inherits Organic seamlessly */
+  --cream: var(--color-bg);
+  --surface: var(--color-card);
+  --surface-strong: var(--color-surface);
+  --ink: var(--color-text);
+  --muted: var(--color-neutral-700);
+  --line: var(--color-neutral-300);
+  --accent: var(--color-accent-surface);
+  --accent-dark: var(--color-accent-700);
+  --teal: var(--color-accent);
+  --teal-surface: var(--color-accent-2-200);
+  --navy: var(--color-accent-700);
+  --green: var(--status-green-dot);
+  --yellow: var(--status-yellow-dot);
+  --red: var(--status-red-dot);
+  --red-strong: #a8372a;
+  --on-red: #ffffff;
+  --pastel-ink: var(--color-neutral-800);
+  --success-ink: var(--status-green-ink);
+  --warning-ink: var(--status-yellow-ink);
+  --danger-ink: var(--status-red-ink);
+  --shadow: var(--shadow-sm);
+  --shadow-ambient: var(--shadow-sm);
+  --shadow-raised: var(--shadow-md);
+  --shadow-stone: var(--shadow-md);
+  --surface-panel: var(--color-card);
+  --surface-panel-strong: var(--color-card);
+  --surface-success-panel: var(--color-accent-2-100);
+  --border-soft: var(--color-divider);
+  --radius-panel: 20px;
+  --radius-panel-organic: 28px;
+  --radius-header: 32px;
+
+  /* Remap pastel dimension/stone surfaces to harmonious Organic hues */
+  --pastel-green: var(--status-green-fill);
+  --pastel-yellow: var(--status-yellow-fill);
+  --pastel-pink: var(--status-red-fill);
+  --pastel-sky: var(--color-accent-2-100);
+  --pastel-lavender: var(--color-surface);
+  --pastel-peach: var(--color-accent-200);
+  --pastel-mint: var(--color-accent-2-100);
+  --pastel-lilac: var(--color-neutral-200);
+
+  /* Score ring colors */
+  --score-ring-track: var(--color-neutral-300);
+  --score-ring-fill: var(--color-accent);
+
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+html[data-design-system="organic"] body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+/* Headings & display numbers (low specificity via :where so component-scoped
+   headings like .map-divided-notice h2 and .privacy-band h2 keep their compact size) */
+:where(html[data-design-system="organic"] h1),
+:where(html[data-design-system="organic"] h2),
+:where(html[data-design-system="organic"] h3),
+:where(html[data-design-system="organic"] h4) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+:where(html[data-design-system="organic"] h1) {
+  font-size: var(--text-h1);
+}
+
+:where(html[data-design-system="organic"] h2) {
+  font-size: var(--text-h2);
+}
+
+:where(html[data-design-system="organic"] h3) {
+  font-size: var(--text-h3);
+}
+
+:where(html[data-design-system="organic"] h4) {
+  font-size: var(--text-h4);
+}
+
+html[data-design-system="organic"] :focus-visible {
+  outline: 3px solid var(--color-accent-700);
+  outline-offset: 3px;
+}
+
+html[data-design-system="organic"] ::selection {
+  background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
+/* Lucide icon Organic stroke weight */
+html[data-design-system="organic"] svg.lucide {
+  stroke-width: 2.35;
+}
+
+/* ── Sticky top slot mask (keeps e2e/smoke.spec.ts top-slot guard green) ── */
+html[data-design-system="organic"] body:has(> .site-header) #main-content::before {
+  background:
+    linear-gradient(var(--color-bg), var(--color-bg)),
+    var(--color-bg);
+}
+
+/* ── Floating Manager Help Badge (WCAG AA on terracotta surface) ── */
+html[data-design-system="organic"] .help-badge > summary {
+  background: var(--color-accent-surface);
+  color: var(--color-on-accent);
+  border-color: transparent;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .help-badge > summary:hover {
+  background: var(--color-accent-surface-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-design-system="organic"] .help-badge[open] > summary {
+  background: var(--color-card);
+  color: var(--color-accent-700);
+  border-color: var(--color-divider);
+}
+
+html[data-design-system="organic"] .help-badge-panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-divider);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Skip link ── */
+html[data-design-system="organic"] .skip-link {
+  background: var(--color-accent-surface);
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+/* ── Site header (keeps --shell-width and --shell-gutter untouched!) ── */
+html[data-design-system="organic"] .site-header {
+  background: color-mix(in srgb, var(--color-card) 94%, transparent);
+  border: 1px solid var(--color-divider);
+  border-radius: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-design-system="organic"] .brand-symbol {
+  border: none;
+  border-radius: 45% 55% 52% 48% / 50% 45% 55% 50%;
+  background: var(--color-accent-surface);
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+
+html[data-design-system="organic"] .brand-mark strong {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+html[data-design-system="organic"] .top-nav {
+  border-top-color: var(--color-divider);
+}
+
+html[data-design-system="organic"] .top-nav a {
+  color: var(--color-neutral-800);
+  font-weight: 600;
+}
+
+html[data-design-system="organic"] .top-nav a:hover {
+  border-color: transparent;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transform: none;
+  box-shadow: none;
+}
+
+html[data-design-system="organic"] .top-nav a.active,
+html[data-design-system="organic"] .top-nav a.active:hover {
+  border-color: transparent;
+  background: var(--color-accent-surface);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Eyebrows ── */
+html[data-design-system="organic"] .eyebrow {
+  color: var(--color-accent-700);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+/* ── Page intro & Survey Builder H1 fix (83.2px -> 42px) ── */
+html[data-design-system="organic"] .page-intro h1,
+html[data-design-system="organic"] .stone-page .page-intro h1,
+html[data-design-system="organic"] .survey-builder-stone-page .page-intro h1 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--text-h1);
+  line-height: 1.15;
+  max-width: 40ch;
+}
+
+/* ── Buttons (pill Organic controls with WCAG AA contrast) ── */
+html[data-design-system="organic"] .primary-button,
+html[data-design-system="organic"] .secondary-button,
+html[data-design-system="organic"] .ghost-button,
+html[data-design-system="organic"] .stone-page .primary-button,
+html[data-design-system="organic"] .stone-page .secondary-button,
+html[data-design-system="organic"] .stone-page .ghost-button,
+html[data-design-system="organic"] .survey-builder-stone-page .primary-button,
+html[data-design-system="organic"] .survey-builder-stone-page .secondary-button,
+html[data-design-system="organic"] .survey-builder-stone-page .ghost-button,
+html[data-design-system="organic"] .dashboard-pill-button {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  transition: background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+html[data-design-system="organic"] .primary-button,
+html[data-design-system="organic"] .stone-page .primary-button,
+html[data-design-system="organic"] .survey-builder-stone-page .primary-button,
+html[data-design-system="organic"] .dashboard-pill-button-primary {
+  background: var(--color-accent-surface);
+  border-color: transparent;
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-design-system="organic"] .primary-button:hover:not(:disabled),
+html[data-design-system="organic"] .stone-page .primary-button:hover:not(:disabled),
+html[data-design-system="organic"] .survey-builder-stone-page .primary-button:hover:not(:disabled),
+html[data-design-system="organic"] .dashboard-pill-button-primary:hover {
+  background: var(--color-accent-surface-hover);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .primary-button-danger,
+html[data-design-system="organic"] .stone-page .primary-button-danger {
+  background: var(--red-strong);
+  color: var(--on-red);
+}
+
+html[data-design-system="organic"] .primary-button-danger:hover:not(:disabled),
+html[data-design-system="organic"] .stone-page .primary-button-danger:hover:not(:disabled) {
+  background: #8e2c21;
+  color: var(--on-red);
+}
+
+html[data-design-system="organic"] .secondary-button,
+html[data-design-system="organic"] .stone-page .secondary-button,
+html[data-design-system="organic"] .survey-builder-stone-page .secondary-button,
+html[data-design-system="organic"] .dashboard-pill-button-secondary {
+  background: var(--color-card);
+  border: 1.5px solid var(--color-divider);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+html[data-design-system="organic"] .secondary-button:hover:not(:disabled),
+html[data-design-system="organic"] .stone-page .secondary-button:hover:not(:disabled),
+html[data-design-system="organic"] .survey-builder-stone-page .secondary-button:hover:not(:disabled),
+html[data-design-system="organic"] .dashboard-pill-button-secondary:hover {
+  background: var(--color-surface);
+  border-color: var(--color-neutral-400);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-design-system="organic"] .ghost-button,
+html[data-design-system="organic"] .stone-page .ghost-button,
+html[data-design-system="organic"] .survey-builder-stone-page .ghost-button {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-accent-700);
+}
+
+html[data-design-system="organic"] .ghost-button:hover:not(:disabled),
+html[data-design-system="organic"] .stone-page .ghost-button:hover:not(:disabled),
+html[data-design-system="organic"] .survey-builder-stone-page .ghost-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--color-accent-800);
+}
+
+/* ── Form controls & Round switcher (preserves 2-gradient caret!) ── */
+html[data-design-system="organic"] .stone-page input:not([type="checkbox"]):not([type="radio"]),
+html[data-design-system="organic"] .stone-page textarea,
+html[data-design-system="organic"] .survey-builder-stone-page input:not([type="checkbox"]):not([type="radio"]),
+html[data-design-system="organic"] .survey-builder-stone-page textarea,
+html[data-design-system="organic"] .form-panel input:not([type="checkbox"]):not([type="radio"]),
+html[data-design-system="organic"] .form-panel textarea,
+html[data-design-system="organic"] .admin-console input:not([type="checkbox"]):not([type="radio"]) {
+  background-color: var(--color-card);
+  border-color: var(--color-divider);
+  color: var(--color-text);
+  border-radius: 16px;
+}
+
+html[data-design-system="organic"] .round-switcher select,
+html[data-design-system="organic"] .school-switcher select,
+html[data-design-system="organic"] .breakdown-question-picker select {
+  background-color: var(--color-surface);
+  border-color: var(--color-divider);
+  color: var(--color-text);
+  border-radius: 999px;
+}
+
+/* ── Cards, panels & Home screen ── */
+html[data-design-system="organic"] .form-panel,
+html[data-design-system="organic"] .card-panel,
+html[data-design-system="organic"] .action-card,
+html[data-design-system="organic"] .dashboard-ai-state,
+html[data-design-system="organic"] .dashboard-goals-panel,
+html[data-design-system="organic"] .admin-school,
+html[data-design-system="organic"] .admin-new-school {
+  background: var(--color-card);
+  border-color: var(--color-divider);
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-design-system="organic"] .action-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .action-card-icon {
+  background: var(--color-surface);
+  color: var(--color-accent-700);
+}
+
+html[data-design-system="organic"] .action-card-cta {
+  color: var(--color-accent-700);
+}
+
+html[data-design-system="organic"] .stat-stone {
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-divider);
+}
+
+html[data-design-system="organic"] .stat-stone > strong {
+  font-family: var(--font-display-num);
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .privacy-band {
+  background: var(--color-accent-2-100);
+  border: 1px solid var(--color-accent-2-300);
+  border-radius: 28px;
+  color: var(--color-accent-2-800);
+}
+
+html[data-design-system="organic"] .privacy-band svg,
+html[data-design-system="organic"] .privacy-band h2 {
+  color: var(--color-accent-2-800);
+}
+
+html[data-design-system="organic"] .privacy-band p {
+  color: var(--color-neutral-800);
+}
+
+/* ── Dashboard Stone Map (1b + 1c + 1d) ── */
+html[data-design-system="organic"] .map-sidebar h1 {
+  font-size: var(--text-h1);
+  line-height: 1.12;
+}
+
+html[data-design-system="organic"] .score-ring-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+  padding: 1.3rem 1.45rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-design-system="organic"] .score-ring-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+html[data-design-system="organic"] .score-ring-value strong {
+  font-family: var(--font-display-num);
+  font-weight: 400;
+  font-size: 2.85rem;
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .map-sidebar .dashboard-ai-state {
+  margin: 0;
+  padding: 1.15rem 1.3rem;
+  justify-items: start;
+  text-align: right;
+  border-radius: 24px;
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-design-system="organic"] .map-sidebar .dashboard-ai-state h2 {
+  font-size: var(--text-h4);
+}
+
+html[data-design-system="organic"] .map-sidebar .dashboard-ai-state p {
+  font-size: var(--text-body);
+  color: var(--color-neutral-800);
+  line-height: 1.65;
+}
+
+html[data-design-system="organic"] .map-privacy-note {
+  background: var(--color-accent-2-100);
+  border: 1px solid var(--color-accent-2-300);
+  border-radius: 24px;
+  color: var(--color-accent-2-800);
+}
+
+html[data-design-system="organic"] .map-privacy-note svg {
+  color: var(--color-accent-2-700);
+}
+
+html[data-design-system="organic"] .map-partial-notice {
+  background: var(--status-yellow-fill);
+  border-radius: 22px;
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .map-divided-notice {
+  background: var(--color-accent-100);
+  border: 1px solid var(--color-accent-200);
+  border-radius: 22px;
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .map-divided-notice svg,
+html[data-design-system="organic"] .map-partial-notice svg {
+  color: var(--color-accent-700);
+}
+
+/* Warm sand map stage with subtle organic circles instead of dotted BI grid */
+html[data-design-system="organic"] .dashboard-map-stage {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(circle 220px at 14% 12%, var(--color-neutral-200) 0%, var(--color-neutral-200) 100%, transparent 100%),
+    radial-gradient(circle 165px at 70% 94%, color-mix(in srgb, var(--color-surface) 80%, var(--color-neutral-400) 20%) 0%, color-mix(in srgb, var(--color-surface) 80%, var(--color-neutral-400) 20%) 100%, transparent 100%);
+  background-size: auto;
+  border-radius: 48px;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+}
+
+html[data-design-system="organic"] .dashboard-map-hint {
+  margin: 0;
+  border: 1px solid var(--color-divider);
+  background: color-mix(in srgb, var(--color-card) 86%, transparent);
+  color: var(--color-neutral-700);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+}
+
+/* Clean Organic stone faces: hide ordinal 01–08 badge and "+" icon; elevate score */
+html[data-design-system="organic"] .dashboard-map-blob {
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .dashboard-map-blob::after {
+  content: none;
+  display: none;
+}
+
+html[data-design-system="organic"] .dashboard-map-blob-plus {
+  display: none;
+}
+
+html[data-design-system="organic"] .dashboard-map-blob:hover {
+  filter: none;
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-design-system="organic"] .dashboard-map-blob.is-dragging,
+html[data-design-system="organic"] .dashboard-map-stage.is-dragging .dashboard-map-blob.is-dragging {
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-design-system="organic"] .dashboard-map-blob:focus-visible {
+  outline: 3px solid var(--color-accent-700);
+  outline-offset: 6px;
+}
+
+html[data-design-system="organic"] .dashboard-map-blob-copy {
+  gap: 0.25rem;
+  padding: 0.85rem 1.35rem 2.3rem;
+}
+
+html[data-design-system="organic"] .dashboard-map-blob-icon {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--color-neutral-800);
+}
+
+html[data-design-system="organic"] .dashboard-map-blob-copy strong {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+html[data-design-system="organic"] .dashboard-map-blob-score {
+  font-family: var(--font-display-num);
+  font-weight: 400;
+  font-size: 2.15rem;
+  line-height: 1.02;
+}
+
+html[data-design-system="organic"] .dashboard-map-blob-status {
+  left: auto;
+  right: 50%;
+  bottom: 0.72rem;
+  transform: translateX(50%) rotate(var(--blob-counter-rotate));
+  padding: 0.2rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html[data-design-system="organic"] .dashboard-map-blob-status .status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: none;
+}
+
+html[data-design-system="organic"] .map-sorted-score,
+html[data-design-system="organic"] .dashboard-detail-score-number {
+  font-family: var(--font-display-num);
+  font-weight: 400;
+}
+
+html[data-design-system="organic"] .map-sorted-title strong {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+
+/* ── Locked map (1k) ── */
+html[data-design-system="organic"] .map-locked-stone {
+  background: var(--color-card);
+  border-color: var(--color-divider);
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-design-system="organic"] .map-locked-stone::before {
+  background: var(--color-accent-2-100);
+}
+
+html[data-design-system="organic"] .map-locked-stone svg {
+  color: var(--color-accent-2-700);
+}
+
+html[data-design-system="organic"] .map-locked-count strong {
+  font-family: var(--font-display-num);
+  font-weight: 400;
+  font-size: 3rem;
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .map-locked-help {
+  color: var(--color-accent-700);
+  font-weight: 700;
+}
+
+/* ── Dimension detail, metrics & recommendations (1e, 1f) ── */
+html[data-design-system="organic"] .dashboard-dimension-chip {
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+  padding: 0.42rem 1rem;
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+html[data-design-system="organic"] .dashboard-dimension-chip[data-status="green"] {
+  background: var(--status-green-fill);
+  color: var(--status-green-ink);
+}
+
+html[data-design-system="organic"] .dashboard-dimension-chip[data-status="yellow"] {
+  background: var(--status-yellow-fill);
+  color: var(--status-yellow-ink);
+}
+
+html[data-design-system="organic"] .dashboard-dimension-chip[data-status="red"] {
+  background: var(--status-red-fill);
+  color: var(--status-red-ink);
+}
+
+html[data-design-system="organic"] .dashboard-dimension-chip small {
+  color: inherit;
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-inline-start-color: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+html[data-design-system="organic"] .dashboard-single-blob {
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .dashboard-metric-blob {
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .dashboard-metric-blob strong {
+  font-family: var(--font-display-num);
+  font-weight: 400;
+}
+
+/* Recommendations: featured goal in dimension status fill; goals 2–5 neutral card stones */
+html[data-design-system="organic"] .dashboard-recommendation-blob {
+  border-color: var(--color-divider);
+  background: var(--color-card);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .dashboard-recommendation-blob.is-featured {
+  border-color: transparent;
+  background: var(--dimension-surface, var(--status-green-fill));
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-design-system="organic"] .dashboard-recommendation-priority {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+html[data-design-system="organic"] .dashboard-recommendation-blob.is-featured .dashboard-recommendation-priority {
+  background: var(--color-accent-surface);
+  color: var(--color-on-accent);
+}
+
+html[data-design-system="organic"] .dashboard-recommendation-blob h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+/* ── Survey Builder (1g) ── */
+html[data-design-system="organic"] .stone-page .metric-card,
+html[data-design-system="organic"] .survey-builder-metric-stone {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-divider);
+}
+
+html[data-design-system="organic"] .stone-page .metric-card > strong,
+html[data-design-system="organic"] .survey-builder-metric-stone > strong {
+  font-family: var(--font-display-num);
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .stone-page .metric-card.stone-variant-navy,
+html[data-design-system="organic"] .survey-builder-metric-stone.stone-variant-navy {
+  background: var(--color-surface);
+}
+
+html[data-design-system="organic"] .stone-page .metric-card.stone-variant-green,
+html[data-design-system="organic"] .survey-builder-metric-stone.stone-variant-green {
+  background: var(--status-green-fill);
+}
+
+html[data-design-system="organic"] .stone-page .metric-card.stone-variant-orange,
+html[data-design-system="organic"] .survey-builder-metric-stone.stone-variant-orange {
+  background: var(--color-accent-200);
+}
+
+html[data-design-system="organic"] .stone-page .metric-card.stone-variant-teal,
+html[data-design-system="organic"] .survey-builder-metric-stone.stone-variant-teal {
+  background: var(--color-accent-2-100);
+}
+
+html[data-design-system="organic"] .survey-builder-dimension-tab {
+  border-radius: 999px;
+  background: var(--color-surface);
+  border-color: transparent;
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .survey-builder-dimension-tab.is-active,
+html[data-design-system="organic"] .survey-builder-dimension-tab[aria-selected="true"] {
+  background: var(--color-accent-surface);
+  color: var(--color-on-accent);
+}
+
+html[data-design-system="organic"] .survey-question-card {
+  background: var(--color-card);
+  border-color: var(--color-divider);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Respondent Survey (1h) ── */
+html[data-design-system="organic"] .progress-bar {
+  background: var(--color-surface);
+  border-radius: 999px;
+}
+
+html[data-design-system="organic"] .progress-bar > span {
+  background: var(--color-accent-2);
+  border-radius: 999px;
+}
+
+html[data-design-system="organic"] .survey-focus-card {
+  background: var(--color-card);
+  border-color: var(--color-divider);
+  border-radius: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .answer-stone {
+  min-height: 11rem;
+  border-width: 3px;
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-design-system="organic"] .answer-stone strong {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+
+html[data-design-system="organic"] .answer-stone-green {
+  background: var(--status-green-fill);
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .answer-stone-green svg {
+  color: var(--status-green-ink);
+}
+
+html[data-design-system="organic"] .answer-stone-yellow {
+  background: var(--status-yellow-fill);
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .answer-stone-yellow svg {
+  color: var(--status-yellow-ink);
+}
+
+html[data-design-system="organic"] .answer-stone-red {
+  background: var(--status-red-fill);
+  color: var(--color-text);
+}
+
+html[data-design-system="organic"] .answer-stone-red svg {
+  color: var(--status-red-ink);
+}
+
+html[data-design-system="organic"] .answer-stone[aria-pressed="true"] {
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-design-system="organic"] .answer-stone-green[aria-pressed="true"] {
+  border-color: var(--status-green-dot);
+}
+
+html[data-design-system="organic"] .answer-stone-yellow[aria-pressed="true"] {
+  border-color: var(--status-yellow-dot);
+}
+
+html[data-design-system="organic"] .answer-stone-red[aria-pressed="true"] {
+  border-color: var(--status-red-dot);
+}
+
+html[data-design-system="organic"] .answer-stone-check {
+  background: var(--color-accent-surface);
+  color: var(--color-on-accent);
+}
+
+html[data-design-system="organic"] .survey-choice.is-selected,
+html[data-design-system="organic"] .survey-block-choice.is-selected {
+  border-color: var(--color-accent-surface);
+  background: var(--color-accent-100);
+}
+
+/* ── Login screen (1i) ── */
+html[data-design-system="organic"] .login-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+html[data-design-system="organic"] .login-page::before,
+html[data-design-system="organic"] .login-page::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-design-system="organic"] .login-page::before {
+  width: 30rem;
+  height: 30rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  top: -10rem;
+  left: -8rem;
+}
+
+html[data-design-system="organic"] .login-page::after {
+  width: 22rem;
+  height: 19rem;
+  border-radius: 44% 56% 40% 60% / 54% 44% 56% 46%;
+  background: var(--color-accent-2-200);
+  bottom: -6rem;
+  right: -4rem;
+}
+
+html[data-design-system="organic"] .login-shell {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-design-system="organic"] .login-panel {
+  background: var(--color-card);
+  border-radius: 36px;
+  box-shadow: var(--shadow-md);
+}
+
+html[data-design-system="organic"] .stone-page .form-panel::before {
+  display: none;
+}
+
+/* ── Admin Console & Status tags (1j) ── */
+html[data-design-system="organic"] .admin-round-status,
+html[data-design-system="organic"] .admin-status {
+  border: none;
+  padding: 0.22rem 0.7rem;
+  font-weight: 700;
+}
+
+html[data-design-system="organic"] .admin-round-status-active,
+html[data-design-system="organic"] .admin-status-active {
+  background: var(--status-green-fill);
+  color: var(--status-green-ink);
+}
+
+html[data-design-system="organic"] .admin-round-status-draft,
+html[data-design-system="organic"] .admin-status-invited {
+  background: var(--status-yellow-fill);
+  color: var(--status-yellow-ink);
+}
+
+html[data-design-system="organic"] .admin-round-status-closed,
+html[data-design-system="organic"] .admin-round-status-archived {
+  background: var(--color-surface);
+  color: var(--color-neutral-800);
+}
+
+html[data-design-system="organic"] .admin-status-suspended {
+  background: var(--status-red-fill);
+  color: var(--status-red-ink);
+}
+
+/* ── Status badges everywhere ── */
+html[data-design-system="organic"] .status-badge.status-green,
+html[data-design-system="organic"] .stone-page .status-badge.status-green {
+  background: var(--status-green-fill);
+  color: var(--status-green-ink);
+  border-color: transparent;
+}
+
+html[data-design-system="organic"] .status-badge.status-yellow,
+html[data-design-system="organic"] .stone-page .status-badge.status-yellow {
+  background: var(--status-yellow-fill);
+  color: var(--status-yellow-ink);
+  border-color: transparent;
+}
+
+html[data-design-system="organic"] .status-badge.status-red,
+html[data-design-system="organic"] .stone-page .status-badge.status-red {
+  background: var(--status-red-fill);
+  color: var(--status-red-ink);
+  border-color: transparent;
+}
+
+/* ── Mobile polish for Organic Stone Map ── */
+@media (max-width: 980px) {
+  html[data-design-system="organic"] .dashboard-map-stage {
+    border-radius: 28px;
+    padding: 0.9rem;
+  }
+
+  html[data-design-system="organic"] .dashboard-map-blob-status {
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-sorted-row,
+  .map-threshold-marker,
+  .map-sidebar-details > summary::after {
+    transition: none;
+  }
+}

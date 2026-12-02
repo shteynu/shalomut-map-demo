@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
+import { dimensionPresentations } from "@/lib/dashboard/dimension-presentation";
 import { getNavigationAction, helpRoute } from "@/lib/navigation";
 import { helpTopicAnchor } from "@/lib/help/manager-help";
+
+/** Cap the decorative pebble track so a high threshold never floods the stone. */
+const MAX_PROGRESS_PEBBLES = 20;
 
 type DashboardMapLockedProps = {
   responseCount: number;
@@ -24,6 +28,9 @@ export function DashboardMapLocked({
 }: DashboardMapLockedProps) {
   const remaining = Math.max(minimumResponses - responseCount, 0);
   const distributeSurveyAction = getNavigationAction("distributeSurvey");
+  const showProgressPebbles =
+    minimumResponses > 0 && minimumResponses <= MAX_PROGRESS_PEBBLES;
+  const filledPebbles = Math.min(Math.max(responseCount, 0), minimumResponses);
 
   return (
     <section
@@ -49,6 +56,26 @@ export function DashboardMapLocked({
             : `מתוך ${minimumResponses} תשובות נדרשות`}
         </span>
       </span>
+      {showProgressPebbles ? (
+        <div className="map-locked-pebbles" aria-hidden="true">
+          {Array.from({ length: minimumResponses }, (_, index) => {
+            const shape =
+              dimensionPresentations[index % dimensionPresentations.length]
+                .conceptPosition.radius;
+            const rotate = ((index % 3) - 1) * 7;
+            return (
+              <span
+                key={index}
+                className={`map-locked-pebble${index < filledPebbles ? " is-filled" : ""}`}
+                style={{
+                  borderRadius: shape,
+                  transform: `rotate(${rotate}deg)`,
+                }}
+              />
+            );
+          })}
+        </div>
+      ) : null}
       {/*
         Three reasons, and the same sentence is wrong about two of them. The
         round total is not the only thing that locks a map: the analysis also
