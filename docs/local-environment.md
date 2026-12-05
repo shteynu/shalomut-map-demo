@@ -127,6 +127,46 @@ one on the laptop. Both can be closed for a single run — set
 `MANAGER_ADMIN_PASSWORD` and `SESSION_SECRET`, then `npm run build && npm start`
 alongside the AI service — but nothing in the daily loop needs that.
 
+## Running locally with Ollama
+
+The AI service calls providers over OpenAI-compatible `/chat/completions`, so a
+local Ollama instance can drive local rounds without changing any code or the
+deployed Render configuration (`render.yaml`).
+
+Keep the override in the gitignored repository-root `.env.local` (never commit
+`.env.local` or `ai-analytics-service/.env`). `npm run local` reads `.env` and
+then `.env.local`, forwarding every `LLM_*` variable to the AI service, and
+`LLM_API_KEY` outranks `GEMINI_API_KEY` in `ai-analytics-service/src/config.py`
+so `.env` can keep the Gemini defaults untouched:
+
+```env
+LLM_PROVIDER=ollama
+LLM_BASE_URL=http://127.0.0.1:11434/v1
+LLM_API_KEY=ollama
+LLM_MODEL_FAST=gemma4:26b
+LLM_MODEL_HEAVY=gemma4:26b
+LLM_REASONING_EFFORT=none
+LLM_MAX_CONCURRENT_REQUESTS=1
+LLM_MAX_REQUESTS_PER_MINUTE=0
+LLM_MAX_REQUESTS_PER_MINUTE_HEAVY=0
+LLM_REQUEST_TIMEOUT_SECONDS=240
+LLM_RETRY_BUDGET_SECONDS=600
+```
+
+- `LLM_API_KEY=ollama` is a non-empty placeholder: the transport refuses an
+  empty key, while Ollama ignores the `Authorization` header.
+- `LLM_REASONING_EFFORT=none` disables long thinking traces on reasoning models
+  (such as `gemma4:26b` or `qwen3.8:27b`), which otherwise exhaust timeouts or
+  token caps before emitting Hebrew JSON.
+- `LLM_MAX_CONCURRENT_REQUESTS=1` avoids competing parallel generations on local
+  memory bandwidth; `0` RPM turns off cloud rate-limit pacing.
+- For standalone eval runs from `ai-analytics-service/`, `python -m
+  evals.run_corpus` reads `ai-analytics-service/.env` by default (or accepts
+  `--env-file ../.env.local`).
+- Comment out the block in `.env.local` to return immediately to the Gemini
+  settings in `.env`. Local Ollama runs are for offline development and
+  experimentation and do not verify deployed Gemini behaviour.
+
 ## Things that have bitten this project before
 
 - **`.env` versus `.env.local`.** Next.js prefers `.env.local`; Prisma reads
